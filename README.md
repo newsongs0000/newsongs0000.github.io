@@ -643,7 +643,8 @@ assets/
     FavoriteCarols/
       work.js
       work.jpg             the work's picture: Joseph Mohr's autograph of Silent Night (c. 1820), credited in backgrounds.md
-      Chapter1..12.mp3     audio: 6 bands per side; bands I, IV, IX and XII are medleys of 3–4 carols
+      Chapter1..12.mp3     audio: 6 bands per side; bands I, IV, IX and XII are medleys of 3–4 carols. Vinyl hiss
+                           reduced with scripts/denoise-audio-v2 (all but band II: see its README)
       Chapter1..12-bg.jpg  Image backgrounds: Nativity paintings and winter scenes, credited in backgrounds.md
       Chapter1..12.timing.js  lyrics: English as sung (one verse of O Come, All Ye Faithful in Latin) + Chinese
                            translation, a heading line per carol (title, authors, year); timed by forced alignment

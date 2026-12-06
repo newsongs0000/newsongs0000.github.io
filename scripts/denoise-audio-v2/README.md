@@ -132,6 +132,27 @@ effect. In the pauses themselves the hiss drops by 16–18 dB from 2 to 12 kHz, 
 (measured in Chapter 2). For comparison, `verify.py` on the notch-filtered files these replace still finds
 the ±100 to ±250 Hz sidebands 8–15 dB above their surroundings.
 
+## Christmas carols (`assets/Christmas`)
+
+Run on 2026-12-05. `whine.py` finds no whine in any of the files, so `--no-whine` is used.
+
+- **`FavoriteCarols` (the 1962 LP):** a steady vinyl hiss floor of about −89 to −98 dBFS per bin, like the
+  MessiahChinese hiss. `clean.py --no-whine` was run on the Internet Archive track MP3s (the files that were in
+  git). In quiet passages the hiss went down by 2–13 dB at 12–15 kHz, and in the lead-in grooves by up to 16 dB
+  above 2 kHz. Loudness changed by at most 0.1 LUFS. Bands I and III–XII pass `verify.py` (music change at most
+  0.47 dB). **Band II (What Child Is This?) was left unchanged:** it lost 0.7–0.8 dB of the faint 12–15 kHz
+  components of the solo voice, the same at `--reduction` 18, 12 and 9, which fails the 0.5 dB check.
+  - The Internet Archive also has the lossless 96 kHz/24-bit side FLACs. Cutting the bands from them and matching
+    the MP3s worked (correlation ≥ 0.996, the MP3s are the FLAC + 8.2 dB on side 1 and + 8.7 dB on side 2), but
+    the FLAC has clicks the MP3s lack (band I: 16 samples over full scale after that gain, against a peak of 0.89
+    in the MP3), so `encode_mp3` had to lower the whole band by 3.6 dB. The resampled FLAC also sits half a sample
+    from the MP3, so `verify.py` reports lags of −1. That route was dropped.
+- **`FavoriteCarolsChinese` (YouTube):** no hiss to remove (−103 to −155 dBFS per bin above 2 kHz in the quiet
+  frames). The "tones" `find_tones.py` reports at 1–3 kHz are held notes; the only line above 4 kHz is a −89 dBFS
+  line at 9.6 kHz in Chapter 6, far below hearing. Run from the original downloads (same gain and resampling as the
+  files in git), `dehiss` found nothing to take but took up to 0.9 dB of bass from soft accompaniment, and 5 of 11
+  files failed `verify.py`. These files were left unchanged.
+
 ## Design notes
 
 - Whole-file FFTs are zero-padded to a length with no prime factor above 7. For other lengths NumPy falls back to
