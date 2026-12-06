@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "christmas",
+  "work": "favorite-christmas-carols",
+  "movement": "ch8",
+  "audio": "Chapter8.mp3",
+  "lines": [
+    {"time":0,"text":"The Friendly Beasts · English words: Robert Davis, c. 1920; melody: Orientis partibus (12th-century French)","translation":"友善的动物 · 英文词：罗伯特·戴维斯，约1920年；曲：12世纪法国旋律《自东方》"},
+    {"time":10.7,"text":"Jesus our brother, kind and good,","translation":"耶稣我们的兄弟，仁慈又良善，"},
+    {"time":16.7,"text":"Was humbly born in a stable rude,","translation":"谦卑地生在简陋的马厩里，"},
+    {"time":22.5,"text":"And the friendly beasts around Him stood,","translation":"友善的动物们站在祂周围，"},
+    {"time":29.4,"text":"Jesus our brother, kind and good.","translation":"耶稣我们的兄弟，仁慈又良善。"},
+    {"time":37.2,"text":"“I,” said the donkey, shaggy and brown,","translation":"“我，”毛发蓬松的棕色驴子说，"},
+    {"time":41.4,"text":"“I carried His mother up hill and down;","translation":"“我驮着祂的母亲上山下山；"},
+    {"time":47.5,"text":"I carried His mother to Bethlehem town.”","translation":"我驮着祂的母亲到伯利恒城。”"},
+    {"time":53.7,"text":"“I,” said the donkey, shaggy and brown.","translation":"“是我，”毛发蓬松的棕色驴子说。"},
+    {"time":60.0,"text":"“I,” said the cow, all white and red,","translation":"“我，”红白相间的母牛说，"},
+    {"time":67.0,"text":"“I gave Him my manger for His bed;","translation":"“我把我的食槽给祂作床；"},
+    {"time":72.7,"text":"I gave Him my hay to pillow His head.”","translation":"我把我的干草给祂当枕头。”"},
+    {"time":79.3,"text":"“I,” said the cow, all white and red.","translation":"“是我，”红白相间的母牛说。"},
+    {"time":86.3,"text":"“I,” said the sheep with curly horn,","translation":"“我，”长着卷角的绵羊说，"},
+    {"time":92.1,"text":"“I gave Him my wool for His blanket warm;","translation":"“我把我的羊毛给祂作温暖的毯子；"},
+    {"time":97.9,"text":"He wore my coat on Christmas morn.”","translation":"圣诞清晨祂穿着我的外衣。”"},
+    {"time":104.9,"text":"“I,” said the sheep with curly horn.","translation":"“是我，”长着卷角的绵羊说。"},
+    {"time":112.0,"text":"Thus every beast by some good spell,","translation":"于是每一只动物，因着奇妙的魔力，"},
+    {"time":117.2,"text":"In the stable dark was glad to tell","translation":"在幽暗的马厩里欢喜地述说"},
+    {"time":123.9,"text":"Of the gift he gave Emmanuel,","translation":"它献给以马内利的礼物，"},
+    {"time":132.2,"text":"The gift he gave Emmanuel.","translation":"它献给以马内利的礼物。"}
+  ]
+});
