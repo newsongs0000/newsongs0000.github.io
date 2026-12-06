@@ -320,7 +320,9 @@ audio, for example for live singing. When you switch back to Auto, the highlight
 ## Maximized lyrics
 
 The **⤢** (maximize) button, at the right end of the playback controls, hides the left pane, the playback controls, the info pane and the song navigation buttons. Only the "now playing"
-title and the lyrics remain, in a larger font. This suits projecting lyrics for an audience. The keyboard still works:
+title and the lyrics remain, in a larger font. The title bar keeps a play / pause and a Sync button between the
+movement title and its translation, the titles and the two buttons together in the middle of the bar (each title cut
+with an ellipsis if they don't fit). This suits projecting lyrics for an audience. The keyboard still works:
 Space plays and pauses, and the arrow keys seek or step through lines. **Esc**, or the restore button (arrows
 pointing in, at the top right), restores the normal layout.
 

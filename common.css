@@ -1117,6 +1117,41 @@ body {
 #app.lyrics-maximized #btn-play-pause-max,
 #app.lyrics-maximized #btn-sync-max,
 #app.lyrics-maximized #btn-restore { display: inline-block; }
+/* ...as one group in the middle of the bar: the (work and) movement title, play / pause and Sync, then the title
+   translation; restore at the right end. The titles are cells of the bar's grid themselves (#now-playing doesn't
+   lay them out: display: contents), so the buttons go between them. The first column stays empty: the two outer
+   columns share the room left, so the group is centered (with long titles they get none, and the titles are cut
+   with an ellipsis). Without a title translation shown, its column is left out, so no gap is left for it */
+#app.lyrics-maximized #song-nav {
+  --np-btn-space: clamp(14px, 2.5vw, 28px);  /* between a title and the buttons: less on a phone */
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) auto auto minmax(0, auto) 1fr;
+  column-gap: 0;  /* the spaces are the margins below */
+}
+#app.lyrics-maximized #song-nav:has(#np-translation[hidden]) {
+  grid-template-columns: 1fr minmax(0, auto) auto auto 1fr;
+}
+/* (Row 1 given too: placed by column alone, the buttons, after both titles in the page, would go to a second row) */
+#app.lyrics-maximized #np-original { grid-area: 1 / 2; }
+#app.lyrics-maximized #btn-play-pause-max { grid-area: 1 / 3; }
+#app.lyrics-maximized #btn-sync-max { grid-area: 1 / 4; }
+#app.lyrics-maximized #np-translation { grid-area: 1 / 5; }
+#app.lyrics-maximized #btn-restore { grid-area: 1 / -2; justify-self: end; margin-left: 12px; }  /* the last column */
+/* The two buttons close together, with more room between them and the titles at either side (none at the right
+   without a title translation, so the group stays centered) */
+#app.lyrics-maximized #btn-play-pause-max { margin-left: var(--np-btn-space); }
+#app.lyrics-maximized #btn-sync-max { margin-left: 4px; margin-right: var(--np-btn-space); }
+#app.lyrics-maximized #song-nav:has(#np-translation[hidden]) #btn-sync-max { margin-right: 0; }
+/* Not each title over its lyrics column, nor at the two ends of the bar as on a phone; each cut with an ellipsis
+   when they don't fit. (Ids enough to win over those rules) */
+#app.lyrics-maximized #song-nav > #now-playing { display: contents; }
+#app.lyrics-maximized #song-nav > #now-playing > * {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* The maximize and restore buttons' icons (no labels): two arrows pointing out to the corners (maximize), and the
    reverse, two arrows pointing in to the middle (restore). Sized in rem, not em, so both are the same size although
    the buttons' font sizes differ */
