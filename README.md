@@ -637,6 +637,17 @@ assets/
       Chapter1..8-bg2.jpg  Image backgrounds, set 2: Chinese paintings (Song–Yuan), credited in backgrounds.md
       Chapter1..8.timing.js  lyrics + timing
       Lyrics.txt, *.pdf, *.md  source material and notes (not read by the app)
+  Christmas/               圣诞歌曲 — Favorite Christmas Carols (圣诞颂歌精选), 22 carols in 12 movements: one per band
+    artist.js              of the 1962 Voice of Firestone LP (Risë Stevens, Brian Sullivan, the Firestone Orchestra and
+                           Chorus), from the Internet Archive. A collection, not a composer: it has no picture of its own
+    FavoriteCarols/
+      work.js
+      work.jpg             the work's picture: Joseph Mohr's autograph of Silent Night (c. 1820), credited in backgrounds.md
+      Chapter1..12.mp3     audio: 6 bands per side; bands I, IV, IX and XII are medleys of 3–4 carols
+      Chapter1..12-bg.jpg  Image backgrounds: Nativity paintings and winter scenes, credited in backgrounds.md
+      Chapter1..12.timing.js  lyrics: English as sung (one verse of O Come, All Ye Faithful in Latin) + Chinese
+                           translation, a heading line per carol (title, authors, year); timed by forced alignment
+                           of the lyrics to the recording (stable-ts), checked against Whisper transcripts
   Handel/                  亨德尔 — Messiah (弥赛亚, HWV 56), 9 movements: one per band of the 1966 Philips LP set
     artist.js              (Colin Davis, London Symphony Orchestra), from the Internet Archive
     Handel.jpg             the artist's picture (Thomas Hudson's 1749 portrait, public domain)

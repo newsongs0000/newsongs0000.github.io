@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "christmas",
+  "work": "favorite-christmas-carols",
+  "movement": "ch3",
+  "audio": "Chapter3.mp3",
+  "lines": [
+    {"time":0,"text":"O Come, All Ye Faithful · attributed to John Francis Wade, c. 1743; English words: Frederick Oakeley, 1841","translation":"齐来崇拜 · 传为约翰·弗朗西斯·韦德作，约1743年；英译：弗雷德里克·奥克利，1841年"},
+    {"time":4.4,"text":"Alleluia! Alleluia! Alleluia!","translation":"哈利路亚！哈利路亚！哈利路亚！"},
+    {"time":15.2,"text":"O come, all ye faithful, joyful and triumphant,","translation":"信主的人，都来吧，欢欣又得胜，"},
+    {"time":25.8,"text":"O come ye, O come ye to Bethlehem;","translation":"来吧，来吧，来到伯利恒；"},
+    {"time":34.7,"text":"Come and behold Him, born the King of angels;","translation":"来看祂，天使之王已降生；"},
+    {"time":43.7,"text":"O come, let us adore Him,","translation":"来吧，我们来敬拜祂，"},
+    {"time":47.9,"text":"O come, let us adore Him,","translation":"来吧，我们来敬拜祂，"},
+    {"time":52.1,"text":"O come, let us adore Him, Christ the Lord.","translation":"来吧，我们来敬拜祂，主基督。"},
+    {"time":64.5,"text":"Adeste fideles, laeti triumphantes,","translation":"（拉丁文）信主的人，都来吧，欢欣又得胜，"},
+    {"time":72.4,"text":"Venite, venite in Bethlehem;","translation":"来吧，来吧，来到伯利恒；"},
+    {"time":82.7,"text":"Natum videte Regem angelorum;","translation":"来看那降生的天使之王；"},
+    {"time":90.9,"text":"Venite adoremus,","translation":"来吧，我们来敬拜，"},
+    {"time":95.4,"text":"Venite adoremus,","translation":"来吧，我们来敬拜，"},
+    {"time":99.0,"text":"Venite adoremus Dominum.","translation":"来吧，我们来敬拜主。"},
+    {"time":113.0,"text":"Sing, choirs of angels, sing in exultation,","translation":"天使的歌队啊，欢欣歌唱，"},
+    {"time":124.0,"text":"Sing, all ye citizens of heaven above!","translation":"天上的众民啊，齐来歌唱！"},
+    {"time":134.5,"text":"Glory to God, all glory in the highest;","translation":"荣耀归于神，至高之处尽都荣耀；"},
+    {"time":144.1,"text":"O come, let us adore Him,","translation":"来吧，我们来敬拜祂，"},
+    {"time":149.7,"text":"O come, let us adore Him,","translation":"来吧，我们来敬拜祂，"},
+    {"time":154.1,"text":"O come, let us adore Him,","translation":"来吧，我们来敬拜祂，"},
+    {"time":163.0,"text":"Christ the Lord!","translation":"主基督！"}
+  ]
+});
