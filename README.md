@@ -648,6 +648,14 @@ assets/
       Chapter1..12.timing.js  lyrics: English as sung (one verse of O Come, All Ye Faithful in Latin) + Chinese
                            translation, a heading line per carol (title, authors, year); timed by forced alignment
                            of the lyrics to the recording (stable-ts), checked against Whisper transcripts
+    FavoriteCarolsChinese/ 中文圣诞颂歌: 11 of those carols sung in Chinese, one movement per carol, from YouTube
+      work.js              (9 from the Christmas CD of a set of Chinese hymn CDs, performers unknown, uploaded by
+                           曾远山; 2 sung by the tenor Zhu Xiaoping, Ping Hymns). Each movement's video is in work.js
+      work.jpg             the work's picture: Gentile da Fabriano's Adoration of the Magi (1423), credited in backgrounds.md
+      Chapter1..11.mp3     audio, brought to −18 LUFS with a fixed gain
+      Chapter3-bg.jpg      the background of 三博士 (Gentile, cropped); the others are ../FavoriteCarols/ChapterN-bg.jpg
+      Chapter1..11.timing.js  lyrics: Chinese hymnal words as sung (from the videos' descriptions) + the English
+                           words they translate; each start time is the median of four Whisper/stable-ts estimates
   Handel/                  亨德尔 — Messiah (弥赛亚, HWV 56), 9 movements: one per band of the 1966 Philips LP set
     artist.js              (Colin Davis, London Symphony Orchestra), from the Internet Archive
     Handel.jpg             the artist's picture (Thomas Hudson's 1749 portrait, public domain)

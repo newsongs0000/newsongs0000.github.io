@@ -7,6 +7,7 @@ onePageMp3Artist({
   bio: "圣诞颂歌与圣诞歌曲：从中世纪的拉丁文颂歌、英国和德国的民间颂歌，到十九世纪英美的圣诗和儿童歌曲，每逢圣诞节在教会、家庭和街头传唱。歌词为英文原文，附中文翻译。",
   // no thumbnail: shows its first work's (the autograph of Silent Night)
   workFiles: [
-    "FavoriteCarols/work.js"
+    "FavoriteCarols/work.js",
+    "FavoriteCarolsChinese/work.js"
   ]
 });
