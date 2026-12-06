@@ -26,7 +26,7 @@ def decode(path, channels=1):
     probe = subprocess.run(
         ['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate',
          '-of', 'csv=p=0', path], capture_output=True, text=True, check=True)
-    sr = int(probe.stdout.strip())
+    sr = int(probe.stdout.strip().split(',')[0])  # ffprobe 8 adds an empty field when the stream has side data
     raw = subprocess.run(
         ['ffmpeg', '-v', 'error', '-i', path, '-vn', '-ac', str(channels), '-f', 'f32le', '-'],
         capture_output=True, check=True).stdout

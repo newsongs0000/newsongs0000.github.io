@@ -14,7 +14,7 @@ import numpy as np
 def probe_rate(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate',
                           '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout
-    return int(out.strip())
+    return int(out.strip().split(',')[0])  # ffprobe 8 adds an empty field when the stream has side data
 
 
 def decode(path, start=None, duration=None):
