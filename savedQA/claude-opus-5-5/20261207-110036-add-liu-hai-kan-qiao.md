@@ -119,3 +119,44 @@ Rename to match
 Renamed the first work to **刘海砍樵（陈适宜、夏思娓）** (Liu Hai Cuts Firewoods (Chen Shiyi, Xia Siwei)) in
 `LiuHaiKanQiao/work.js` (title, titleTranslation, titleSort), so it matches 刘海砍樵（李左、申云）. It still sorts
 first in the tree. Regenerated its `work.txt` and `work.pdf` and updated the README's project structure.
+
+## Ask 7
+
+add 《打鸟》申云演毛姑娘
+
+(and, sent while the work was in progress: "also video locally")
+
+## Answer
+
+**Search.** The only recording online with 申云 as 毛姑娘 is a 1:43 excerpt on Bilibili:
+https://www.bilibili.com/video/BV1baPDeZE86/, uploaded 2025-02-03 by 手摘桂蕊待向少年抛. Its description says little
+footage of her in this play exists and that she was never satisfied with this one. The full-length videos found all
+have other casts:
+
+- 唐钟璧, with 张建军 and 钟宜淳: YouTube NYqXOInYkAw, also on Bilibili as BV13x411Q7J4
+- 李湘玲, with 赵伟雄, 邵东花鼓戏剧团: BV1Ar4y1w7Mq
+- 邓倩, with 张秋荣, 邵阳, 2017: BV16A411H7Un
+
+**Added** the 申云 excerpt as a new work under 花鼓戏 Huagu Opera: **打鸟（申云）** (Bird Hunting (Shen Yun)), with one
+movement, 到春来（选段） (Spring Has Come (excerpt)), in `assets/HuaguOpera/DaNiaoShenYun/`.
+
+- **Lyrics:** 17 lines read from the pink subtitles by OCR, including the cues （燕叫声） and （枪声）, each checked by eye
+  and translated into English. The final call 三毛箭！ is Miss Mao's: she waves to him as he enters.
+- **Audio:** the source is −5 LUFS with peaks over full scale. A fixed −13 dB gives −18 LUFS, with a 0.3 s fade at the
+  end because the clip stops mid-scene.
+- **Pictures** (public domain, from Commons):
+  - background: *Swallow on Flowering Peach Branch* (Ming, Cleveland, CC0)
+  - work picture: Ju Lian's *Peony and Butterflies*
+- **Video saved locally** at `DaNiaoShenYun/local/DaNiao-BV1baPDeZE86.mp4` (720p, 7 MB), git-ignored.
+- **Other files:** `artist.js` (workFiles), `README.md`, `work.txt` and `work.pdf`.
+- **Checked** in headless Chrome: at 1:27 the line 你为何一去不归？ is highlighted.
+
+## Ask 8
+
+save video lcally
+
+## Answer
+
+The 申云 excerpt was already saved at `assets/HuaguOpera/DaNiaoShenYun/local/DaNiao-BV1baPDeZE86.mp4`. The full-length
+打鸟 found while searching (唐钟璧, 张建军, 钟宜淳; YouTube NYqXOInYkAw; 480p, 41 min) is now also saved, at
+`assets/HuaguOpera/local/DaNiao-TangZhongbi-NYqXOInYkAw.mp4`. Both are git-ignored.
