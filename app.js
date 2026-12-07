@@ -24,6 +24,7 @@ const APP_DATA = {
   artistFiles: [
     "assets/Christmas/artist.js",
     "assets/Handel/artist.js",
+    "assets/HuaguOpera/artist.js",
     "assets/HuangAnlun/artist.js",
     "assets/Mozart/artist.js",
     "assets/Verdi/artist.js"
