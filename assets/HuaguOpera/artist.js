@@ -8,6 +8,7 @@ onePageMp3Artist({
   // no thumbnail: shows its first work's (the Yuan-dynasty painting of Liu Haichan)
   workFiles: [
     "LiuHaiKanQiao/work.js",
-    "LiuHaiKanQiaoLiZuo/work.js"
+    "LiuHaiKanQiaoLiZuo/work.js",
+    "DaNiaoShenYun/work.js"
   ]
 });

@@ -696,6 +696,13 @@ assets/
       Chapter1..4.timing.js  lyrics: as in the video's burned-in subtitles (OCR, checked by eye) + English
                            translation, the speaker named when it changes; timed from the subtitles
       local/               the source video (kept out of git by .gitignore)
+    DaNiaoShenYun/         打鸟（申云）: a 1:43 excerpt of the Shaoyang Huagu play 打鸟, Miss Mao's spring song sung by
+      work.js              Shen Yun, https://www.bilibili.com/video/BV1baPDeZE86/ (the only recording of her in it found)
+      work.jpg             the work's picture: Ju Lian's Peony and Butterflies, credited in backgrounds.md
+      Chapter1.mp3         audio, brought to −18 LUFS with a fixed gain
+      Chapter1-bg.jpg      Image background: Swallow on Flowering Peach Branch (Ming), credited in backgrounds.md
+      Chapter1.timing.js   lyrics: as in the video's subtitles + English translation; timed from the subtitles
+      local/               the source video (kept out of git by .gitignore)
   Mozart/                  莫扎特 — Requiem (安魂曲, K. 626), 6 movements: one per band of the 1971 Deutsche
     artist.js              Grammophon LP (Karl Böhm, Wiener Philharmoniker), from the Internet Archive
     Mozart.jpg             the artist's picture (Barbara Krafft's 1819 portrait, public domain)
