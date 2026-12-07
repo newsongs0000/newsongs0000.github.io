@@ -674,6 +674,28 @@ assets/
       Chapter1..9.mp3      audio: Nos. 1–55 as numbered in the video (Sinfonia = No. 1, Amen = No. 55)
       Chapter1..9.timing.js  lyrics: Chinese as sung + English libretto, timed from the video's subtitles;
                            the backgrounds are Messiah/Chapter1..9-bg.jpg
+  HuaguOpera/              花鼓戏 — Huagu opera. A genre, not a composer: it has no picture of its own
+    artist.js
+    LiuHaiKanQiao/         刘海砍樵（陈适宜、夏思娓）: the Changsha Huagu play, 3 movements cut from one live video (Hunan Huagu Opera
+      work.js              Protection and Inheritance Center; Chen Shiyi, Xia Siwei; 8th Chinese Opera Culture Week,
+                           Beijing, 2024), https://www.bilibili.com/video/BV1gTH2zDE5P/
+      work.jpg             the work's picture: Liu Haichan (Yuan dynasty), credited in backgrounds.md
+      Chapter1..3.mp3      audio: 砍樵, 相会, 比古调, cut at two pauses; one fixed gain to −18 LUFS for the whole video
+      Chapter1..3-bg.jpg   Image backgrounds: a woodcutter, a wood-girl, the Cowherd and the Weaver Girl, credited
+                           in backgrounds.md
+      Chapter1..3.timing.js  lyrics: Changsha-dialect words and dialogue as in the video's burned-in subtitles (read
+                           by OCR and checked by eye) + English translation, the speaker named when it changes;
+                           timed from the subtitles
+      local/               the source video (kept out of git by .gitignore)
+    LiuHaiKanQiaoLiZuo/    刘海砍樵（李左、申云）: a longer version, 4 movements cut from a stage video of the Hunan
+      work.js              Huagu Opera Theatre (adapted by Yin Hanguang; Li Zuo, Shen Yun; year unknown),
+                           https://www.youtube.com/watch?v=f65xGgYl6r0
+      Chapter1..4.mp3      audio: 砍樵, 相会, 追赶, 比古调, cut at three pauses; one fixed gain to −18 LUFS
+      Chapter3-bg.jpg      the background of 追赶 (Chen Hongshou), credited in backgrounds.md; the others and
+                           the work's picture are ../LiuHaiKanQiao's
+      Chapter1..4.timing.js  lyrics: as in the video's burned-in subtitles (OCR, checked by eye) + English
+                           translation, the speaker named when it changes; timed from the subtitles
+      local/               the source video (kept out of git by .gitignore)
   Mozart/                  莫扎特 — Requiem (安魂曲, K. 626), 6 movements: one per band of the 1971 Deutsche
     artist.js              Grammophon LP (Karl Böhm, Wiener Philharmoniker), from the Internet Archive
     Mozart.jpg             the artist's picture (Barbara Krafft's 1819 portrait, public domain)
