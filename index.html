@@ -96,6 +96,21 @@
           <button class="ctrl-btn" data-pictures="1">1</button>
           <button class="ctrl-btn" data-pictures="2">2</button>
         </div>
+        <!-- Repeat (see REPEAT in app.js): Artist or Song plays the selected movement's artist or work over and over
+             (click the lit one again to stop); the order buttons, icons only: in order, or random -->
+        <div id="repeat-toggle" role="group" aria-label="Repeat">
+          <span id="repeat-toggle-label">Repeat:</span>
+          <button class="ctrl-btn" data-repeat="artist" title="Repeat the artist: play all its songs over and over (click again to stop)">Artist</button>
+          <button class="ctrl-btn" data-repeat="song"   title="Repeat the song: play all its movements over and over (click again to stop)">Song</button>
+          <span id="repeat-order" role="group" aria-label="Repeat order">
+            <button class="ctrl-btn" data-order="sort" title="Repeat in order, as in the song list"
+                    aria-label="In order"><svg viewBox="0 0 12 12" aria-hidden="true"><path
+                    d="M1 2.5h6M1 6h6M1 9.5h6M10 1.5v9M8.3 8.8 10 10.5l1.7-1.7"/></svg></button>
+            <button class="ctrl-btn" data-order="random" title="Repeat in random order (shuffle)"
+                    aria-label="Random order"><svg viewBox="0 0 12 12" aria-hidden="true"><path
+                    d="M1 3.5h2C6 3.5 6 8.5 9 8.5h2M1 8.5h2C6 8.5 6 3.5 9 3.5h2M9.5 2 11 3.5 9.5 5M9.5 7 11 8.5 9.5 10"/></svg></button>
+          </span>
+        </div>
       </div>
     </div>
   </aside>

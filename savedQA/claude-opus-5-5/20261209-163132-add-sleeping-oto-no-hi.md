@@ -70,3 +70,41 @@ error is the expected 404 for each clip's missing `.timing.js` (no lyrics).
 - Auto-advance goes on from the last clip (XII) to Verdi's Requiem, as data order goes from artist to artist. For
   sleep, it may be better to stop at the end of the Sleeping work. I can add that if you want.
 - Nothing was committed.
+
+---
+
+## Ask 2
+
+Add feature of repeat playing mode to view options:
+level: artist, song
+order: random, sort - use icon only
+
+## Answer 2
+
+A new last row in VIEW OPTIONS: **Repeat: [Artist] [Song] [in-order icon] [random icon]**.
+
+- **Level:** Artist and Song are toggles. Artist repeats every movement of the selected movement's artist, and Song
+  every movement of its work. Clicking the lit button again stops repeating, which is the default. So there is no
+  separate Off button, and the row fits the 280 px pane.
+- **Order:** icon-only buttons, enabled while repeating:
+  - **In order** (lines and a down arrow): the tree's order (works alphabetical, then movements), wrapping around.
+  - **Random** (crossed arrows): each movement once in a shuffled order, starting from the selected one. Then a new
+    shuffle starts, which never begins with the movement just played.
+- **Playback:** while repeating, a movement's end and Prev/Next follow the repeat order and wrap. Prev/Next are
+  never disabled then. ▶ on a selected work or artist starts at a random movement in random order.
+- **URL:** kept in `repeat` (off | artist | song) and `repeat-order` (sort | random).
+- **Changes:** `index.html`, `index1.html` (the row), `common.css` (icon styles), `app.js` (REPEAT section;
+  `goToNeighbor` now drives Prev/Next and auto-advance; `updateNavButtons`, `playSelection`) and the README (View
+  Options list, a new Repeat section, and both URL parameters).
+
+### Tested (Chrome)
+
+- **Song + in order:** XI → XII → I (wrap). Prev goes I → XII. When a movement ends, I starts playing.
+- **Song + random:** 24 Nexts gave two full rounds of all 12, never the same clip twice in a row.
+- **Artist + in order (Huagu opera):** 打鸟 → 刘海砍樵 (3 movements) → 刘海砍樵 李左 (4 movements) → 打鸟 again.
+- **Artist + random:** ▶ on the selected artist started at a different clip each time.
+- **Off:** clicking the lit level turned repeat off and disabled the order icons.
+- **Reload:** the settings came back from the URL.
+- **Row width:** the row fits in the left pane.
+
+Not committed.
