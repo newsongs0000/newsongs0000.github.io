@@ -163,3 +163,71 @@ the checkboxes, undo this change, but fix the issue on mobile
   buttons lit, including the one just tapped off. Computers are unaffected (the rule applies only without hover).
 
 Not committed.
+
+---
+
+## Ask 5
+
+Some songs are too loud, some too low; make them close to the same level; If possible, make the transition smooth
+
+## Answer 5
+
+**Before:** the 83 movements ranged from −26.1 to −16.1 LUFS (a 10 LU spread). The quietest were Chinese Requiem VI
+and Verdi's Lux aeterna, and the loudest Verdi's Sanctus. The 音の日 clips were at −23 LUFS on purpose. Several
+files start or end in mid-sound: Huagu cuts, LP bands of continuous music (Mozart, Verdi), and the Chinese Requiem.
+
+**Target:** −18 LUFS, the level most newer works already had. Files within 1.5 LU of it were left alone, which keeps
+git churn down (`.git` is already 1.4 GB).
+
+**New script:** `scripts/level-loudness/level.py` (documented in `scripts/README.md`). It reports by default, and with
+`--apply` it levels, in place, each file that is >1.5 LU off or starts / ends in mid-sound:
+
+- **Gain:** one fixed gain, so the dynamics inside a movement are kept.
+- **Limiter:** at −1.5 dBFS, delay compensated, so the lyrics' timing doesn't move.
+- **Fades:** 0.3 s in / 1.5 s out, only where the file starts / ends in mid-sound.
+- **Size:** MP3s are re-encoded at their original average bitrate, so sizes stay the same (the published tree is 842
+  MB of the 1 GB Pages limit). The cover picture and tags are kept.
+- **Tag:** each leveled file gets `level_loudness`, so later runs skip it. Re-checking a fade after the fact proved
+  unreliable, and a second pass would only lose quality.
+
+**Applied:**
+
+- **MP3s:** 39 of them, all from the originals in git, in one pass. Now −18.0 to −18.2 LUFS, peaks ≤ −1.3 dBFS.
+  Durations are unchanged, the time offset against the originals is 0.00 ms, and the files are 15 MB smaller in
+  total.
+- **Videos:** the 12 videos' sound was re-encoded from the downloads at −18 LUFS (limiter −1.5 dBFS). The work.js
+  description no longer says −23 LUFS.
+- **Result:** all 83 movements now range from −19.5 to −16.7 LUFS (stdev 0.4).
+- **Chinese Requiem:** it needed up to +8 dB. The limiter acts on 0.3–1.4% of each movement (accents), mostly by less
+  than 3 dB.
+
+**Smooth transitions:** each work is at the same level as the next, and the fades remove the abrupt starts and stops
+where movements were cut from longer recordings. Fades are baked into the files rather than done in the app. iPhones
+ignore `audio.volume`, and Web Audio would silence the page opened from `file://` in Chrome and stop in the
+background on iOS.
+
+**Notes:**
+
+- When committed, the 39 changed MP3s (438 MB) add about that much to `.git`.
+- Checked in the app: Chinese Requiem VI plays with its full length (10:55), and its lyrics stay in step.
+- The 39 MP3s, README.md, scripts/README.md and the Sleeping work.js are not committed.
+
+---
+
+## Ask 6
+
+I want to change the Sleeping aritist only
+
+## Answer 6
+
+- **Reverted:** the 39 leveled MP3s of the other artists were restored from git (`git restore`), so they are
+  byte-for-byte the originals again.
+- **Kept:** Sleeping's 12 videos stay at −18 LUFS, as committed in `06826d0`. The script reports 0 of 12 to level.
+- **Wording:**
+  - The Sleeping work.js description now says "−18 LUFS, about as loud as most other works" (Chinese: 与大多数作品相近).
+  - README.md: the Loudness note now says only Sleeping has been leveled, and the "every movement is at −18 LUFS"
+    note was removed from Project structure.
+  - scripts/README.md: "Applied … to Sleeping only"; the Chinese Requiem numbers are marked as a trial, not kept.
+- **Unchanged:** the script `scripts/level-loudness/level.py` (committed by the user) is kept as a tool.
+
+Not committed: README.md, scripts/README.md, the Sleeping work.js and this record.
