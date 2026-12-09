@@ -8,6 +8,8 @@ Helper scripts for maintaining the assets. Run everything from the repository ro
   OpenAI Whisper, and ffmpeg.
 - The [denoise-audio](denoise-audio/README.md) scripts, which find and remove high-frequency noise from MP3 files,
   need Python 3 with NumPy, and ffmpeg.
+- [level-loudness](#level-loudness), which brings a work's movements to −18 LUFS and fades the ones that start or end
+  in mid-sound, needs Python 3 and ffmpeg (with libmp3lame) only.
 - The [denoise-audio-v2](denoise-audio-v2/README.md) scripts, which remove the wobbling whines and the hiss from
   `assets/Handel/MessiahChinese` (replacing the notch filters of denoise-audio for those files), need Python 3 with
   NumPy, and ffmpeg.
@@ -204,3 +206,36 @@ To edit an existing timing file the same way, start from `timing_to_tsv.py` inst
 ```sh
 python3 scripts/timing-from-audio/timing_to_tsv.py assets/Handel/Messiah/Chapter5.timing.js > Chapter5.tsv
 ```
+
+## level-loudness
+
+[level-loudness/level.py](level-loudness/level.py) brings movements to the same loudness, −18 LUFS, so no movement is
+much louder or softer than the one before it, and smooths the change from one movement to the next.
+
+```sh
+python3 scripts/level-loudness/level.py                                   # report on every file under assets/
+python3 scripts/level-loudness/level.py assets/Verdi/Requiem              # report on one work
+python3 scripts/level-loudness/level.py --apply assets/Verdi/Requiem      # level the files that need it, in place
+```
+
+It measures each MP3 and MP4 (folders under `local/` are skipped) and levels a file when:
+
+- its loudness is more than 1.5 LU off **−18 LUFS** (the integrated loudness of EBU R 128), or
+- it starts or ends in mid-sound: once at −18 LUFS, its first or last 0.1 s would be louder than −40 dBFS (a band cut
+  out of a continuous recording, a clip that starts mid-scene).
+
+Leveling a file:
+
+- **Gain.** One fixed gain to −18 LUFS, so the dynamics inside the movement stay as they were. A limiter at
+  −1.5 dBFS (sample peak) holds the few peaks that the gain pushes over full scale. In a trial on a quiet, very
+  dynamic work (the Chinese Requiem, not kept) it acted on about 1% of the time (accents and climaxes), mostly by
+  less than 3 dB. Its delay is compensated, so the lyrics' timing doesn't move.
+- **Fades.** A 0.3 s fade in if the file starts in mid-sound, a 1.5 s fade out if it ends in mid-sound.
+- **Encoding.** MP3: LAME at the original's average bitrate (ABR), so the file keeps its size, with its cover
+  picture and tags. MP4: the audio as AAC at its bitrate; the video is copied as it is. The duration doesn't change.
+- **Tag.** The file gets the tag `level_loudness` (`-18.0 LUFS`), and later runs leave it alone, since leveling it
+  again would only lose quality. To redo a file, start from its original (e.g. `git show <commit>:<path>`).
+
+Applied in December 2026 to Sleeping only: the 12 videos of 音の日, whose sound was re-encoded from the downloads by
+the same rules (from −23 to −18 LUFS). The other works are as they were, from −26 to −16 LUFS; run the script without
+`--apply` to see each file.

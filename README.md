@@ -531,6 +531,16 @@ assets/<Artist>/<Work>/Chapter1-bg.jpg     # the movement's picture, shown befor
 assets/<Artist>/<Work>/Chapter1.timing.js  # lyrics + timing (optional: no file = no lyrics)
 ```
 
+**Loudness.** Most works are at about −18 LUFS. [scripts/level-loudness](scripts/README.md#level-loudness) reports
+a work's loudness, and with `--apply` brings its files to −18 LUFS, in place, with a short fade where a file starts or
+ends in mid-sound. A leveled file is tagged and left alone afterwards. So far only Sleeping (音の日) has been leveled
+with it.
+
+```sh
+python3 scripts/level-loudness/level.py assets/<Artist>/<Work>          # report only
+python3 scripts/level-loudness/level.py --apply assets/<Artist>/<Work>  # level the files that need it
+```
+
 ### 2. Describe the artist — `assets/<Artist>/artist.js`
 
 ```javascript
@@ -758,8 +768,8 @@ assets/
       work.js              rain, distant trains, a steam locomotive's firebox, ...), loud ones and clear conversation
                            left out; each post is linked in work.js and the posters are credited in the description
       Chapter1..12.mp4     the videos (no lyrics): 480p H.264 (at most 30 fps, CRF 33) + AAC 96 kb/s, 19 MB in all;
-                           brought to −23 LUFS (5 dB softer than the music) with a fixed gain, peaks limited to
-                           −6 dBFS, 0.5 s fade in and 1 s fade out
+                           brought to −18 LUFS with a fixed gain, peaks limited to −1.5 dBFS, 0.5 s fade in and
+                           1 s fade out
       Chapter1..12.jpg     a frame of each video, shown before playback; Chapter4.jpg is the work's picture too
   Verdi/                   威尔第 — Requiem (安魂曲, Messa da Requiem), 8 movements: one per band of the 1961 RCA
     artist.js              Victor 2-LP set (Fritz Reiner, Wiener Philharmoniker), from the Internet Archive
