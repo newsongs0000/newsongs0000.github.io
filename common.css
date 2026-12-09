@@ -1003,10 +1003,11 @@ body {
   text-align: right;
 }
 
-/* ─── Lyrics highlight mode toggle, and the background toggle (a row of its own, the last of the View Options) ─── */
+/* ─── Lyrics highlight mode toggle, the background toggle and the repeat toggle (a row of its own each) ─── */
 #mode-toggle,
 #background-toggle,
-#pictures-toggle {
+#pictures-toggle,
+#repeat-toggle {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1014,15 +1015,31 @@ body {
 }
 
 #background-toggle,
-#pictures-toggle { flex-basis: 100%; }
+#pictures-toggle,
+#repeat-toggle { flex-basis: 100%; }
 #pictures-toggle[hidden] { display: none; }  /* display: flex above would override the hidden attribute */
 
 #mode-toggle-label,
 #background-toggle-label,
-#pictures-toggle-label {
+#pictures-toggle-label,
+#repeat-toggle-label {
   font-size: 0.72rem;
   color: var(--text-muted);
   margin-right: 2px;
+}
+
+/* Repeat (see REPEAT in app.js): the order buttons, icons only, a little apart from the level buttons; drawn in lines
+   like Sync's crosshair, the size of the text beside them */
+#repeat-order { display: flex; gap: 4px; margin-left: 6px; }
+#repeat-order svg {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Pressed state for toggle buttons (highlight mode) */

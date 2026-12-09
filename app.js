@@ -483,7 +483,9 @@ function updateTimeInUrl() {
      bg              none | graphics | image, the lyrics background (default graphics; see BACKGROUND)
      pictures        1 | 2, which version of the movements' pictures the image background shows
                      (default 1; see PICTURE VERSIONS)
-   index.html?highlight-mode=manual&mute=1&show=translation&font=150&chinese-width=45&songs=open&timing=open&view-options=open&info=open&bg=image
+     repeat          off | artist | song, what plays over and over (default off; see REPEAT)
+     repeat-order    sort | random, the order it plays in (default sort; see REPEAT)
+   index.html?highlight-mode=manual&mute=1&show=translation&font=150&chinese-width=45&songs=open&timing=open&view-options=open&info=open&bg=image&repeat=artist&repeat-order=random
 ================================================================ */
 function urlParam(name) {
   return new URLSearchParams(location.search).get(name);
@@ -2137,12 +2139,9 @@ onMedia('pause', () => {
 });
 
 onMedia('ended', () => {
-  // Auto-advance to next movement
-  const idx = currentFlatIdx();
-  if (idx >= 0 && idx < state.allMovements.length - 1) {
-    const next = state.allMovements[idx + 1];
-    loadMovement(next.composer, next.work, next.data, true);
-  }
+  // Auto-advance to the next movement: in the repeat order while repeating (see REPEAT), else in data order,
+  // stopping after the last
+  goToNeighbor(1, true);
 });
 
 onMedia('error', () => {
@@ -2156,13 +2155,14 @@ onMedia('error', () => {
 ================================================================ */
 // Play the selected movement; a selected work (see SELECT WORK) plays from its first movement,
 // and a selected artist (see SELECT ARTIST) from the first movement of its first work
+// (while repeating in random order, from a random one of them: see REPEAT)
 function playSelection() {
   const work = currentWork();
-  if (work && !currentMovement()) {
-    const first = work.movements?.[0];
-    if (first) loadMovement(currentArtist(), work, first, true);
-  } else if (!work && currentArtist()) {
-    const first = navNeighbors().next;
+  if (currentArtist() && !currentMovement()) {
+    const entries = state.allMovements.filter(e => work ? e.work === work : e.composer === currentArtist());
+    const first = repeat.level !== 'off' && repeat.order === 'random'
+      ? entries[Math.floor(Math.random() * entries.length)]
+      : entries[0];
     if (first) loadMovement(first.composer, first.work, first.data, true);
   } else if (audio.src) {
     audio.play().catch(() => {});
@@ -2217,15 +2217,131 @@ document.getElementById('progress-bar').addEventListener('input', e => {
   }
 });
 
-document.getElementById('btn-prev').addEventListener('click', () => {
-  const entry = navNeighbors().prev;
-  if (entry) loadMovement(entry.composer, entry.work, entry.data, state.isPlaying);
+document.getElementById('btn-prev').addEventListener('click', () => goToNeighbor(-1, state.isPlaying));
+document.getElementById('btn-next').addEventListener('click', () => goToNeighbor(1, state.isPlaying));
+
+/* ================================================================
+   REPEAT
+   The Repeat buttons pick what plays over and over (the level) and in
+   which order. Level, toggle buttons (click the lit one again to stop
+   repeating, the default):
+     artist  every movement of the selected movement's artist (all its works)
+     song    every movement of the selected movement's work
+   Order, icon buttons (enabled while repeating):
+     sort    as in the tree: the works sorted, each work's movements in
+             their order; back to the first after the last
+     random  each movement once, in a random order (from the one selected),
+             then a new random order, which doesn't start with the movement
+             just played
+   While repeating, the end of a movement and Prev / Next go through that
+   order, wrapping around, instead of the data order (see PLAYBACK
+   CONTROLS); ▶ on a selected work or artist starts at a random movement of
+   it in random order. Selecting another movement continues the order from
+   it, and one of another artist (or work) repeats that one instead. Kept in
+   the URL parameters repeat and repeat-order (see VIEW OPTIONS IN URL).
+================================================================ */
+const REPEAT_LEVELS = ['off', 'artist', 'song'];
+const REPEAT_ORDERS = ['sort', 'random'];
+const repeatLevelBtns = [...document.querySelectorAll('#repeat-toggle [data-repeat]')];
+const repeatOrderBtns = [...document.querySelectorAll('#repeat-toggle [data-order]')];
+
+const repeat = {
+  level: 'off',
+  order: 'sort',
+  key:   null,  // what the list below was made for: level, order and the artist or work
+  list:  []     // the flat-list entries of the movements repeated, in the order they play
+};
+
+function setRepeat(level, order) {
+  repeat.level = level;
+  repeat.order = order;
+  repeat.key = null;  // a new list, from the selected movement
+  rewriteUrlParams({ repeat: level, 'repeat-order': order });
+  repeatLevelBtns.forEach(btn => {
+    const on = btn.dataset.repeat === level;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on);
+  });
+  repeatOrderBtns.forEach(btn => {
+    const on = btn.dataset.order === order;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.disabled = level === 'off';
+  });
+  updateNavButtons();
+}
+
+// True while a movement is selected and a level is picked
+function repeatOn() {
+  return repeat.level !== 'off' && !!currentMovement();
+}
+
+// The movements repeated with the selected one, as in the tree (see sortedWorks)
+function repeatScope(entry) {
+  return sortedWorks(entry.composer)
+    .filter(work => repeat.level === 'artist' || work === entry.work)
+    .flatMap(work => state.allMovements.filter(e => e.work === work));
+}
+
+// The entries in random order (Fisher-Yates)
+function shuffled(entries) {
+  const list = [...entries];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+// The repeat order of the selected movement's artist or work; made anew when the level, the order or the
+// artist or work changes. A random order starts with the selected movement
+function repeatList() {
+  const entry = movementEntry(currentMovement());
+  const key = [repeat.level, repeat.order, entry.composer.id, repeat.level === 'song' ? entry.work.id : ''].join('/');
+  if (key !== repeat.key) {
+    const scope = repeatScope(entry);
+    repeat.key = key;
+    repeat.list = repeat.order === 'random' ? [entry, ...shuffled(scope.filter(e => e !== entry))] : scope;
+  }
+  return repeat.list;
+}
+
+// The entry after (delta 1) or before (delta -1) the selected movement in the repeat order, wrapping around. In
+// random order, after the last a new random order starts, with the movement just played at its end, so it isn't
+// played twice in a row
+function repeatStep(delta) {
+  const list = repeatList();
+  const idx = list.indexOf(movementEntry(currentMovement()));
+  if (delta > 0 && idx === list.length - 1 && repeat.order === 'random' && list.length > 1) {
+    repeat.list = [...shuffled(list.slice(0, -1)), list[idx]];
+    return repeat.list[0];
+  }
+  return list[(idx + delta + list.length) % list.length];
+}
+
+// Prev / Next and the end of a movement: the movement before or after the selected one, in the repeat order while
+// repeating, else in data order (see navNeighbors)
+function goToNeighbor(delta, autoplay) {
+  const entry = repeatOn() ? repeatStep(delta) : navNeighbors()[delta > 0 ? 'next' : 'prev'];
+  if (entry) loadMovement(entry.composer, entry.work, entry.data, autoplay);
+}
+
+repeatLevelBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    setRepeat(repeat.level === btn.dataset.repeat ? 'off' : btn.dataset.repeat, repeat.order);
+    btn.blur();  // so Space doesn't re-activate the button
+  });
 });
 
-document.getElementById('btn-next').addEventListener('click', () => {
-  const entry = navNeighbors().next;
-  if (entry) loadMovement(entry.composer, entry.work, entry.data, state.isPlaying);
+repeatOrderBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    setRepeat(repeat.level, btn.dataset.order);
+    btn.blur();  // so Space doesn't re-activate the button
+  });
 });
+
+setRepeat(REPEAT_LEVELS.includes(urlParam('repeat')) ? urlParam('repeat') : 'off',
+          REPEAT_ORDERS.includes(urlParam('repeat-order')) ? urlParam('repeat-order') : 'sort');
 
 /* ================================================================
    KEYBOARD SHORTCUTS
@@ -2316,10 +2432,11 @@ function navNeighbors() {
   return first < 0 ? {} : { prev: list[first - 1], next: list[first] };
 }
 
+// While repeating, Prev and Next always have somewhere to go: they wrap around (see REPEAT)
 function updateNavButtons() {
   const { prev, next } = navNeighbors();
-  document.getElementById('btn-prev').disabled = !prev;
-  document.getElementById('btn-next').disabled = !next;
+  document.getElementById('btn-prev').disabled = !prev && !repeatOn();
+  document.getElementById('btn-next').disabled = !next && !repeatOn();
 }
 
 function resetProgress() {

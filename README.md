@@ -17,6 +17,8 @@ lyrics and highlights the line being sung. A movement can also be a short video,
     - [Running an HTTP server](#running-an-http-server)
   - [Screen layout](#screen-layout)
   - [Playing music](#playing-music)
+    - [Silent and sound pages](#silent-and-sound-pages)
+    - [Repeat](#repeat)
   - [Lyrics highlight modes](#lyrics-highlight-modes)
   - [Maximized lyrics](#maximized-lyrics)
   - [Keyboard shortcuts](#keyboard-shortcuts)
@@ -142,14 +144,17 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     [highlight mode](#lyrics-highlight-modes). The player starts in Manual.
   - **Show: ☑ Orig ☑ Transltn** (Original and Translation, under them) chooses which lyrics the panel shows, and which titles the top
     bar shows. See **Translation** below.
-  - **Audio: ☑ Mute** (the last row; not on `index1.html`, see [Silent and sound pages](#silent-and-sound-pages))
+  - **Audio: ☑ Mute** (not on `index1.html`, see [Silent and sound pages](#silent-and-sound-pages))
     silences the audio without stopping it. The music keeps playing with no sound, so the lyrics are highlighted, the
     progress bar moves and the keyboard works exactly as usual. This suits showing the timed lyrics while the music is
     performed live. Your choice stays when you go to another movement, and is kept in the `mute` URL parameter. On
     `index1.html` the row is just **Font:** (the lyrics size buttons), because the audio is always silent.
   - **BG: None | Graphics | Image** (Background) chooses what is behind the lyrics panel. See **Background** below.
-  - **Image set: 1 | 2** (the last row; only in the Image background mode, for a movement that has two sets of
+  - **Image set: 1 | 2** (only in the Image background mode, for a movement that has two sets of
     pictures, such as 安魂曲) picks which set the Image background shows. See **Background** below.
+  - **Repeat: Artist | Song**, then two icons, **in order** (lines and a down arrow) and **random** (crossed arrows)
+    (the last row) plays the selected movement's artist or song (work) over and over, in order or shuffled. See
+    [Repeat](#repeat).
   - **Smartphone layout** (window 700 px wide or narrower). The playback controls are at the top of the screen, then
     the navigation pane, then the rest of the player (song navigation, lyrics, info pane). The navigation pane is as
     tall as its content (the tree and the View Options panel) up to 64% of the height, then the tree scrolls. The
@@ -167,6 +172,7 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
   is always on a row of its own below them.
 - **Song navigation section** (below the playback controls)
   - **◀ Prev / Next ▶** go to the previous or next movement. If music is playing, the new movement starts playing.
+    While repeating, they follow the repeat order and wrap around (see [Repeat](#repeat)).
   - **Now playing** shows the work title and the movement number and title, then both translations (if any)
     after them, without parentheses, e.g. "安魂曲 I. 永远安息  Requiem I. Eternal Rest". It follows the **Show**
     check boxes: with only Original checked it shows "安魂曲 I. 永远安息", and with only Translation checked
@@ -266,7 +272,8 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
 1. In the left tree, open an artist and then a work (each one's picture and information appear), and click a movement. Its
    lyrics, picture and work information appear.
 2. Click the picture, or press ▶ or Space, to play.
-3. When a movement ends, the next one starts automatically.
+3. When a movement ends, the next one starts automatically (while repeating, the next in the repeat order: see
+   [Repeat](#repeat)).
 
 The default page, `index.html`, plays the recording's sound (see below). To show the timed lyrics with no sound,
 open `index1.html` instead.
@@ -285,11 +292,32 @@ open `index1.html` instead.
 
 The two pages differ only in that check box (and the page title); both use the same `app.js` and `common.css`.
 
-Prev, Next and auto-advance use the **data order**: artists as listed in `APP_DATA.artistFiles` in `app.js`, works
+Without repeat, Prev, Next and auto-advance use the **data order**: artists as listed in `APP_DATA.artistFiles` in `app.js`, works
 as listed in each artist's `workFiles`, then movements as listed in `work.js`. This order can differ from the
 alphabetical order of the tree.
 
 If a movement's MP3 file (or video) is missing, its lyrics still display. The browser console logs a warning.
+
+### Repeat
+
+The last row of the VIEW OPTIONS panel, **Repeat: Artist | Song** and two icons, plays the same music over and
+over, e.g. the clips of Sleeping / 音の日 all night.
+
+- **Artist** repeats every movement of the selected movement's artist, all its works. **Song** repeats every movement
+  of the selected movement's song (work). Click the lit button again to stop repeating (the default): playback then
+  goes on in data order, as above, and stops after the last movement.
+- The two icon buttons pick the order (they are enabled while repeating):
+  - **In order** (lines and a down arrow; the default) plays the movements as the tree lists them: the works in
+    alphabetical order, each work's movements in their order. After the last, the first plays again.
+  - **Random** (crossed arrows) plays each movement once in a random order, starting from the selected one, then
+    starts a new random order. The new order never starts with the movement just played, so no movement plays twice
+    in a row (unless it is the only one).
+- While repeating, a movement's end, **Next ▶** and **◀ Prev** follow the repeat order and wrap around, so Prev and
+  Next are never disabled. ▶ on a selected work or artist (with no movement selected) starts at its first movement,
+  or at a random one in random order.
+- Selecting another movement continues the order from it. A movement of another artist (or song) repeats that one
+  instead.
+- The choice is kept in the URL parameters `repeat` and `repeat-order`, so a reload or a shared link keeps repeating.
 
 ## Lyrics highlight modes
 
@@ -362,6 +390,8 @@ Add parameters to the page URL. Colors are any CSS color, and `#` must be writte
 | `work` | The work selected on load, as `<artist id>/<work id>`, used when there is no `movement`. The app writes it instead of `movement` when you select a work | — |
 | `artist` | The artist selected on load, as `<artist id>`, used when there is no `movement` or `work`. The app writes it instead of them when you select an artist | — |
 | `bg` | The lyrics background: `none`, `graphics` or `image` (see **Background** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `graphics` |
+| `repeat` | What plays over and over: `off`, `artist` (the selected movement's artist) or `song` (its work). See [Repeat](#repeat). The app rewrites it when you pick one | `off` |
+| `repeat-order` | The order it plays in: `sort` (as in the tree) or `random`. The app rewrites it when you pick one | `sort` |
 | `pictures` | Which image set the `image` background shows, `1` or `2`, for a movement that has two (see **Image sets** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `1` |
 | `bg-image` | The picture of the `image` background for every movement, a path relative to `index.html` or a URL, e.g. `assets/Handel/Handel.jpg`. Without it each movement shows its own `background` or `thumbnail` | — |
 | `bg-dim` | How much the page color covers the background, in percent (0 to 95). Lower shows more of the picture or graphics; higher keeps the lyrics clearer | `70` |
