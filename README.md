@@ -312,6 +312,10 @@ over, e.g. the clips of Sleeping / 音の日 all night.
   - **Random** (crossed arrows) plays each movement once in a random order, starting from the selected one, then
     starts a new random order. The new order never starts with the movement just played, so no movement plays twice
     in a row (unless it is the only one).
+- While repeating, a movement shorter than 1 minute (such as most of the 音の日 clips) plays again from its start
+  until it has played for more than a minute in all, then the next movement plays: a 5.5 s clip 11 times (60.3 s), a
+  22 s clip 3 times, a 31 s clip twice. It starts again in place, so the picture doesn't come back between the plays.
+  **Next ▶** goes on at once.
 - While repeating, a movement's end, **Next ▶** and **◀ Prev** follow the repeat order and wrap around, so Prev and
   Next are never disabled. ▶ on a selected work or artist (with no movement selected) starts at its first movement,
   or at a random one in random order.

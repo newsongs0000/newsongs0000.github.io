@@ -231,3 +231,26 @@ I want to change the Sleeping aritist only
 - **Unchanged:** the script `scripts/level-loudness/level.py` (committed by the user) is kept as a tool.
 
 Not committed: README.md, scripts/README.md, the Sleeping work.js and this record.
+
+---
+
+## Ask 7
+
+When repeat mode is on, if a movement is shorter than 1 minute, repeat the movement until it is played more than 1
+minute
+
+## Answer 7
+
+- **Behavior:** in `app.js` (REPEAT), `REPEAT_MIN_SECONDS = 60`. When a movement ends while repeating, if it is
+  shorter than that, `replayShortMovement()` adds its length to `repeat.played`. While the total is not yet over 60
+  s, it seeks to 0 and plays again, in place: no reload, so the picture doesn't come back between plays. After that,
+  the usual auto-advance follows.
+- **Reset:** `loadMovement` resets `repeat.played`, so Next / Prev, a click in the tree or auto-advance start the count
+  anew.
+- **Examples:** a 5.5 s clip plays 11 times (60.3 s), a 22 s clip 3 times, a 31 s clip twice; a clip of 60 s or more
+  plays once. Without repeat, nothing changes.
+- **Tested in Chrome at 16× speed:** with repeat on, X (5.48 s) ended 11 times and XI followed, playing. VII (60.2 s)
+  played once, then VIII. With repeat off, X played once, then XI.
+- **Docs:** README Repeat section updated.
+
+Not committed.
