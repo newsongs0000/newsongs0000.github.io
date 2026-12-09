@@ -1,10 +1,11 @@
 # MP3 Song Player with Lyrics Highlighting
 
 OnePageMP3 is an MP3 song player built with plain HTML and JavaScript. While a song plays, it shows several lines of
-lyrics and highlights the line being sung.
+lyrics and highlights the line being sung. A movement can also be a short video, shown in the lyrics area.
 
 - **One page, offline.** No server, build step, framework or internet connection is needed: open `index.html` and play.
-- **No dependencies.** It is plain HTML5, CSS Grid and ES6+ JavaScript, using the browser's `<audio>` element.
+- **No dependencies.** It is plain HTML5, CSS Grid and ES6+ JavaScript, using the browser's `<audio>` element (and its
+  `<video>` element for a movement that is a video).
 - **Lyrics follow the music.** Each lyric line can have a start time, which you record in the app as the music
   plays. Lines with no times are spread evenly over the song as an approximation.
 
@@ -176,6 +177,13 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     cut to their first 20 characters. In landscape the work titles are shown too, and a title that doesn't fit ends
     with "…".
 - **Song playing section (lyrics)**
+  - **Video.** A movement with a `video` in `work.js` (an MP4, in place of its `audio`, e.g. the clips of 音の日) plays
+    it in the lyrics area: the video fills the area, whole, under the lyrics (if it has any), neither dimmed nor
+    blurred. The background shows beside it where its shape differs from the area's (e.g. a portrait video in a wide
+    window). Before playback the movement's picture covers it, as for any movement (see **Picture** below); the video
+    fades in when it starts. All the playback controls, Mute, Max, Prev / Next and auto-advance work as for an MP3. A
+    video without lyrics shows no "No lyrics" message. A phone keeps playing an MP3 with the screen off, but may pause a
+    video.
   - **Movement heading.** The number and title, then the subtitle (e.g. the Bible references) and the voicing.
   - **Lyric lines.** The current line has a gold left border, a tinted background and a larger font. Up to 4 lines
     above and 4 below it use the "above" and "below" colors. Lines further away are faded. The current line is kept
@@ -281,7 +289,7 @@ Prev, Next and auto-advance use the **data order**: artists as listed in `APP_DA
 as listed in each artist's `workFiles`, then movements as listed in `work.js`. This order can differ from the
 alphabetical order of the tree.
 
-If a movement's MP3 file is missing, its lyrics still display. The browser console logs a warning.
+If a movement's MP3 file (or video) is missing, its lyrics still display. The browser console logs a warning.
 
 ## Lyrics highlight modes
 
@@ -477,7 +485,7 @@ source material only, and the app does not read them.
 ## Flow: adding an artist, work or movement
 
 The paths to `artist.js` files (`artistFiles` in `app.js`) are relative to `index.html`. The `thumbnail` and
-`workFiles` in an `artist.js` file are relative to that `artist.js` file, a work's `thumbnail` and a movement's `audio`, `thumbnail` and
+`workFiles` in an `artist.js` file are relative to that `artist.js` file, a work's `thumbnail` and a movement's `audio`, `video`, `thumbnail` and
 `background` in a `work.js` file are relative to that `work.js` file, and the `audio` in a `.timing.js` file is relative to that `.timing.js` file, so
 they are short when the files sit next to each other.
 
@@ -488,7 +496,7 @@ assets/<Artist>/artist.js
 assets/<Artist>/Composer.jpg               # the artist's thumbnail, shown when the artist is selected (optional)
 assets/<Artist>/<Work>/work.js
 assets/<Artist>/<Work>/work.jpg            # the work's thumbnail, shown when the work is selected (optional)
-assets/<Artist>/<Work>/Chapter1.mp3        # audio
+assets/<Artist>/<Work>/Chapter1.mp3        # audio (or Chapter1.mp4, a video: see video in work.js below)
 assets/<Artist>/<Work>/Chapter1-bg.jpg     # the movement's picture, shown before playback (optional)
 assets/<Artist>/<Work>/Chapter1.timing.js  # lyrics + timing (optional: no file = no lyrics)
 ```
@@ -541,7 +549,8 @@ onePageMp3Work({
       subtitleTranslation: "Psalm 116:7,9",  // translation column's heading (optional)
       voicing: "合唱",             // lyrics heading, second line (optional)
       voicingTranslation: "Chorus",          // translation column's heading (optional)
-      audio: "Chapter1.mp3",
+      audio: "Chapter1.mp3",      // or, for a movement that is a video, video: "Chapter1.mp4" instead (H.264 + AAC
+                                  // in an MP4 plays in every browser); it is shown in the lyrics area
       thumbnail: "Chapter1.jpg",  // optional (defaults to the work's): leave it out when every movement has the same
       background: "Chapter1-bg.jpg",  // optional: the movement's picture (defaults to the thumbnail)
       backgroundTitle: "Jesus Preaching from a Boat on Lake Tiberias",  // the picture's caption: title (optional)
@@ -608,7 +617,7 @@ on), and the rest of the app keeps working.
 | File | Wrapper call | Holds | Loaded |
 |---|---|---|---|
 | `assets/<Artist>/artist.js` | `onePageMp3Artist({...})` | Artist: id, name, nameSort, bio, thumbnail, thumbnailTitle, thumbnailPainter, workFiles | At startup, from `APP_DATA.artistFiles` |
-| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, movements | At startup, from the artist's `workFiles` |
+| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, movements (each with its `audio`, or its `video`) | At startup, from the artist's `workFiles` |
 | `<mp3 name>.timing.js` | `onePageMp3Timing({...})` | The movement's lyrics, one `{time, text, translation}` per line (`translation` optional) | When the movement is first selected |
 
 Each file contains one call to a function that `app.js` defines, so it can be loaded with a `<script>` tag. This works
@@ -713,6 +722,15 @@ assets/
       Chapter1..6-bg.jpg   Image backgrounds: paintings of each movement's text, credited in backgrounds.md
       Chapter1..6.timing.js  lyrics: Latin text + Chinese translation, a heading line per number
     Symphony40/            example entry (its audio and lyrics are a placeholder copy of Chinese Requiem I)
+  Sleeping/                Sleeping — quiet sounds to fall asleep to. A collection, not a composer: it has no picture of
+    artist.js              its own
+    OtoNoHi/               音の日 (Day of Sound, 6 December): 12 short videos posted on X under #音の日 in 2026 (waves,
+      work.js              rain, distant trains, a steam locomotive's firebox, ...), loud ones and clear conversation
+                           left out; each post is linked in work.js and the posters are credited in the description
+      Chapter1..12.mp4     the videos (no lyrics): 480p H.264 (at most 30 fps, CRF 33) + AAC 96 kb/s, 19 MB in all;
+                           brought to −23 LUFS (5 dB softer than the music) with a fixed gain, peaks limited to
+                           −6 dBFS, 0.5 s fade in and 1 s fade out
+      Chapter1..12.jpg     a frame of each video, shown before playback; Chapter4.jpg is the work's picture too
   Verdi/                   威尔第 — Requiem (安魂曲, Messa da Requiem), 8 movements: one per band of the 1961 RCA
     artist.js              Victor 2-LP set (Fritz Reiner, Wiener Philharmoniker), from the Internet Archive
     Verdi.jpg              the artist's picture (Giovanni Boldini's 1886 portrait, public domain)

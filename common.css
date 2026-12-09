@@ -589,6 +589,26 @@ body {
 #song-display[data-bg="image"]:has(#thumbnail-overlay:not(.hidden)) #lyrics-bg::after { opacity: 0; }
 #song-display[data-bg="image"]:has(#thumbnail-overlay:not(.hidden)) .bg-image { filter: none; transform: none; }
 
+/* ─── Video (see VIDEO in app.js) ───
+   A movement's video fills the song area, whole: the background shows beside it (or above and below it) where its
+   shape differs from the area's. It is over the background and under the lyrics (z-index -1 like the background,
+   after it in the page), and not dimmed or blurred: it is what the movement shows. While the thumbnail overlay is up
+   (before playback) it is hidden, so the picture shows instead (in Image mode filling the area, see above); it fades
+   in when the music starts */
+#video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: none;
+  transition: opacity 0.6s ease;
+}
+#song-display.has-video #video { display: block; }
+#song-display.has-video:has(#thumbnail-overlay:not(.hidden)) #video { opacity: 0; }
+
 /* Graphics: three soft lights, two in the movement's hue (--bg-hue, set by app.js) and one in the accent gold,
    drifting slowly while the music plays (#song-display.playing) and still otherwise. Only transforms are animated,
    so the browser doesn't repaint them */

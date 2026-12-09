@@ -1,0 +1,72 @@
+# Add the "Sleeping" artist with 音の日 (videos from #音の日)
+
+## Ask
+
+Add an "artist" titled Sleeping, with the first song titled "音の日", with the following "movements", from the twitter
+hash https://x.com/hashtag/%E9%9F%B3%E3%81%AE%E6%97%A5, I hand picked some, excluded loud ones, clear conversations
+which do not help people fall into sleep:
+
+- https://x.com/MihamaTown_Mie/status/2129342556332839366/video/1 - 三重県御浜町
+- https://x.com/MihamaTown_Mie/status/2129538927896006730/video/1 - 三重県御浜町
+- https://x.com/nauru_japan/status/2129568222936740347/video/1 - ナウル共和国
+- https://x.com/enjoydorone/status/2129566031148662984/video/1 - 七里御浜の海2025
+- https://x.com/goyaman366/status/2129532762935951478/video/1 - 八重山の静かな波
+- https://x.com/kasashimamozoku/status/2129324904042618932/video/1 - 笠島海水浴場電車雨が降り
+- https://x.com/nomaoi_official/status/2129335004065128454/video/1 - 相馬野馬追進行の合図法螺貝の音
+- https://x.com/642cassi/status/2129526587779612912/video/1 - 電車交差点
+- https://x.com/teda186/status/2129568245997056283/video/1 - 多良間島八月踊り父母に別れを告げる歌
+- https://x.com/kojimayarecruit/status/2129370670664655049/video/1 - 新潟県波打際の風景
+- https://x.com/MMCjpn/status/2129380402619940990/video/1 - 三菱新型『パジェロ』
+- https://x.com/mokarailway1988/status/2129500573615677911 - 真岡鐵道SLの釜の中
+
+Play the videos, since these videos are short, but please keep sizes small.
+
+## Answer
+
+### Video playback in the app
+
+The app played only audio. A movement can now have `video: "ChapterN.mp4"` in `work.js` instead of `audio`:
+
+- `index.html` and `index1.html` have a `<video id="video" playsinline>` in the song area. `app.js` (new VIDEO
+  section) keeps `audio` as the selected movement's element, `<audio>` or `<video>`. All media listeners are added
+  with `onMedia()`, which ignores the element not in use, so the controls, progress bar, keyboard, URL position,
+  Prev/Next, auto-advance and lyrics timing work the same for both. MP3 movements still use `<audio>`, which a phone
+  keeps playing with the screen off.
+- The video fills the lyrics area, whole (`object-fit: contain`), above the background and under the lyrics, neither
+  dimmed nor blurred. Where its shape differs from the area's, the background (graphics or blurred picture) shows
+  beside it. Before playback the movement's picture covers it as usual; it fades in when playback starts.
+- Mute applies to both elements. On the silent page both elements go through the Web Audio gain-0 node.
+- A video without lyrics shows no "No lyrics available" message. Timing files follow the video's name
+  (`ChapterN.timing.js`), so a video can have timed lyrics later.
+
+### The media
+
+- Downloaded with yt-dlp (no login needed): 12 videos, 5.5–60 s, 5.7 min in total, 150 MB.
+- Encoded small: 480 px on the short side, at most 30 fps, H.264 CRF 33, AAC 96 kb/s, faststart. That is **19 MB** in
+  all, plus 0.6 MB of still frames (`ChapterN.jpg`, shown before playback, with "title by @handle" captions).
+- Loudness ranged from −37 to −15 LUFS. Each clip was brought to **−23 LUFS** with a fixed gain (5 dB softer than the
+  music works), with peaks limited to −6 dBFS (softens car doors and firebox crackle), a 0.5 s fade in and a 1 s fade
+  out (sound and picture), so the clips run into each other gently.
+
+### Data
+
+- `assets/Sleeping/artist.js`: "Sleeping", with a short bilingual bio, and registered in `APP_DATA.artistFiles`.
+- `assets/Sleeping/OtoNoHi/work.js`: 音の日 (Day of Sound), 12 movements I–XII with your titles, English
+  translations, the poster as voicing, and each post's URL, time (JST) and text in the movement's `description`. The
+  work description (info pane) explains the Day of Sound (6 December, Edison's phonograph, 1877; set by the Japan
+  Audio Society in 1994) and credits every poster.
+- README: the Video bullet in the screen layout, `video` in the work.js example and data reference, and the project
+  structure entry.
+
+### Tested (Chrome, via http-server)
+
+Picture before playback, playback, ⏭ to the end and auto-advance to the next clip, Prev to a Mozart MP3 and Next back,
+pause, Image mode with a portrait video, the silent page `index1.html`, and the phone-width layout. The only console
+error is the expected 404 for each clip's missing `.timing.js` (no lyrics).
+
+### Notes
+
+- The videos belong to their posters. They are credited and linked, but they are now published on GitHub Pages.
+- Auto-advance goes on from the last clip (XII) to Verdi's Requiem, as data order goes from artist to artist. For
+  sleep, it may be better to stop at the end of the Sleeping work. I can add that if you want.
+- Nothing was committed.
