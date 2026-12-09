@@ -18,6 +18,7 @@
    the narrower share of the width.
    Auto mode highlights by the timing in that file (or recorded in this
    browser), else by linear interpolation (approximate sync).
+   A movement plays its audio (an MP3), or its video instead (see VIDEO).
 ================================================================ */
 const APP_DATA = {
   version: "1.0",
@@ -27,6 +28,7 @@ const APP_DATA = {
     "assets/HuaguOpera/artist.js",
     "assets/HuangAnlun/artist.js",
     "assets/Mozart/artist.js",
+    "assets/Sleeping/artist.js",
     "assets/Verdi/artist.js"
     /* Add more artists' artist.js files here */
   ],
@@ -89,7 +91,7 @@ function resolveArtistPaths(artist, artistUrl) {
   else if (artist.thumbnail) artist.thumbnail = dir + artist.thumbnail;
 }
 
-// A work's files (its thumbnail, its movements' audio, thumbnail, background, background2) are named
+// A work's files (its thumbnail, its movements' audio, video, thumbnail, background, background2) are named
 // relative to its work.js file: make them relative to index.html, as the rest of app.js uses them.
 // A background may be a list of files (see BACKGROUND)
 function resolveWorkPaths(work, workUrl) {
@@ -101,7 +103,7 @@ function resolveWorkPaths(work, workUrl) {
   };
   resolve(work, 'thumbnail');
   (work.movements ?? []).forEach(movement => {
-    ['audio', 'thumbnail', 'background', 'background2'].forEach(key => resolve(movement, key));
+    ['audio', 'video', 'thumbnail', 'background', 'background2'].forEach(key => resolve(movement, key));
   });
 }
 
@@ -159,7 +161,48 @@ const state = {
   highlightMode: 'auto'  // set from the URL, see VIEW OPTIONS IN URL
 };
 
-const audio = document.getElementById('audio');
+/* ================================================================
+   VIDEO
+   A movement with a video (video: "Chapter1.mp4" in work.js, in place of
+   audio) plays it in the <video> element, which shows it in the song area,
+   whole, above the background and under the lyrics (see common.css).
+   Every other movement plays its audio in the <audio> element, which a
+   phone keeps playing with the screen off. `audio` is the selected
+   movement's element, whichever it is: the playback controls, the lyrics
+   and the timing all use it. Both elements' events go to the listeners
+   added with onMedia, which ignore the element not in use.
+================================================================ */
+const audioEl = document.getElementById('audio');
+const videoEl = document.getElementById('video');
+const mediaElements = [audioEl, videoEl].filter(Boolean);
+let audio = audioEl;
+
+// Listen to an event of the selected movement's media element
+function onMedia(type, listener) {
+  mediaElements.forEach(el => el.addEventListener(type, e => {
+    if (e.target === audio) listener(e);
+  }));
+}
+
+// A movement's media file: its video, else its audio
+function mediaFile(movement) {
+  return movement?.video ?? movement?.audio;
+}
+
+// Load the movement's video or audio into its element (none: no movement selected), stopping what was playing
+function loadMedia(movement) {
+  const previous = audio;
+  audio = movement?.video && videoEl ? videoEl : audioEl;  // first, so the events of the element left behind are ignored
+  if (previous !== audio) {
+    previous.removeAttribute('src');
+    previous.load();
+  }
+  songDisplay.classList.toggle('has-video', audio === videoEl);
+  const src = mediaFile(movement);
+  if (src) audio.src = src;
+  else audio.removeAttribute('src');
+  audio.load();  // stops what was playing, without a 'pause' event
+}
 
 /* ================================================================
    BUILD FLAT MOVEMENT LIST  (used for Prev/Next navigation)
@@ -524,9 +567,8 @@ function loadMovement(composer, work, movement, autoplay = false) {
   updateBackground();  // and the picture over the lyrics (see PICTURE BEFORE PLAYBACK)
   updateInfoPane(composer, work);
 
-  // Load audio
-  audio.src = movement.audio;
-  audio.load();  // stops what was playing, without a 'pause' event
+  // Load the audio, or the video (see VIDEO)
+  loadMedia(movement);
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -573,8 +615,7 @@ function loadWork(composer, work) {
   updateBackground();
   updateInfoPane(composer, work);
 
-  audio.removeAttribute('src');
-  audio.load();  // stops what was playing, without a 'pause' event
+  loadMedia(null);  // stops what was playing
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -608,8 +649,7 @@ function loadArtist(composer) {
   updateBackground();
   updateArtistInfoPane(composer);
 
-  audio.removeAttribute('src');
-  audio.load();  // stops what was playing, without a 'pause' event
+  loadMedia(null);  // stops what was playing
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -690,10 +730,12 @@ function renderLyrics(movement, keepHighlight = false) {
   } else if (!movement.lyrics) {
     // Still loading (see loadMovement)
   } else if (movement.lyrics.length === 0) {
-    const msg = document.createElement('p');
-    msg.className = 'no-song-msg';
-    msg.textContent = 'No lyrics available for this movement.';
-    inner.appendChild(msg);
+    if (!movement.video) {  // a video without lyrics is shown as it is (see VIDEO)
+      const msg = document.createElement('p');
+      msg.className = 'no-song-msg';
+      msg.textContent = 'No lyrics available for this movement.';
+      inner.appendChild(msg);
+    }
   } else {
     // Movement heading (bilingual: the translated heading heads the translation column)
     const meta = document.createElement('div');
@@ -1005,7 +1047,7 @@ lyricsShownBoxes.forEach(box => {
 const muteBox = document.getElementById('chk-mute');
 const muteLocked = muteBox.disabled;
 
-// Make the audio silent without muting the element; false if Web Audio is not available
+// Make the audio and video silent without muting the elements; false if Web Audio is not available
 function silenceAudioViaWebAudio() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return false;
@@ -1013,14 +1055,14 @@ function silenceAudioViaWebAudio() {
     const context = new AudioContextClass();
     const gain = context.createGain();
     gain.gain.value = 0;
-    context.createMediaElementSource(audio).connect(gain);
+    mediaElements.forEach(el => context.createMediaElementSource(el).connect(gain));
     gain.connect(context.destination);
 
     const resume = () => { if (context.state !== 'running') context.resume().catch(() => {}); };
     ['pointerdown', 'touchend', 'click', 'keydown'].forEach(type =>
       document.addEventListener(type, resume, { capture: true, passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
-    audio.addEventListener('play', resume);
+    onMedia('play', resume);
     return true;
   } catch (err) {
     console.warn('Cannot silence the audio with Web Audio, muting it instead:', err);
@@ -1030,13 +1072,17 @@ function silenceAudioViaWebAudio() {
 
 // The same media query as the CSS rule that hides the Mute box on a mobile device
 const muteBoxHidden = matchMedia('(pointer: coarse) and (hover: none)').matches;
-audio.muted = muteLocked ? !silenceAudioViaWebAudio() : !muteBoxHidden && urlParam('mute') === '1';
+// The audio and the video element alike (see VIDEO)
+function setMuted(muted) {
+  mediaElements.forEach(el => { el.muted = muted; });
+}
+setMuted(muteLocked ? !silenceAudioViaWebAudio() : !muteBoxHidden && urlParam('mute') === '1');
 muteBox.checked = muteLocked || audio.muted;  // also overrides a box state a reload brings back (Firefox)
 if (!muteLocked) rewriteUrlParams({ mute: audio.muted ? 1 : 0 });
 
 muteBox.addEventListener('change', () => {
   if (muteLocked) return;
-  audio.muted = muteBox.checked;
+  setMuted(muteBox.checked);
   rewriteUrlParams({ mute: audio.muted ? 1 : 0 });
   muteBox.blur();  // so Space / arrow keys keep controlling playback and lyrics
 });
@@ -1522,18 +1568,18 @@ function workKey(composer, work) {
   return `${composer.id}/${work.id}`;
 }
 
-// assets/.../Chapter1.mp3 -> assets/.../Chapter1.timing.js
+// assets/.../Chapter1.mp3 (or .mp4, see VIDEO) -> assets/.../Chapter1.timing.js
 function timingFileUrl(movement) {
-  return (movement.audio ?? movement.id).replace(/\.[^./]+$/, '') + '.timing.js';
+  return (mediaFile(movement) ?? movement.id).replace(/\.[^./]+$/, '') + '.timing.js';
 }
 
 function timingFileName(movement) {
   return timingFileUrl(movement).split('/').pop();
 }
 
-// The movement's audio named relative to its .timing.js file, which sits next to the MP3
+// The movement's audio (or video) named relative to its .timing.js file, which sits next to the MP3
 function timingFileAudio(movement) {
-  return movement.audio?.split('/').pop();
+  return mediaFile(movement)?.split('/').pop();
 }
 
 // Start time (seconds or null) of each lyric line, or null if the movement has no timing
@@ -1718,7 +1764,7 @@ let timingRootDir = null;  // folder picked for Export, reused for the rest of t
 // The MP3's folder inside the picked one: the picked folder is either the app folder
 // (audio paths are relative to index.html) or the MP3's own folder
 async function mp3Folder(root, movement) {
-  const parts   = movement.audio.split('/');
+  const parts   = mediaFile(movement).split('/');
   const mp3Name = parts.pop();
   try {
     let dir = root;
@@ -1762,7 +1808,7 @@ async function exportStoredTimings() {
       written.push(timingFileUrl(movement));
     } catch (err) {
       failed.push(err.name === 'NotFoundError'
-        ? `${name}: ${movement.audio.split('/').pop()} is not in the picked folder`
+        ? `${name}: ${mediaFile(movement).split('/').pop()} is not in the picked folder`
         : `${name}: ${err.message}`);
     }
   }
@@ -2037,7 +2083,7 @@ function pickLineBeingPlayed() {
   highlightLyricLine(idx);
 }
 
-audio.addEventListener('timeupdate', () => {
+onMedia('timeupdate', () => {
   if (audio.duration && isFinite(audio.duration)) {
     setProgress(audio.currentTime / audio.duration);
     setTimeDisplay(audio.currentTime, audio.duration);
@@ -2052,7 +2098,7 @@ audio.addEventListener('timeupdate', () => {
   updateTimeInUrl();
 });
 
-audio.addEventListener('loadedmetadata', () => {
+onMedia('loadedmetadata', () => {
   setTimeDisplay(0, audio.duration);
   if (timeInUrl.start !== null) {
     audio.currentTime = Math.min(timeInUrl.start, audio.duration);
@@ -2073,7 +2119,7 @@ function showPlaying(playing) {
   state.isPlaying = playing;
 }
 
-audio.addEventListener('play', () => {
+onMedia('play', () => {
   showPlaying(true);
   pickLineOnPlay = true;
   pictureOverlay.classList.add('hidden');
@@ -2085,12 +2131,12 @@ audio.addEventListener('play', () => {
 
 pictureOverlay.addEventListener('click', playSelection);
 
-audio.addEventListener('pause', () => {
+onMedia('pause', () => {
   showPlaying(false);
   updateTimingPanel();
 });
 
-audio.addEventListener('ended', () => {
+onMedia('ended', () => {
   // Auto-advance to next movement
   const idx = currentFlatIdx();
   if (idx >= 0 && idx < state.allMovements.length - 1) {
@@ -2099,7 +2145,7 @@ audio.addEventListener('ended', () => {
   }
 });
 
-audio.addEventListener('error', () => {
+onMedia('error', () => {
   // Gracefully handle a missing or unplayable audio file — lyrics still display.
   // "Format error" on an MP3 that plays elsewhere usually means the HTTP server (see README)
   console.warn('Cannot play audio:', audio.src, audio.error?.message || `error code ${audio.error?.code}`);
