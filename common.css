@@ -903,12 +903,20 @@ body {
 }
 
 /* A touch screen keeps :hover after a tap, which would leave the button in the lighter hover color: there it keeps
-   its own color, as it does on a computer once the mouse moves off */
+   its own color, as it does on a computer once the mouse moves off. Every other button keeps the look of its state
+   too: otherwise the last button tapped would keep the gold hover border, which looks more selected than the pressed
+   state (.active, below), e.g. Repeat's Song just tapped off. Buttons with colors of their own (play / pause, Rec)
+   set them with an id, which wins over this rule */
 @media (hover: none) {
   #btn-play-pause:hover,
   #btn-play-pause-max:hover {
     background: var(--accent);
     border-color: var(--accent);
+  }
+  .ctrl-btn:hover:not(.active) {
+    background: none;
+    color: var(--text-secondary);
+    border-color: var(--border);
   }
 }
 

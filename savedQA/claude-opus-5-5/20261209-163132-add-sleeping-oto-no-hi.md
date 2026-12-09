@@ -108,3 +108,58 @@ A new last row in VIEW OPTIONS: **Repeat: [Artist] [Song] [in-order icon] [rando
 - **Row width:** the row fits in the left pane.
 
 Not committed.
+
+---
+
+## Ask 3
+
+The two modes buttons should be checkboxes in one group; and the repeat levels are same
+
+## Answer 3
+
+The Repeat row now uses check boxes, styled like the Show row: **Repeat: ☐ Artist ☐ Song | ☑ ⇣ ☐ 🔀**.
+
+- **Two groups:** the levels (Artist, Song), then the order (in order, random), set apart by a thin line. The order
+  boxes are labeled with icons only.
+- **At most one box ticked in each group:** ticking one unticks the other.
+- **Levels:** unticking the ticked level stops repeating. Neither ticked is the default.
+- **Order:** one box always stays ticked, so unticking it has no effect. The order group is greyed out and disabled
+  until a level is ticked.
+- **Unchanged:** the behavior and the URL parameters (`repeat`, `repeat-order`).
+- **Changes:** `index.html` and `index1.html` (`#repeat-options` with `#repeat-levels` and `#repeat-order`),
+  `common.css` (the row joins the check-box row styles; the button styles were removed), `app.js` (check-box
+  handlers), and the README.
+
+Tested in Chrome:
+
+- **Each tick and untick:** the URL followed each change.
+- **Order group:** unticking the ticked order box leaves it ticked.
+- **Turning repeat off:** the order group is disabled.
+- **In order:** Song + in order wraps XI → XII → I → II.
+- **Layout:** the row fits on one line in the 280 px pane.
+
+Not committed.
+
+---
+
+## Ask 4
+
+I requested the last change is b/c the four buttons do not show the selection status on mobile devices; I don't like
+the checkboxes, undo this change, but fix the issue on mobile
+
+## Answer 4
+
+- **Undone:** the check-box change (Ask 3). `README.md`, `app.js`, `common.css`, `index.html` and `index1.html` were
+  restored from HEAD (`c52d425`, the button version).
+- **Cause:** a touch screen keeps `:hover` on the last button tapped, and on a computer it goes away when the mouse
+  moves off. `.ctrl-btn:hover` gives a gold border and bright text, which looks *more* selected than the pressed
+  state (`.active`: a dark fill and a grey border). So after tapping Song (or Artist) again to stop repeating, it
+  still looked on. Reproduced in Chrome's phone emulation: Song had `active=false`, but its border was gold.
+- **Fix (`common.css`):** in the existing `@media (hover: none)` block (where the play button already got the same
+  treatment), `.ctrl-btn:hover:not(.active)` keeps the normal look. On a touch screen, every button now shows only
+  its real state. Buttons with colors of their own (play / pause, Rec) set them with an id selector, which still
+  wins.
+- **Tested** in phone emulation (390×844, touch): Song on, Random, Artist on, Artist off. Each step showed the right
+  buttons lit, including the one just tapped off. Computers are unaffected (the rule applies only without hover).
+
+Not committed.
