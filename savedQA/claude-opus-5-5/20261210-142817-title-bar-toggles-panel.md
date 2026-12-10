@@ -21,3 +21,23 @@ the arrow still toggled once. Clicking the empty part of the collapsed INFO bar 
 
 The title bar ends at its panel's edge padding. A click in the thin padding strip above or below the title in the
 LYRICS TIMING, VIEW OPTIONS and INFO panels does nothing, as before.
+
+## Ask
+
+When one panel is open, collapse all other
+
+## Answer
+
+Opening a panel now collapses the other three: SONGS, LYRICS TIMING, VIEW OPTIONS and INFO. This works with the
+arrow or the title bar. Closing a panel leaves the others alone, so all four can be collapsed.
+
+- `app.js`: the four arrow click handlers are now one loop over a `PANELS` list. The list holds each panel's title
+  bar, arrow button and open/close function. When a click opens a panel, the loop first collapses the others with
+  their own functions, so their arrows, button titles and URL parameters update too. The title-bar handler from the
+  previous ask is in the same loop.
+- Page load is unchanged: each panel starts as its URL parameter says. By default that is SONGS and INFO open. After
+  any panel is opened, the URL keeps only one open.
+- INFO, under the lyrics, is part of the group too, so on a computer opening SONGS also collapses INFO.
+
+Tested in Chrome, starting from the default page (SONGS and INFO open). Opening each panel with its title bar or its
+arrow left only that panel open, and the URL matched. Closing the open panel left all four collapsed.
