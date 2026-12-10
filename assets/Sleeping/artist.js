@@ -9,6 +9,7 @@ onePageMp3Artist({
   workFiles: [
     "OtoNoHi/work.js",
     "Watari/work.js",
+    "ForestStream/work.js",
     "WatariOriginal/work.js"
   ]
 });
