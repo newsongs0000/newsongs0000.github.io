@@ -235,9 +235,10 @@ Leveling a file:
   picture and tags. MP4: the audio as AAC at its bitrate; the video is copied as it is. The duration doesn't change.
 - **Tag.** The file gets the tag `level_loudness` (`-18.0 LUFS`), and later runs leave it alone, since leveling it
   again would only lose quality. To redo a file, start from its original (e.g. `git show <commit>:<path>`). Any value
-  of the tag keeps a file as it is: `assets/Sleeping/WatariOriginal/Chapter1.mp3` is tagged
-  `original, not leveled`, since it is meant to be at its original level.
+  of the tag keeps a file as it is: every MP3 and MP4 in `assets/Sleeping/OtoNoHi`, `Watari` and `ForestStream` is
+  tagged `original, not leveled`, since they are meant to be at their original level.
 
 Applied in December 2026 to Sleeping only: the 12 videos of 音の日, whose sound was re-encoded from the downloads by
-the same rules (from −23 to −18 LUFS). The other works are as they were, from −26 to −16 LUFS; run the script without
+the same rules (from −23 to −18 LUFS). Later Sleeping's published works were put back to their original level, and
+the leveled ("smooth") versions moved to `assets/Sleeping/local/*Smooth`, on this computer only. The other works are as they were, from −26 to −16 LUFS; run the script without
 `--apply` to see each file.
