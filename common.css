@@ -240,6 +240,17 @@ body {
 }
 #timing-panel:not(.collapsed) #btn-timing-toggle { transform: rotate(180deg); }
 
+/* The whole title bar acts as the arrow (see the title-bar click handler in app.js): a hand cursor, and no text
+   selected by a double click or a long press on the title */
+#tree-header,
+#timing-header,
+#view-header,
+#info-header {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Collapsed (the default): only the title and the arrow show */
 #timing-panel.collapsed { padding: 6px 14px; }
 #timing-panel.collapsed #timing-header { margin-bottom: 0; }

@@ -1928,12 +1928,6 @@ function setTreePanelOpen(open) {
 
 setTreePanelOpen(urlParam('songs') !== 'collapsed');
 
-document.getElementById('btn-tree-toggle').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  setTreePanelOpen(btn.getAttribute('aria-expanded') !== 'true');
-  btn.blur();  // so Space doesn't re-activate the button
-});
-
 // The panel is collapsed to its arrow button unless the URL says open (see VIEW OPTIONS IN
 // URL); the button opens and closes it, and the URL follows
 function setTimingPanelOpen(open) {
@@ -1945,12 +1939,6 @@ function setTimingPanelOpen(open) {
 }
 
 setTimingPanelOpen(urlParam('timing') === 'open');
-
-document.getElementById('btn-timing-toggle').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  setTimingPanelOpen(btn.getAttribute('aria-expanded') !== 'true');
-  btn.blur();  // so Space doesn't re-activate the button
-});
 
 // The View Options panel (#view-panel: lyrics mode, Show, Audio / Font, BG) is collapsed to its
 // VIEW OPTIONS title and arrow unless the URL says open (see VIEW OPTIONS IN URL); the arrow
@@ -1964,12 +1952,6 @@ function setViewPanelOpen(open) {
 }
 
 setViewPanelOpen(urlParam('view-options') === 'open');
-
-document.getElementById('btn-view-toggle').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  setViewPanelOpen(btn.getAttribute('aria-expanded') !== 'true');
-  btn.blur();  // so Space doesn't re-activate the button
-});
 
 // The info pane (#info-pane: artist, work, dates and description, under the lyrics) is open
 // unless the URL says collapsed (see VIEW OPTIONS IN URL); its arrow button collapses it to its
@@ -1997,11 +1979,31 @@ mobileLandscape.addEventListener('change', () => {
   setInfoPaneOpen(!mobileLandscape.matches && urlParam('info') !== 'collapsed', true);
 });
 
-document.getElementById('btn-info-toggle').addEventListener('click', e => {
-  const btn = e.currentTarget;
-  setInfoPaneOpen(btn.getAttribute('aria-expanded') !== 'true');
-  btn.blur();  // so Space doesn't re-activate the button
-});
+// The collapsible panels: SONGS, LYRICS TIMING, VIEW OPTIONS (left pane) and INFO (under the
+// lyrics). Each one's arrow button opens and closes it, and opening one collapses all the others,
+// so one panel at most is open at a time. (When the page loads, each panel is as the URL says,
+// above, so two can start open: by default SONGS and INFO.) Clicking or tapping anywhere on a
+// panel's title bar does what its arrow does; a click on the arrow itself is left to the arrow's
+// handler (the forwarded click bubbles back to the title bar with the arrow as its target, so no loop)
+const PANELS = [
+  { headerId: 'tree-header',   btnId: 'btn-tree-toggle',   setOpen: setTreePanelOpen },
+  { headerId: 'timing-header', btnId: 'btn-timing-toggle', setOpen: setTimingPanelOpen },
+  { headerId: 'view-header',   btnId: 'btn-view-toggle',   setOpen: setViewPanelOpen },
+  { headerId: 'info-header',   btnId: 'btn-info-toggle',   setOpen: setInfoPaneOpen },
+];
+
+for (const panel of PANELS) {
+  const btn = document.getElementById(panel.btnId);
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    if (open) PANELS.forEach(other => { if (other !== panel) other.setOpen(false); });
+    panel.setOpen(open);
+    btn.blur();  // so Space doesn't re-activate the button
+  });
+  document.getElementById(panel.headerId).addEventListener('click', e => {
+    if (!e.target.closest('button')) btn.click();
+  });
+}
 
 document.getElementById('btn-record').addEventListener('click', e => {
   setRecording(!timing.recording);
