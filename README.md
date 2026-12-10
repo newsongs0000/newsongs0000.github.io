@@ -776,10 +776,19 @@ assets/
                            brought to −18 LUFS with a fixed gain, peaks limited to −1.5 dBFS, 0.5 s fade in and
                            1 s fade out
       Chapter1..12.jpg     a frame of each video, shown before playback; Chapter4.jpg is the work's picture too
-      Chapter13.mp3        the last movement, not from #音の日: the waves at Shichiri-Mihama, 14:50, sound only (one
+      Chapter13.mp3        XIII, not from #音の日: the waves at Shichiri-Mihama, 14:50, sound only (one
                            cycle of HealingJapanTV's 3-hour video https://www.youtube.com/watch?v=MT5s2uuXI-w, which
                            plays the same 14:50 13 times); −18 LUFS, 1.5 s fade out, LAME 128 kb/s (14 MB)
       Chapter13.jpg        a frame of that video's sunrise
+    Watari/                波打ち際のちゃぷちゃぷ優しい水の音 (Water Lapping Gently at the Shore): water lapping at a rocky
+      work.js              shore at Watari, Fukutsu, Fukuoka, sound only: the 10:30 recording that Sound Art of Nature's
+                           1-hour video https://www.youtube.com/watch?v=WYhlpjZrIRw repeats; one movement
+      Chapter1.mp3         audio: −18.6 LUFS (the source is −33.6), 1.5 s fade out, LAME 128 kb/s (10 MB)
+      Chapter1.jpg         a frame of the video, the picture of both Watari songs
+    WatariOriginal/        波打ち際のちゃぷちゃぷ優しい水の音（原音）: the same recording at its original level, one movement
+      work.js
+      Chapter1.mp3         audio: −33.9 LUFS, about 16 dB softer than the rest (no gain, limiter or fade), tagged so
+                           scripts/level-loudness leaves it alone (10 MB)
   Verdi/                   威尔第 — Requiem (安魂曲, Messa da Requiem), 8 movements: one per band of the 1961 RCA
     artist.js              Victor 2-LP set (Fritz Reiner, Wiener Philharmoniker), from the Internet Archive
     Verdi.jpg              the artist's picture (Giovanni Boldini's 1886 portrait, public domain)
