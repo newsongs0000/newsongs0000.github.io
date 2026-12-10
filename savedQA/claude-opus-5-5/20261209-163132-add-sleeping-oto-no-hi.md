@@ -254,3 +254,22 @@ minute
 - **Docs:** README Repeat section updated.
 
 Not committed.
+
+---
+
+## Ask 8
+
+if a movement is shorter than 1 minute, repeat the movement no more than 3 times
+
+## Answer 8
+
+- **Change:** `REPEAT_MAX_PLAYS = 3` in `app.js` (REPEAT), counted in `repeat.plays` and reset in `loadMovement` with
+  `repeat.played`. While repeating, a movement shorter than a minute plays again until it has played for more than a
+  minute, or 3 times, whichever comes first. "No more than 3 times" was read as 3 plays in all.
+- **Examples:** 5.5 s → 3 plays (16.4 s), instead of 11; 22 s → 3 plays (65.4 s); 31 s → 2 plays; 60 s or more → 1.
+- **Tested in Chrome at 16× speed:** X (5.5 s) ended 3 times, I (22 s) 3 times, II (31 s) twice, VII (60 s) once.
+- **Order:** the movement after each followed the user's new order of 音の日 (commit 3f18dc8: VII, IX, XI, VIII, XII,
+  VI, X, I, II, III, IV, V), e.g. X → I.
+- **Docs:** README Repeat section updated.
+
+Not committed.

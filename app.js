@@ -563,6 +563,7 @@ function loadMovement(composer, work, movement, autoplay = false) {
   state.lastLyricIdx = -1;
   timeInUrl.start = null;
   repeat.played = 0;  // see REPEAT_MIN_SECONDS
+  repeat.plays = 0;
   setMovementInUrl(movement);
 
   markActiveTreeNode();
@@ -2242,13 +2243,15 @@ document.getElementById('btn-next').addEventListener('click', () => goToNeighbor
    it, and one of another artist (or work) repeats that one instead. Kept in
    the URL parameters repeat and repeat-order (see VIEW OPTIONS IN URL).
    A movement shorter than REPEAT_MIN_SECONDS (a short clip of Sleeping)
-   plays again from its start, as often as it takes to have played for
-   more than that, before the next one: a 5.5 s clip 11 times (60.3 s), a
-   22 s one 3 times. It starts again in place, without being loaded anew.
+   plays again from its start until it has played for more than that, but
+   REPEAT_MAX_PLAYS times at most, before the next one: a 5.5 s clip 3
+   times (16.4 s), a 22 s one 3 times (65.4 s), a 31 s one twice. It starts
+   again in place, without being loaded anew.
 ================================================================ */
 const REPEAT_LEVELS = ['off', 'artist', 'song'];
 const REPEAT_ORDERS = ['sort', 'random'];
 const REPEAT_MIN_SECONDS = 60;
+const REPEAT_MAX_PLAYS   = 3;
 const repeatLevelBtns = [...document.querySelectorAll('#repeat-toggle [data-repeat]')];
 const repeatOrderBtns = [...document.querySelectorAll('#repeat-toggle [data-order]')];
 
@@ -2257,7 +2260,8 @@ const repeat = {
   order: 'sort',
   key:   null,  // what the list below was made for: level, order and the artist or work
   list:  [],    // the flat-list entries of the movements repeated, in the order they play
-  played: 0     // seconds the selected movement has played to its end, again and again (see REPEAT_MIN_SECONDS)
+  played: 0,    // seconds the selected movement has played to its end, again and again (see REPEAT_MIN_SECONDS)
+  plays:  0     // and how many times
 };
 
 function setRepeat(level, order) {
@@ -2327,13 +2331,14 @@ function repeatStep(delta) {
   return list[(idx + delta + list.length) % list.length];
 }
 
-// At the end of a movement, while repeating: if it is shorter than REPEAT_MIN_SECONDS and hasn't yet played for more
-// than that in all, start it again and return true
+// At the end of a movement, while repeating: if it is shorter than REPEAT_MIN_SECONDS and has played neither for more
+// than that in all nor REPEAT_MAX_PLAYS times, start it again and return true
 function replayShortMovement() {
   const length = audio.duration;
   if (!repeatOn() || !isFinite(length) || length >= REPEAT_MIN_SECONDS) return false;
   repeat.played += length;
-  if (repeat.played > REPEAT_MIN_SECONDS) return false;
+  repeat.plays += 1;
+  if (repeat.played > REPEAT_MIN_SECONDS || repeat.plays >= REPEAT_MAX_PLAYS) return false;
   audio.currentTime = 0;
   audio.play().catch(() => {});
   return true;
