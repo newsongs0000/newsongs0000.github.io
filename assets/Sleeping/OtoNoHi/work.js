@@ -10,9 +10,10 @@ onePageMp3Work({
   thumbnail: "Chapter4.jpg",  // shown when the work is selected: a frame of No. IV
   thumbnailTitle: "七里御浜の海2025",
   thumbnailPainter: "@enjoydorone",
-  description: "12月6日是日本的“音の日”（声音之日）：1877年的这一天，爱迪生用他发明的留声机录下并放出了声音。日本音频协会（日本オーディオ協会）于1994年定下这个纪念日。\n2026年的音の日，许多人在X（推特）上以 #音の日 为标签分享自己喜欢的声音。这里从中挑选了十二段短视频，有海浪、雨、远处的火车、蒸汽机车炉膛里的火等，去掉了响亮的声音和清楚的谈话，以便入睡。\n视频缩小为480p；各段的音量调到一致（−18 LUFS，与大多数作品相近），突然的响声略为柔化，首尾各加了短暂的淡入淡出。视频的版权属于各自的发布者。\n来源：X（推特），2026年12月6日。I–II 三重県御浜町 @MihamaTown_Mie；III ナウル共和国政府観光局 @nauru_japan；IV Enjoydrone @enjoydorone；V ゴーヤーマン @goyaman366；VI 笠島海水浴場 @kasashimamozoku；VII 相馬野馬追執行委員会 @nomaoi_official；VIII はこなん行き @642cassi；IX 華章 @teda186；X 小嶋屋総本店 @kojimayarecruit；XI 三菱自動車 @MMCjpn；XII 真岡鐵道 @mokarailway1988（各段的链接见work.js）",
-  descriptionTranslation: "6 December is Japan's Day of Sound (音の日): on that day in 1877 Edison recorded and played back sound with the phonograph he had invented. The Japan Audio Society set the day in 1994.\nOn the Day of Sound 2026, many people shared the sounds they love on X (Twitter) under the hashtag #音の日. Twelve of those short videos were picked here: waves, rain, a distant train, the fire in a steam locomotive's firebox and more, leaving out loud sounds and clear conversation, to fall asleep to.\nThe videos are scaled down to 480p; their loudness is made even (−18 LUFS, about as loud as most other works), sudden sounds are softened a little, and each fades in and out briefly. The videos belong to those who posted them.\nSource: X (Twitter), 6 December 2026. I–II Mihama Town, Mie @MihamaTown_Mie; III Nauru Tourism Office @nauru_japan; IV Enjoydrone @enjoydorone; V @goyaman366; VI Kasashima Beach @kasashimamozoku; VII Soma Nomaoi Executive Committee @nomaoi_official; VIII @642cassi; IX @teda186; X Kojimaya Sohonten @kojimayarecruit; XI Mitsubishi Motors @MMCjpn; XII Mooka Railway @mokarailway1988 (each movement's post is linked in work.js)",
-  // One movement per post, each a video (see VIDEO in app.js), in the order the user picked them; no lyrics.
+  description: "12月6日是日本的“音の日”（声音之日）：1877年的这一天，爱迪生用他发明的留声机录下并放出了声音。日本音频协会（日本オーディオ協会）于1994年定下这个纪念日。\n2026年的音の日，许多人在X（推特）上以 #音の日 为标签分享自己喜欢的声音。这里从中挑选了十二段短视频，有海浪、雨、远处的火车、蒸汽机车炉膛里的火等，去掉了响亮的声音和清楚的谈话，以便入睡。最后一段（XIII）是较长的七里御浜海浪声（14分50秒，只有声音），取自YouTube上的一段视频；第I、II、IV段也是七里御浜的海。\n视频缩小为480p；各段的音量调到一致（−18 LUFS，与大多数作品相近），突然的响声略为柔化，首尾各加了短暂的淡入淡出。视频的版权属于各自的发布者。\n来源：X（推特），2026年12月6日。I–II 三重県御浜町 @MihamaTown_Mie；III ナウル共和国政府観光局 @nauru_japan；IV Enjoydrone @enjoydorone；V ゴーヤーマン @goyaman366；VI 笠島海水浴場 @kasashimamozoku；VII 相馬野馬追執行委員会 @nomaoi_official；VIII はこなん行き @642cassi；IX 華章 @teda186；X 小嶋屋総本店 @kojimayarecruit；XI 三菱自動車 @MMCjpn；XII 真岡鐵道 @mokarailway1988（各段的链接见work.js）。XIII：HealingJapanTV（癒しの国 日本.TV），2022年5月9日上传至YouTube，https://www.youtube.com/watch?v=MT5s2uuXI-w（原视频3小时13分，是同一段14分50秒的影像重复13遍，这里只取一遍）",
+  descriptionTranslation: "6 December is Japan's Day of Sound (音の日): on that day in 1877 Edison recorded and played back sound with the phonograph he had invented. The Japan Audio Society set the day in 1994.\nOn the Day of Sound 2026, many people shared the sounds they love on X (Twitter) under the hashtag #音の日. Twelve of those short videos were picked here: waves, rain, a distant train, the fire in a steam locomotive's firebox and more, leaving out loud sounds and clear conversation, to fall asleep to. The last movement (XIII) is a longer recording of the waves at Shichiri-Mihama (14 min 50 s, sound only), from a video on YouTube; Nos. I, II and IV are the sea at Shichiri-Mihama too.\nThe videos are scaled down to 480p; their loudness is made even (−18 LUFS, about as loud as most other works), sudden sounds are softened a little, and each fades in and out briefly. The videos belong to those who posted them.\nSource: X (Twitter), 6 December 2026. I–II Mihama Town, Mie @MihamaTown_Mie; III Nauru Tourism Office @nauru_japan; IV Enjoydrone @enjoydorone; V @goyaman366; VI Kasashima Beach @kasashimamozoku; VII Soma Nomaoi Executive Committee @nomaoi_official; VIII @642cassi; IX @teda186; X Kojimaya Sohonten @kojimayarecruit; XI Mitsubishi Motors @MMCjpn; XII Mooka Railway @mokarailway1988 (each movement's post is linked in work.js). XIII: HealingJapanTV (Healing Japan TV), uploaded to YouTube on 9 May 2022, https://www.youtube.com/watch?v=MT5s2uuXI-w (the video is 3 h 13 min: the same 14 min 50 s of film played 13 times; it is here once)",
+  // One movement per post, each a video (see VIDEO in app.js), in the order the user picked them, then XIII, an MP3
+  // (see its comment); no lyrics.
   // Each source video was scaled to 480 px on its short side (at most 30 fps), H.264 CRF 33 + AAC 96 kb/s, brought to
   // −18 LUFS with a fixed gain (by the rules of scripts/level-loudness), sample peaks limited to −1.5 dBFS
   // (which softens sudden sounds), with a 0.5 s fade in and a 1 s fade out (sound and picture). ChapterN.jpg is a
@@ -173,6 +174,27 @@ onePageMp3Work({
       thumbnail: "Chapter5.jpg",
       thumbnailTitle: "八重山の静かな波",
       thumbnailPainter: "@goyaman366"
+    },
+    // Not from #音の日: HealingJapanTV's 3-hour video of the waves at Shichiri-Mihama, which plays the same 14:50 of
+    // film 13 times (the 2nd cycle starts at 890.06 s, the others every 889.92 s after it; they match the first by
+    // cross-correlation, r 0.92–0.98; only the first has subtitles, the sound is the same). Chapter13.mp3 is
+    // 0:00–14:50.06, the first cycle: waves only (no music or voice: its tonality is that of the waves throughout).
+    // Cut from the YouTube Opus audio (251), brought to −18 LUFS with a fixed gain (−2.9 dB) by the rules of
+    // scripts/level-loudness, the video's own 3 s fade in kept, a 1.5 s fade out added (the cycles cross-fade
+    // there), LAME 128 kb/s, tagged level_loudness. Chapter13.jpg is a 1280×720 frame of its sunrise, without
+    // subtitles. At 14:50 it plays once even while repeating (see REPEAT_MIN_SECONDS in app.js)
+    {
+      id: "ch13",
+      number: "XIII",
+      title: "七里御浜の波の音",
+      titleTranslation: "The Sound of Waves at Shichiri-Mihama",
+      voicing: "HealingJapanTV",
+      voicingTranslation: "HealingJapanTV",
+      description: "YouTube, HealingJapanTV, 2022-05-09: 【波の音】三重県 世界遺産・七里御浜（自然音でリラックスする3時間） https://www.youtube.com/watch?v=MT5s2uuXI-w (0:00–14:50, the first of its 13 cycles)",
+      audio: "Chapter13.mp3",
+      thumbnail: "Chapter13.jpg",
+      thumbnailTitle: "七里御浜の朝日",
+      thumbnailPainter: "HealingJapanTV"
     }
   ]
 });
