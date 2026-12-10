@@ -344,3 +344,104 @@ the last movement
     XIII plays once per round.
 
 Not committed.
+
+---
+
+## Ask 11
+
+If this one https://www.youtube.com/watch?v=WYhlpjZrIRw is also repeated with short segment, add it as the last
+movement
+
+## Answer 11
+
+**The video:** Sound Art of Nature (the musician Masako MUSICA), "【自然環境音】海の波音・波打ち際のちゃぷちゃぷ優しい水の音 ②",
+1:00:11, uploaded 2024-04-23, recorded at 渡, 福津市, 福岡県. Its chapters (1 hr, 45, 30, 15 min) are countdown
+timers.
+
+**It is repeated:** every 20 s sample reappears every **840.34 s (14:00)** at r ≈ 0.98. Inside each cycle, the last
+210.09 s repeat the first 210.09 s (r 0.95–0.96). So a cycle is a **630.25 s (10:30) recording** followed by its first
+3:30 again, and the video is that cycle 4.3 times.
+
+**Added as XIV**, after XIII:
+
+- `assets/Sleeping/OtoNoHi/Chapter14.mp3`: 0:00–10:30.25, the unique recording once. It ends where the video itself
+  goes back to its start. Cut losslessly from the YouTube Opus audio (251) and encoded once by the level-loudness
+  rules:
+  - the source is very quiet (−33.6 LUFS, LRA 14.7); +17.3 dB (two passes) brings it to −18.6 LUFS, peak −0.7 dBFS;
+  - the limiter softens the splashes: by more than 1 dB 7.4% of the time, more than 3 dB 2.6%;
+  - the video's own fade in kept, a 1.5 s fade out added, LAME 128 kb/s, 10.1 MB, tagged level_loudness;
+  - the script reports it done.
+- `Chapter14.jpg`: a 1280×720 frame (the video is one fixed shot of a clear rocky cove under a green headland),
+  125 KB.
+- `work.js`: movement XIV (`ch14`), 波打ち際のちゃぷちゃぷ優しい水の音 / Water Lapping Gently at the Shore, voicing Sound
+  Art of Nature (Masako MUSICA), caption "福岡県福津市 渡 by Sound Art of Nature", with a comment of the technical
+  notes. The description (zh + en) now says that the last two movements are longer recordings from YouTube, sound
+  only, and credits and links XIV.
+- README: the OtoNoHi entry now lists Chapter14.mp3 / .jpg.
+
+**Tested in Chrome:**
+
+- **Tree:** VII … V XIII XIV.
+- **Playback:** Next from XIII goes to XIV, which plays (630.25 s) with its picture and caption.
+- **Wrap-around:** at its end, with Repeat: Song on, playback wrapped to VII.
+
+Not committed.
+
+---
+
+## Ask 12
+
+Add the original MP3 as another movement
+
+## Answer 12
+
+"The original MP3" was read as XIV's recording before processing: the same 10:30, without the +17.3 dB gain, the
+limiter or the fade out.
+
+- **`assets/Sleeping/OtoNoHi/Chapter15.mp3`:** the same lossless cut of the YouTube Opus audio, encoded as LAME 128 kb/s
+  with no filters: −33.9 LUFS, peak −7.1 dBFS, 630.25 s, 10.1 MB, the splashes as recorded.
+- **Tag:** `level_loudness = "original, not leveled"`, so scripts/level-loudness reports it done and never levels it.
+  Its README now says that any value of the tag keeps a file as it is.
+- **`work.js`:** movement XV (`ch15`), 波打ち際のちゃぷちゃぷ優しい水の音（原音） / Water Lapping Gently at the Shore (original
+  level), with XIV's picture and caption and a technical comment. The description (zh + en) says that XV is XIV at its
+  original level, about 16 dB softer and unprocessed, and to turn the volume up for it.
+- **README:** Chapter15.mp3 is listed. XIII and XIV are named by number now that neither is the last movement.
+- **Tested in Chrome:** the tree ends XIII XIV XV; Next from XIV goes to XV, which plays (630.25 s) with XIV's picture;
+  at its end, with Repeat: Song on, playback wrapped to VII.
+
+Not committed.
+
+---
+
+## Ask 13
+
+Move movement 14 and 15 out as separate songs
+
+## Answer 13
+
+XIV and XV are now two works (songs) of Sleeping, one movement each. 音の日 ends at XIII again.
+
+- **`assets/Sleeping/Watari/`:** 波打ち際のちゃぷちゃぷ優しい水の音 / Water Lapping Gently at the Shore (`watari`, titleSort
+  "Watari").
+  - Movement I. 福岡県福津市 渡; `Chapter1.mp3` (was OtoNoHi/Chapter14.mp3, −18.6 LUFS); `Chapter1.jpg` (was
+    Chapter14.jpg).
+  - Its own description (zh + en): the shore, the video's repeat structure, the leveling (from −33.6), Repeat
+    (Song), the credit, the source.
+- **`assets/Sleeping/WatariOriginal/`:** 波打ち際のちゃぷちゃぷ優しい水の音（原音） / … (original level)
+  (`watari-original`, titleSort "Watari (original level)", so it sorts right after).
+  - Movement I. 福岡県福津市 渡（原音）; `Chapter1.mp3` (was OtoNoHi/Chapter15.mp3, −33.9 LUFS, tagged "original, not
+    leveled").
+  - Its picture is `../Watari/Chapter1.jpg` (not copied), as FavoriteCarolsChinese does. Its description says it is
+    about 16 dB softer, so turn the volume up.
+- **音の日 `work.js`:** restored from the user's commit f347c38, the XIII-only version (the uncommitted diff was only
+  XIV / XV).
+- **`artist.js`:** `workFiles` = OtoNoHi, Watari, WatariOriginal.
+- **README:** the OtoNoHi entry is back to XIII only, with new Watari / WatariOriginal entries. scripts/README's
+  example of a file kept at its original level now points to WatariOriginal/Chapter1.mp3.
+- **Tested in Chrome:**
+  - Sleeping has 3 songs: 音の日 [… XIII], Watari [I], Watari original [I].
+  - Next from XIII goes to Watari I, then to Watari original I. Both play (630.25 s) with the shared picture and the
+    caption "福岡県福津市 渡 by Sound Art of Nature".
+  - The leveling script reports both done.
+
+Not committed.
