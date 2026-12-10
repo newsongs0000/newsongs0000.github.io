@@ -41,3 +41,23 @@ arrow or the title bar. Closing a panel leaves the others alone, so all four can
 
 Tested in Chrome, starting from the default page (SONGS and INFO open). Opening each panel with its title bar or its
 arrow left only that panel open, and the URL matched. Closing the open panel left all four collapsed.
+
+## Ask
+
+In the songs panel, when a node is open, collapse all other open siblings
+
+## Answer
+
+Opening a folder in the SONGS tree now collapses its open siblings. Opening an artist collapses the other open
+artists, and opening a work collapses the artist's other open works, so each level has at most one folder open.
+
+- `app.js`: a new `collapseOpenSiblings(folderEl, headerEl)` runs when an artist or work row's click opens its
+  folder. It removes `open` from the folder's siblings, then calls `headerEl.scrollIntoView({ block: 'nearest' })`.
+  Collapsing a long folder above the clicked one moves the clicked row up, sometimes out of the tree's view, and the
+  scroll brings it back. If the row is already visible, nothing scrolls.
+- Folders inside a collapsed artist keep their state. Reopening the artist shows its last-opened work again.
+- Closing a folder changes nothing else. Opening the selected song's path on page load is unchanged.
+
+Tested in Chrome. Opening a second work under Christmas collapsed the first. Opening Handel collapsed Christmas, and
+reopening Christmas showed Favorite Christmas Carols open again. To test the scroll, I opened Christmas, scrolled
+Verdi's row to the top and opened Verdi. Christmas collapsed and Verdi's row stayed in view.

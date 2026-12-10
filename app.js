@@ -248,9 +248,11 @@ function buildTree() {
     composerHeader.dataset.key = composer.id;
     composerHeader.innerHTML =
       `<span class="tree-toggle">&#9658;</span><span>${escHtml(composer.name)}</span>`;
-    // Opening an artist selects it, unless music is playing (see SELECT ARTIST); closing it changes nothing
+    // Opening an artist collapses the other open artists (see collapseOpenSiblings) and selects it,
+    // unless music is playing (see SELECT ARTIST); closing it changes nothing
     composerHeader.addEventListener('click', () => {
       const opened = composerEl.classList.toggle('open');
+      if (opened) collapseOpenSiblings(composerEl, composerHeader);
       if (opened && !state.isPlaying) loadArtist(composer);
     });
 
@@ -266,9 +268,11 @@ function buildTree() {
       workHeader.dataset.key = workKey(composer, work);
       workHeader.innerHTML =
         `<span class="tree-toggle">&#9658;</span><span>${escHtml(work.title)}</span>`;
-      // Opening a work selects it, unless music is playing (see SELECT WORK); closing it changes nothing
+      // Opening a work collapses the artist's other open works (see collapseOpenSiblings) and selects
+      // it, unless music is playing (see SELECT WORK); closing it changes nothing
       workHeader.addEventListener('click', () => {
         const opened = workEl.classList.toggle('open');
+        if (opened) collapseOpenSiblings(workEl, workHeader);
         if (opened && !state.isPlaying) loadWork(composer, work);
       });
 
@@ -293,6 +297,17 @@ function buildTree() {
     composerEl.appendChild(worksEl);
     tree.appendChild(composerEl);
   });
+}
+
+// An artist or work folder just opened in the tree: its open siblings (the other artists, or the
+// artist's other works) collapse, so one folder at most is open on each level. Folders inside a
+// collapsed one keep their state, shown again when it reopens. A folder that collapses above the
+// opened one moves its title row up, maybe out of the tree's view: it is scrolled back into view
+function collapseOpenSiblings(folderEl, headerEl) {
+  for (const sibling of folderEl.parentElement.children) {
+    if (sibling !== folderEl) sibling.classList.remove('open');
+  }
+  headerEl.scrollIntoView({ block: 'nearest' });
 }
 
 // On page load: select the movement named in the URL (see MOVEMENT IN URL), at the
