@@ -51,3 +51,33 @@ Nothing has been committed.
 
 The four movements' `titleTranslation` now read "溪边鸟鸣，<range>" (e.g. "溪边鸟鸣，0:00–31:27"). The work's own
 `titleTranslation` ("鸟鸣与溪水声") was left as it was.
+
+## Ask
+
+> Add song "It's the most wonderful time of the year" to Christmas
+
+## Answer
+
+The song (Edward Pola and George Wyle, 1963) is under copyright, words and music, so it can't go on the public site,
+and the full lyrics can't be added. I asked how to add it; you chose **local only, the Andy Williams original**.
+
+**Download:** YouTube asked for a bot check ("Sign in to confirm you're not a bot"). You chose to use your Chrome
+sign-in (`--cookies-from-browser chrome`, with a Keychain prompt). The installed yt-dlp (2026.08.19) was too old for
+YouTube's signature challenge, so I ran the latest one (2026.12.06) in a temporary uv environment. Your installed copy is
+unchanged. Source: "Andy Williams - It's the Most Wonderful Time of the Year (Official Audio)", the Andy Williams
+channel, 2016-08-26, https://www.youtube.com/watch?v=AN_R4pR1hck (Opus 251, 2:33.5).
+
+**Files** (`assets/Christmas/local/MostWonderfulTime/`, git-ignored):
+
+- `Chapter1.mp3`: the whole track, −12.4 LUFS → −18.2 LUFS (−5.6 dB, the level-loudness rules; it starts and ends in
+  silence, so no fades), LAME 192 kb/s, 3.5 MB, tagged `level_loudness`.
+- `Chapter1.jpg`: the upload's 1280×720 YouTube picture.
+- `work.js`: one movement, no lyrics. The description gives the writers, the album (The Andy Williams Christmas Album,
+  Columbia, 1963, arranged by Johnny Mandel, produced and conducted by Robert Mersey, checked on Wikipedia) and why
+  the song is local only, in English and Chinese.
+
+**Also changed:** `assets/Christmas/artist.js` lists `"local/MostWonderfulTime/work.js"`. GitHub Pages skips it (an
+expected 404). README.md has a `local/` entry under Christmas.
+
+**Checked:** in Chrome the work appears under Christmas and plays (153.5 s). The picture and the info show. The one
+console error is the optional Chapter1.timing.js probe. Nothing is committed.

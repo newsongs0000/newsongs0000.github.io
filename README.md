@@ -710,6 +710,12 @@ assets/
       Chapter3-bg.jpg      the background of 三博士 (Gentile, cropped); the others are ../FavoriteCarols/ChapterN-bg.jpg
       Chapter1..11.timing.js  lyrics: Chinese hymnal words as sung (from the videos' descriptions) + the English
                            words they translate; each start time is the median of four Whisper/stable-ts estimates
+    local/                 git-ignored: songs kept on this computer only, because they are under copyright.
+                           artist.js lists them; GitHub Pages has no local/ folder, so it skips them (the browser's
+                           console shows a 404 for each work.js; that is expected)
+      MostWonderfulTime/   It's the Most Wonderful Time of the Year (Pola and Wyle, 1963), sung by Andy Williams
+                           (1963), from his official YouTube upload; one movement, no lyrics (the words are under
+                           copyright), −18 LUFS
   Handel/                  亨德尔 — Messiah (弥赛亚, HWV 56), 9 movements: one per band of the 1966 Philips LP set
     artist.js              (Colin Davis, London Symphony Orchestra), from the Internet Archive
     Handel.jpg             the artist's picture (Thomas Hudson's 1749 portrait, public domain)

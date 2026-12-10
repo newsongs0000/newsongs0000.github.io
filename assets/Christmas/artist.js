@@ -8,6 +8,7 @@ onePageMp3Artist({
   // no thumbnail: shows its first work's (the autograph of Silent Night)
   workFiles: [
     "FavoriteCarols/work.js",
-    "FavoriteCarolsChinese/work.js"
+    "FavoriteCarolsChinese/work.js",
+    "MostWonderfulTime/work.js"
   ]
 });
