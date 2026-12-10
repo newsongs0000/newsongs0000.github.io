@@ -770,11 +770,16 @@ assets/
     artist.js              its own
     OtoNoHi/               音の日 (Day of Sound, 6 December): 12 short videos posted on X under #音の日 in 2026 (waves,
       work.js              rain, distant trains, a steam locomotive's firebox, ...), loud ones and clear conversation
-                           left out; each post is linked in work.js and the posters are credited in the description
+                           left out, then a 14:50 recording of waves (XIII); each source is linked in work.js and
+                           credited in the description
       Chapter1..12.mp4     the videos (no lyrics): 480p H.264 (at most 30 fps, CRF 33) + AAC 96 kb/s, 19 MB in all;
                            brought to −18 LUFS with a fixed gain, peaks limited to −1.5 dBFS, 0.5 s fade in and
                            1 s fade out
       Chapter1..12.jpg     a frame of each video, shown before playback; Chapter4.jpg is the work's picture too
+      Chapter13.mp3        the last movement, not from #音の日: the waves at Shichiri-Mihama, 14:50, sound only (one
+                           cycle of HealingJapanTV's 3-hour video https://www.youtube.com/watch?v=MT5s2uuXI-w, which
+                           plays the same 14:50 13 times); −18 LUFS, 1.5 s fade out, LAME 128 kb/s (14 MB)
+      Chapter13.jpg        a frame of that video's sunrise
   Verdi/                   威尔第 — Requiem (安魂曲, Messa da Requiem), 8 movements: one per band of the 1961 RCA
     artist.js              Victor 2-LP set (Fritz Reiner, Wiener Philharmoniker), from the Internet Archive
     Verdi.jpg              the artist's picture (Giovanni Boldini's 1886 portrait, public domain)

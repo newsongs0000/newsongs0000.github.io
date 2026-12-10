@@ -273,3 +273,74 @@ if a movement is shorter than 1 minute, repeat the movement no more than 3 times
 - **Docs:** README Repeat section updated.
 
 Not committed.
+
+---
+
+## Ask 9
+
+Add mp3 of this video https://www.youtube.com/watch?v=MT5s2uuXI-w&t=328s as a song in Sleeping, no need to create
+lyrics
+
+## Answer 9
+
+**The video:** HealingJapanTV, "【波の音】三重県 世界遺産・七里御浜（自然音でリラックスする3時間）", 3:13:16, uploaded 2022-05-09.
+
+- **Chapters:** Outline (0:00), Sunrise (5:41), "video repeat without subtitles" (14:51 to the end).
+- **The repeat:** cross-correlation shows the audio is one cycle of about 890 s (14:50), played 13 times. The 2nd starts
+  at 890.06 s, the others every 889.92 s; the repeats match the first at r 0.92–0.98.
+- **No music or voice:** the tonality stays at the wave-noise level (≈7.6 dB) throughout, despite a music credit in the
+  description. The levels of cycle 0 and cycle 1 match second by second.
+- **Edges:** the video fades in from silence over 3 s, and the cycles cross-fade at the boundaries.
+
+**So the MP3 is one cycle, not 3 hours:** a 3-hour MP3 would be 90–140 MB, with the published site already at 842 MB
+of the 1 GB Pages limit. Repeat (Song) loops it all night. The t=328s in the link was taken as just where the video
+was being watched.
+
+**Files**, in `assets/Sleeping/ShichiriMihama/`:
+
+- `Chapter1.mp3`: 0:00–14:50.06, from the YouTube Opus audio (format 251), cut losslessly and encoded once:
+  - by the level-loudness rules: −2.9 dB to −18.3 LUFS, limiter at −1.5 dBFS, peak −5.1 dBFS;
+  - the video's own fade in kept, a 1.5 s fade out added;
+  - LAME 128 kb/s, 14.2 MB, tagged level_loudness (the script reports it done).
+- `Chapter1.jpg`: a 1280×720 frame of the sunrise, from the repeat part, without subtitles; 57 KB.
+- `work.js`: 七里御浜の波の音 / The Sound of Waves at Shichiri-Mihama; one movement, I. 波の音; no lyrics. The
+  description (zh + en) covers the beach (from the video's description), the 13 cycles, Repeat (Song), the credit and
+  the source.
+- `assets/Sleeping/artist.js`: the work added to `workFiles`, after 音の日.
+- README: Project structure entry.
+
+**Tested in Chrome:**
+
+- **Tree:** the song appears under Sleeping with its picture and caption.
+- **Playback:** it plays, 890.06 s long.
+- **Loop:** with Repeat: Song, it starts again after the end.
+
+Not committed.
+
+---
+
+## Ask 10
+
+since it is only 14 minutes long, move it to /Users/weiping/repoMy/songswords99.github.io/assets/Sleeping/OtoNoHi as
+the last movement
+
+## Answer 10
+
+- **Files moved** into 音の日: `ShichiriMihama/Chapter1.mp3` → `OtoNoHi/Chapter13.mp3`, and `Chapter1.jpg` →
+  `OtoNoHi/Chapter13.jpg`.
+- **Removed:** `ShichiriMihama/work.js` and its folder (never committed), and its line in `assets/Sleeping/artist.js`,
+  which is back to its committed state.
+- **`OtoNoHi/work.js`:** movement XIII (`ch13`) added last, after V in the user's order:
+  - 七里御浜の波の音 / The Sound of Waves at Shichiri-Mihama, voicing HealingJapanTV, `audio: "Chapter13.mp3"`, its
+    sunrise frame as picture ("七里御浜の朝日 by HealingJapanTV");
+  - a comment with the technical notes (13 cycles, the cut, −18 LUFS, fades, LAME 128k).
+  - The work description (zh + en) now also says that XIII is a longer recording of the waves at Shichiri-Mihama
+    from YouTube (sound only), and credits and links it.
+- **README:** the ShichiriMihama entry was removed, and the OtoNoHi entry now lists Chapter13.mp3 / .jpg.
+- **Tested in Chrome:**
+  - **Tree:** VII IX XI VIII XII VI X I II III IV V XIII, and Sleeping has one work again.
+  - **Playback:** Next from V goes to XIII, which plays as audio (890.06 s, video area hidden, its own picture).
+  - **Wrap-around:** at its end, with Repeat: Song on, playback wrapped to VII, which played as a video. At 14:50,
+    XIII plays once per round.
+
+Not committed.
