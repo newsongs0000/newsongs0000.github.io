@@ -8,12 +8,7 @@ onePageMp3Artist({
   // no thumbnail: shows its first work's (a sunset over the sea at Shichiri-Mihama)
   workFiles: [
     "OtoNoHi/work.js",
-    "Watari/work.js",
     "ForestStream/work.js",
-    // The leveled ("smooth") versions of the three above, on this computer only (local/ is git-ignored); GitHub Pages
-    // skips them
-    "local/OtoNoHiSmooth/work.js",
-    "local/WatariSmooth/work.js",
-    "local/ForestStreamSmooth/work.js"
+    "Watari/work.js"
   ]
 });

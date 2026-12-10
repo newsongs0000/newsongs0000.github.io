@@ -1,7 +1,8 @@
 /* Work data for OnePageMP3: loaded by app.js from its artist's workFiles list */
 onePageMp3Work({
   id: "watari",
-  title: "波打ち際のちゃぷちゃぷ優しい水の音",
+  title: "波打ち際の優しい水の音",
+  titleOrig: "波打ち際のちゃぷちゃぷ優しい水の音",
   titleTranslation: "Water Lapping Gently at the Shore",
   titleSort: "Watari",
   language: "ja",
