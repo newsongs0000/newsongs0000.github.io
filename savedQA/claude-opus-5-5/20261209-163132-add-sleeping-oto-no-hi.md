@@ -445,3 +445,107 @@ XIV and XV are now two works (songs) of Sleeping, one movement each. 音の日 e
   - The leveling script reports both done.
 
 Not committed.
+
+---
+
+## Ask 14
+
+delete the following movements of /Users/weiping/repoMy/songswords99.github.io/assets/Sleeping/OtoNoHi: 1, 2, 3, 7, 10,
+12
+
+## Answer 14
+
+**Clarifying which six:** two questions, because the numbers no longer matched the committed order.
+
+- Asked "by number or by position"; the user chose position.
+- Then I found the file on disk listed I–XIII in order, and asked again with the exact sets. The user confirmed
+  **VII 法螺貝, IX 多良間島, XI パジェロ, X 新潟県波打際, III ナウル, V 八重山** (as numbered in the committed order).
+
+**A slip, found and fixed:** the user had not moved the blocks but renumbered them in place (uncommitted). Position k
+became id `chk` / number k, while the files kept their names: I was the conch, Chapter7.mp4.
+
+- The six files were deleted correctly, by content: Chapter3, 5, 7, 9, 10, 11 (.mp4 + .jpg, 8.8 MB).
+- My first work.js edit removed entries by their old ids, which now named other clips. It left three entries pointing
+  at deleted videos and dropped three clips that were to be kept.
+- **Repair:** there was no copy of the uncommitted file, so it was rebuilt from HEAD (962c4f5) with the position-based
+  renumbering. Check: the 7 entries still on disk matched the rebuilt ones exactly, and the rebuilt file differs from
+  HEAD in exactly 44 lines, 22 id/number changes each way, as the user's diff did.
+- The deletion was then applied to the rebuilt file: the user's I, II, III, VII, X, XII.
+
+**Result** (`assets/Sleeping/OtoNoHi/work.js`, the user's numbering kept):
+
+| Movement | File | Clip |
+|---|---|---|
+| IV | Chapter8 | 電車交差点 |
+| V | Chapter12 | SLの釜 |
+| VI | Chapter6 | 笠島 |
+| VIII | Chapter1 | 三重県御浜町 |
+| IX | Chapter2 | 三重県御浜町 |
+| XI | Chapter4 | 七里御浜の海2025, the work's picture |
+| XIII | Chapter13.mp3 | 七里御浜の波の音 |
+
+- **Description (zh + en):** six videos; the credits now use the current numbers (IV @642cassi, V @mokarailway1988, VI
+  @kasashimamozoku, VIII–IX @MihamaTown_Mie, XI @enjoydorone); "VIII, IX and XI are the sea at Shichiri-Mihama too";
+  a note that the numbers have gaps.
+- **Code comment:** files keep the posts' first numbers (e.g. VIII is Chapter1.mp4).
+- **README:** the OtoNoHi entry now lists six videos (9 MB) and explains the file names.
+- **Tested in Chrome:** the tree is IV V VI VIII IX XI XIII. Next steps through all seven, each playing its own file,
+  and wraps back to IV. No media failed to load.
+
+Not committed.
+
+---
+
+## Ask 15
+
+renumber
+
+## Answer 15
+
+- **Renumbered:** 音の日's seven movements are now I–VII in their current order, as the user does it: only `id` and
+  `number` change (ch1…ch7). IV→I 電車交差点, V→II SLの釜, VI→III 笠島, VIII→IV and IX→V 三重県御浜町, XI→VI 七里御浜の海2025,
+  XIII→VII 七里御浜の波の音. The file names stay (I is Chapter8.mp4, …, VII is Chapter13.mp3).
+- **Backup:** `work.js` was copied to the scratchpad first; the movements were renumbered by position after asserting
+  the expected old order.
+- **Descriptions (zh + en):** the last movement is (VII); "IV, V and VI are the sea at Shichiri-Mihama"; the credits
+  are I @642cassi, II @mokarailway1988, III @kasashimamozoku, IV–V @MihamaTown_Mie, VI @enjoydorone, VII
+  HealingJapanTV; the note about gaps was removed. The thumbnail comment now says No. VI, and the code comment lists
+  number → file.
+- **README:** the OtoNoHi entry uses the new numbers and maps them to the files.
+- **Note:** movement links change. The old ?movement=sleeping/oto-no-hi/ch8 etc. now open other movements, or none.
+- **Tested in Chrome:** the tree is I–VII (ch1–ch7). Next steps through all seven, each playing its own file, and
+  wraps from VII to I. No media failed to load.
+
+Not committed.
+
+---
+
+## Ask 16
+
+rename files
+
+## Answer 16
+
+- **Renamed:** 音の日's files now match the movement numbers. The map was built from work.js, each movement's own
+  video / audio and thumbnail:
+
+  | Movement | Old file | New file |
+  |---|---|---|
+  | I | Chapter8 | Chapter1.mp4 / .jpg |
+  | II | Chapter12 | Chapter2 |
+  | III | Chapter6 | Chapter3 |
+  | IV | Chapter1 | Chapter4 |
+  | V | Chapter2 | Chapter5 |
+  | VI | Chapter4 | Chapter6 |
+  | VII | Chapter13 | Chapter7.mp3 / .jpg |
+
+- **How:** two phases through temporary names, since the new names collide with old ones. MD5 checks confirmed each
+  content landed on its intended name. Plain `mv`, nothing staged; git sees the renames at commit, with no new blobs.
+- **`work.js`:** each movement's `video` / `audio` / `thumbnail` was updated; the work's picture is now Chapter6.jpg
+  (VI); the comments mention Chapter7.mp3 / .jpg; the number → file note was replaced by "each movement's files are
+  named after its number". All 14 referenced files exist, and none is unused.
+- **README:** the OtoNoHi entry now lists Chapter1..6.mp4 / .jpg and Chapter7.mp3 / .jpg.
+- **Tested in Chrome:** each of I–VII plays its renamed file and shows its own picture. The lengths match the clips as
+  before (34.0, 30.2, 36.7, 21.8, 30.9, 24.4 s, 14:50); the work picture is Chapter6.jpg; no media failed to load.
+
+Not committed.
