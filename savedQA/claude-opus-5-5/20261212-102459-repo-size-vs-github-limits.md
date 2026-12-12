@@ -81,3 +81,38 @@ Other changes:
 
 Checked: `work.js` loads. Every file it references exists, and every file left in the folder is referenced.
 `app.js` has nothing hard-coded for these movements. A copy of the original `work.js` is in the session scratchpad.
+
+## Ask
+
+compact repo size, hoping it could be under github's limit
+
+## Answer
+
+Of the 1.79 GB of file data in git, 803 MiB was files the site still uses. The other ~985 MiB was old versions
+kept only in history: 973 MiB of it MP3/MP4s, the rest text. The two extra branches were already merged into main,
+and there were no pull requests. You chose "Strip old versions".
+
+Done:
+
+1. Committed today's deletions (ForestStream, 音の日 I/V/VI/VII) and the doc updates.
+2. Made a full bare mirror backup before the rewrite:
+   `/Users/weiping/repoMy/songswords99.github.io-backup-20261212.git` (1.8 GB). The check passed and it has all
+   1788 MiB of file data.
+3. Ran `uvx git-filter-repo --strip-blobs-with-ids`, removing only the 94 old MP3/MP4 versions (973 MiB). Old
+   text, PDF and JPG versions were kept, and so were all 119 commits. The current tree is identical (same tree ID
+   before and after), the integrity check is clean, and the git-ignored `local/` files are untouched.
+   Local `.git`: 1.8 GB → 801 MB.
+4. Force-pushed main, chinese-requiem-image-sets and saveManualTimingOfHandelMessiahEnglish. The push only went
+   through because the GitHub branches were still at the commits in the backup.
+
+Notes:
+
+- GitHub printed "Bypassed rule violations for refs/heads/main: Cannot force-push to this branch / Changes must be
+  made through a pull request". Main has rules against force pushes, and your account is allowed to bypass them.
+- GitHub still reports 1.71 GB right after the push. The old data is no longer referenced but stays on GitHub's
+  servers until GitHub runs its own garbage collection. If the size doesn't drop to ~0.8 GB, GitHub Support can run
+  it.
+- Every commit ID changed. Old IDs cited in files now resolve only in the backup: `4a0bb5e` in
+  `scripts/denoise-audio-v2/README.md` (the original Bilibili MP3s of MessiahChinese) and `2692356` in
+  `assets/Sleeping/OtoNoHi/work.js`. Use `git --git-dir=<backup> show <sha>:<path>`.
+- Any other clone of the repo must be re-cloned. Pushing from an old clone would bring the old history back.
