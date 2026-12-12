@@ -774,39 +774,27 @@ assets/
     Symphony40/            example entry (its audio and lyrics are a placeholder copy of Chinese Requiem I)
   Sleeping/                Sleeping — quiet sounds to fall asleep to. A collection, not a composer: it has no picture of
     artist.js              its own
-    OtoNoHi/               音の日 (Day of Sound, 6 December): 6 short videos posted on X under #音の日 in 2026 (a
-      work.js              railway crossing at night, a steam locomotive's firebox, rain by the sea, waves), then a
-                           14:50 recording of waves (VII); each source is linked in work.js and credited in the
-                           description. Sound at its original level (−15 to −37 LUFS), not leveled
-      Chapter1..6.mp4      the videos (no lyrics): 480p H.264 (at most 30 fps, CRF 33, picture faded in and out) +
-                           the X download's AAC 128 kb/s audio as it is, 10 MB in all; tagged so scripts/level-loudness
+    OtoNoHi/               音の日 (Day of Sound, 6 December): 3 short videos posted on X under #音の日 in 2026 (a
+      work.js              steam locomotive's firebox, rain by the sea, waves), numbered II–IV (I, V, VI and VII
+                           were deleted on 2026-12-12); each source is linked in work.js and credited in the
+                           description. Sound at its original level (−25 to −35 LUFS), not leveled
+      Chapter2..4.mp4      the videos (no lyrics): 480p H.264 (at most 30 fps, CRF 33, picture faded in and out) +
+                           the X download's AAC 128 kb/s audio as it is, 5.5 MB in all; tagged so scripts/level-loudness
                            leaves them alone
-      Chapter1..6.jpg      a frame of each video, shown before playback; Chapter6.jpg is the work's picture too
-      Chapter7.mp3         VII, not from #音の日: the waves at Shichiri-Mihama, 14:50, sound only (one cycle of
-                           HealingJapanTV's 3-hour video https://www.youtube.com/watch?v=MT5s2uuXI-w, which plays the
-                           same 14:50 13 times); −15.4 LUFS (no gain, limiter or fade), LAME 128 kb/s (14 MB)
-      Chapter7.jpg         a frame of that video's sunrise
+      Chapter2..4.jpg      a frame of each video, shown before playback; Chapter4.jpg is the work's picture too
     Watari/                波打ち際のちゃぷちゃぷ優しい水の音 (Water Lapping Gently at the Shore): water lapping at a rocky
       work.js              shore at Watari, Fukutsu, Fukuoka, sound only: the 10:30 recording that Sound Art of Nature's
                            1-hour video https://www.youtube.com/watch?v=WYhlpjZrIRw repeats; one movement
       Chapter1.mp3         audio: −33.9 LUFS, at its original level (no gain, limiter or fade), LAME 128 kb/s (10 MB)
       Chapter1.jpg         a frame of the video, the picture of both Watari works
-    ForestStream/          Peaceful Birdsong and River Sound (鸟鸣与溪水声): a mountain river in Japan with birdsong,
-      work.js              the first 2:10:27 of Forest Atmosphere 4K's video
-                           https://www.youtube.com/watch?v=35iaaS4yya0 (before it repeats), four movements
-      Chapter1..4.mp3      audio: cut at quiet moments, 31–34 min each, −27.7 LUFS, at its original level (no gain,
-                           limiter or fade), LAME 128 kb/s ABR (29–31 MB each)
-      Chapter1.jpg         a frame of the video at 30:00, the picture of both ForestStream works
     local/                 git-ignored: kept on this computer only; artist.js lists them, GitHub Pages skips them.
-                           The leveled ("smooth") versions of the three works above, titled "（平滑）/(smooth)":
+                           The leveled ("smooth") versions of the two works above, titled "（平滑）/(smooth)":
                            brought to −18 LUFS with a fixed gain, peaks limited to −1.5 dBFS, short fades in and out;
                            each lines up with its original at 0.00 ms and uses the original's pictures
       OtoNoHiSmooth/       音の日（平滑）: Chapter1..6.mp4 (the same 480p video, AAC 96 kb/s, 0.5 s fade in and 1 s
         work.js            fade out), Chapter7.mp3 (1.5 s fade out)
       WatariSmooth/        波打ち際のちゃぷちゃぷ優しい水の音（平滑）: Chapter1.mp3, −18.6 LUFS, 1.5 s fade out
         work.js
-      ForestStreamSmooth/  Peaceful Birdsong and River Sound (smooth): Chapter1..4.mp3, the same cuts, 0.3 s fade in
-        work.js            and 1.5 s fade out
   Verdi/                   威尔第 — Requiem (安魂曲, Messa da Requiem), 8 movements: one per band of the 1961 RCA
     artist.js              Victor 2-LP set (Fritz Reiner, Wiener Philharmoniker), from the Internet Archive
     Verdi.jpg              the artist's picture (Giovanni Boldini's 1886 portrait, public domain)
