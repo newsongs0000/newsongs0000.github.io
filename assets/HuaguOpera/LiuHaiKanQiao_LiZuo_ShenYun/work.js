@@ -6,8 +6,8 @@ onePageMp3Work({
   titleSort: "1Liu Hai Kan Qiao (Li Zuo, Shen Yun)",  // sorts after the other recording of the play
   language: "zh",
   translationLanguage: "en",
-  thumbnail: "../LiuHaiKanQiao/work.jpg",  // the same picture as the other recording (Liu Haichan, Yuan dynasty;
-                                          // see ../LiuHaiKanQiao/backgrounds.md)
+  thumbnail: "../LiuHaiKanQiao_ChenShiyi_XiaSiwei/work.jpg",  // the same picture as the other recording (Liu Haichan, Yuan dynasty;
+                                          // see ../LiuHaiKanQiao_ChenShiyi_XiaSiwei/backgrounds.md)
   thumbnailTitle: "Liu Haichan 刘海蟾 (14th century)",
   thumbnailPainter: "an unknown Yuan-dynasty artist",
   description: "长沙花鼓戏传统小戏《刘海砍樵》的片段，湖南省花鼓戏剧院演出的舞台录像（录制年份不详）。比陈适宜、夏思娓演出的版本多出一段：刘海自觉家贫，配不上胡秀英，便假意应允婚事，好脱身下山；胡秀英识破，抄小路追上他，二人重逢后刘海约法三章，再一同唱“比古调”回家成亲。\n这里按剧情分为四段：砍樵、相会、追赶、比古调（并非原剧的分场）。唱词与对白用长沙方言，依照视频的字幕；每行附英文翻译，说话的角色改变时注明角色。\n改编、执行导演：银汉光；音乐设计：左希宾、张国辉；司鼓：任果明；主弦：卜再庭；刘海：李左，胡秀英：申云；演奏：湖南省花鼓戏剧院演出团乐队；录像导演：吴继成。由“飞龙（弘扬戏曲文化）”上传至YouTube（2020年3月1日）。\n来源：YouTube https://www.youtube.com/watch?v=f65xGgYl6r0",
@@ -27,7 +27,7 @@ onePageMp3Work({
       voicingTranslation: "Liu Hai: Li Zuo; Hu Xiuying: Shen Yun",
       description: "Video 0:00–6:51.25",
       audio: "Chapter1.mp3",
-      background: "../LiuHaiKanQiao/Chapter1-bg.jpg",
+      background: "../LiuHaiKanQiao_ChenShiyi_XiaSiwei/Chapter1-bg.jpg",
       backgroundTitle: "The Woodcutter of Luofu 罗浮山樵图 (1366)",
       backgroundPainter: "Chen Ruyan 陈汝言"
     },
@@ -40,7 +40,7 @@ onePageMp3Work({
       voicingTranslation: "Liu Hai: Li Zuo; Hu Xiuying: Shen Yun",
       description: "Video 6:51.25–16:05.0",
       audio: "Chapter2.mp3",
-      background: "../LiuHaiKanQiao/Chapter2-bg.jpg",
+      background: "../LiuHaiKanQiao_ChenShiyi_XiaSiwei/Chapter2-bg.jpg",
       backgroundTitle: "Qiaoqing 樵青, the Wood-Girl (1892)",
       backgroundPainter: "Wu Youru 吴友如"
     },
@@ -66,7 +66,7 @@ onePageMp3Work({
       voicingTranslation: "Liu Hai: Li Zuo; Hu Xiuying: Shen Yun",
       description: "Video 23:57.0–27:48.6",
       audio: "Chapter4.mp3",
-      background: "../LiuHaiKanQiao/Chapter3-bg.jpg",
+      background: "../LiuHaiKanQiao_ChenShiyi_XiaSiwei/Chapter3-bg.jpg",
       backgroundTitle: "The Cowherd and the Weaver Girl 牛郎织女",
       backgroundPainter: "Tang Peihua 唐培华"
     }
