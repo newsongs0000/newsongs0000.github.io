@@ -1,0 +1,33 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "revelation",
+  "movement": "ch18",
+  "lines": [
+    {"time":null,"text":"1 此后，我看见另有一位有大权柄的天使从天降下，地就因他的荣耀发光。","translation":"1 And after these things I saw another angel come down from heaven, having great power; and the earth was lightened with his glory."},
+    {"time":null,"text":"2 他大声喊着说：巴比伦大城倾倒了！倾倒了！成了鬼魔的住处和各样污秽之灵的巢穴，并各样污秽可憎之雀鸟的巢穴。","translation":"2 And he cried mightily with a strong voice, saying, Babylon the great is fallen, is fallen, and is become the habitation of devils, and the hold of every foul spirit, and a cage of every unclean and hateful bird."},
+    {"time":null,"text":"3 因为列国都被她邪淫大怒的酒倾倒了。地上的君王与她行淫；地上的客商因她奢华太过就发了财。","translation":"3 For all nations have drunk of the wine of the wrath of her fornication, and the kings of the earth have committed fornication with her, and the merchants of the earth are waxed rich through the abundance of her delicacies."},
+    {"time":null,"text":"4 我又听见从天上有声音说：我的民哪，你们要从那城出来，免得与她一同有罪，受她所受的灾殃；","translation":"4 And I heard another voice from heaven, saying, Come out of her, my people, that ye be not partakers of her sins, and that ye receive not of her plagues."},
+    {"time":null,"text":"5 因她的罪恶滔天；她的不义，　神已经想起来了。","translation":"5 For her sins have reached unto heaven, and God hath remembered her iniquities."},
+    {"time":null,"text":"6 她怎样待人，也要怎样待她，按她所行的加倍地报应她；用她调酒的杯加倍地调给她喝。","translation":"6 Reward her even as she rewarded you, and double unto her double according to her works: in the cup which she hath filled fill to her double."},
+    {"time":null,"text":"7 她怎样荣耀自己，怎样奢华，也当叫她照样痛苦悲哀，因她心里说：我坐了皇后的位，并不是寡妇，决不至于悲哀。","translation":"7 How much she hath glorified herself, and lived deliciously, so much torment and sorrow give her: for she saith in her heart, I sit a queen, and am no widow, and shall see no sorrow."},
+    {"time":null,"text":"8 所以在一天之内，她的灾殃要一齐来到，就是死亡、悲哀、饥荒。她又要被火烧尽了，因为审判她的主　神大有能力。","translation":"8 Therefore shall her plagues come in one day, death, and mourning, and famine; and she shall be utterly burned with fire: for strong is the Lord God who judgeth her."},
+    {"time":null,"text":"9 地上的君王，素来与她行淫、一同奢华的，看见烧她的烟，就必为她哭泣哀号。","translation":"9 And the kings of the earth, who have committed fornication and lived deliciously with her, shall bewail her, and lament for her, when they shall see the smoke of her burning,"},
+    {"time":null,"text":"10 因怕她的痛苦，就远远地站着说：哀哉！哀哉！巴比伦大城，坚固的城啊，一时之间你的刑罚就来到了。","translation":"10 Standing afar off for the fear of her torment, saying, Alas, alas, that great city Babylon, that mighty city! for in one hour is thy judgment come."},
+    {"time":null,"text":"11 地上的客商也都为她哭泣悲哀，因为没有人再买他们的货物了；","translation":"11 And the merchants of the earth shall weep and mourn over her; for no man buyeth their merchandise any more:"},
+    {"time":null,"text":"12 这货物就是金、银、宝石、珍珠、细麻布、紫色料、绸子、朱红色料、各样香木、各样象牙的器皿、各样极宝贵的木头，和铜、铁、汉白玉的器皿，","translation":"12 The merchandise of gold, and silver, and precious stones, and of pearls, and fine linen, and purple, and silk, and scarlet, and all thyine wood, and all manner vessels of ivory, and all manner vessels of most precious wood, and of brass, and iron, and marble,"},
+    {"time":null,"text":"13 并肉桂、豆蔻、香料、香膏、乳香、酒、油、细面、麦子、牛、羊、车、马，和奴仆、人口。","translation":"13 And cinnamon, and odours, and ointments, and frankincense, and wine, and oil, and fine flour, and wheat, and beasts, and sheep, and horses, and chariots, and slaves, and souls of men."},
+    {"time":null,"text":"14 巴比伦哪，你所贪爱的果子离开了你；你一切的珍馐美味和华美的物件也从你中间毁灭，决不能再见了。","translation":"14 And the fruits that thy soul lusted after are departed from thee, and all things which were dainty and goodly are departed from thee, and thou shalt find them no more at all."},
+    {"time":null,"text":"15 贩卖这些货物、借着她发了财的客商，因怕她的痛苦，就远远地站着哭泣悲哀，说：","translation":"15 The merchants of these things, which were made rich by her, shall stand afar off for the fear of her torment, weeping and wailing,"},
+    {"time":null,"text":"16 哀哉！哀哉！这大城啊，素常穿着细麻、紫色、朱红色的衣服，又用金子、宝石，和珍珠为妆饰。","translation":"16 And saying, Alas, alas, that great city, that was clothed in fine linen, and purple, and scarlet, and decked with gold, and precious stones, and pearls!"},
+    {"time":null,"text":"17 一时之间，这么大的富厚就归于无有了。凡船主和坐船往各处去的，并众水手，连所有靠海为业的，都远远地站着，","translation":"17 For in one hour so great riches is come to nought. And every shipmaster, and all the company in ships, and sailors, and as many as trade by sea, stood afar off,"},
+    {"time":null,"text":"18 看见烧她的烟，就喊着说：「有何城能比这大城呢？」","translation":"18 And cried when they saw the smoke of her burning, saying, What city is like unto this great city!"},
+    {"time":null,"text":"19 他们又把尘土撒在头上，哭泣悲哀，喊着说：哀哉！哀哉！这大城啊。凡有船在海中的，都因她的珍宝成了富足！她在一时之间就成了荒场！","translation":"19 And they cast dust on their heads, and cried, weeping and wailing, saying, Alas, alas, that great city, wherein were made rich all that had ships in the sea by reason of her costliness! for in one hour is she made desolate."},
+    {"time":null,"text":"20 天哪，众圣徒、众使徒、众先知啊，你们都要因她欢喜，因为　神已经在她身上伸了你们的冤。","translation":"20 Rejoice over her, thou heaven, and ye holy apostles and prophets; for God hath avenged you on her."},
+    {"time":null,"text":"21 有一位大力的天使举起一块石头，好像大磨石，扔在海里，说：巴比伦大城也必这样猛力地被扔下去，决不能再见了。","translation":"21 And a mighty angel took up a stone like a great millstone, and cast it into the sea, saying, Thus with violence shall that great city Babylon be thrown down, and shall be found no more at all."},
+    {"time":null,"text":"22 弹琴、作乐、吹笛、吹号的声音，在你中间决不能再听见；各行手艺人在你中间决不能再遇见；推磨的声音在你中间决不能再听见；","translation":"22 And the voice of harpers, and musicians, and of pipers, and trumpeters, shall be heard no more at all in thee; and no craftsman, of whatsoever craft he be, shall be found any more in thee; and the sound of a millstone shall be heard no more at all in thee;"},
+    {"time":null,"text":"23 灯光在你中间决不能再照耀；新郎和新妇的声音，在你中间决不能再听见。你的客商原来是地上的尊贵人；万国也被你的邪术迷惑了。","translation":"23 And the light of a candle shall shine no more at all in thee; and the voice of the bridegroom and of the bride shall be heard no more at all in thee: for thy merchants were the great men of the earth; for by thy sorceries were all nations deceived."},
+    {"time":null,"text":"24 先知和圣徒，并地上一切被杀之人的血，都在这城里看见了。","translation":"24 And in her was found the blood of prophets, and of saints, and of all that were slain upon the earth."}
+  ]
+});

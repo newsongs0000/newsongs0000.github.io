@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "proverbs",
+  "movement": "ch2",
+  "lines": [
+    {"time":null,"text":"1 我儿，你若领受我的言语，存记我的命令，","translation":"1 My son, if thou wilt receive my words, and hide my commandments with thee;"},
+    {"time":null,"text":"2 侧耳听智慧，专心求聪明，","translation":"2 So that thou incline thine ear unto wisdom, and apply thine heart to understanding;"},
+    {"time":null,"text":"3 呼求明哲，扬声求聪明，","translation":"3 Yea, if thou criest after knowledge, and liftest up thy voice for understanding;"},
+    {"time":null,"text":"4 寻找它，如寻找银子，搜求它，如搜求隐藏的珍宝，","translation":"4 If thou seekest her as silver, and searchest for her as for hid treasures;"},
+    {"time":null,"text":"5 你就明白敬畏耶和华，得以认识　神。","translation":"5 Then shalt thou understand the fear of the LORD, and find the knowledge of God."},
+    {"time":null,"text":"6 因为，耶和华赐人智慧；知识和聪明都由他口而出。","translation":"6 For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding."},
+    {"time":null,"text":"7 他给正直人存留真智慧，给行为纯正的人作盾牌，","translation":"7 He layeth up sound wisdom for the righteous: he is a buckler to them that walk uprightly."},
+    {"time":null,"text":"8 为要保守公平人的路，护庇虔敬人的道。","translation":"8 He keepeth the paths of judgment, and preserveth the way of his saints."},
+    {"time":null,"text":"9 你也必明白仁义、公平、正直、一切的善道。","translation":"9 Then shalt thou understand righteousness, and judgment, and equity; yea, every good path."},
+    {"time":null,"text":"10 智慧必入你心；你的灵要以知识为美。","translation":"10 When wisdom entereth into thine heart, and knowledge is pleasant unto thy soul;"},
+    {"time":null,"text":"11 谋略必护卫你；聪明必保守你，","translation":"11 Discretion shall preserve thee, understanding shall keep thee:"},
+    {"time":null,"text":"12 要救你脱离恶道，脱离说乖谬话的人。","translation":"12 To deliver thee from the way of the evil man, from the man that speaketh froward things;"},
+    {"time":null,"text":"13 那等人舍弃正直的路，行走黑暗的道，","translation":"13 Who leave the paths of uprightness, to walk in the ways of darkness;"},
+    {"time":null,"text":"14 欢喜作恶，喜爱恶人的乖僻，","translation":"14 Who rejoice to do evil, and delight in the frowardness of the wicked;"},
+    {"time":null,"text":"15 在他们的道中弯曲，在他们的路上偏僻。","translation":"15 Whose ways are crooked, and they froward in their paths:"},
+    {"time":null,"text":"16 智慧要救你脱离淫妇，就是那油嘴滑舌的外女。","translation":"16 To deliver thee from the strange woman, even from the stranger which flattereth with her words;"},
+    {"time":null,"text":"17 她离弃幼年的配偶，忘了　神的盟约。","translation":"17 Which forsaketh the guide of her youth, and forgetteth the covenant of her God."},
+    {"time":null,"text":"18 她的家陷入死地；她的路偏向阴间。","translation":"18 For her house inclineth unto death, and her paths unto the dead."},
+    {"time":null,"text":"19 凡到她那里去的，不得转回，也得不着生命的路。","translation":"19 None that go unto her return again, neither take they hold of the paths of life."},
+    {"time":null,"text":"20 智慧必使你行善人的道，守义人的路。","translation":"20 That thou mayest walk in the way of good men, and keep the paths of the righteous."},
+    {"time":null,"text":"21 正直人必在世上居住；完全人必在地上存留。","translation":"21 For the upright shall dwell in the land, and the perfect shall remain in it."},
+    {"time":null,"text":"22 惟有恶人必然剪除；奸诈的，必然拔出。","translation":"22 But the wicked shall be cut off from the earth, and the transgressors shall be rooted out of it."}
+  ]
+});

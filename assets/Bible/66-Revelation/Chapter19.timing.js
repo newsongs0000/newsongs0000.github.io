@@ -1,0 +1,30 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "revelation",
+  "movement": "ch19",
+  "lines": [
+    {"time":null,"text":"1 此后，我听见好像群众在天上大声说：哈利路亚！救恩、荣耀、权能都属乎我们的　神！","translation":"1 And after these things I heard a great voice of much people in heaven, saying, Alleluia; Salvation, and glory, and honour, and power, unto the Lord our God:"},
+    {"time":null,"text":"2 他的判断是真实公义的；因他判断了那用淫行败坏世界的大淫妇，并且向淫妇讨流仆人血的罪，给他们伸冤。","translation":"2 For true and righteous are his judgments: for he hath judged the great whore, which did corrupt the earth with her fornication, and hath avenged the blood of his servants at her hand."},
+    {"time":null,"text":"3 又说：哈利路亚！烧淫妇的烟往上冒，直到永永远远。","translation":"3 And again they said, Alleluia. And her smoke rose up for ever and ever."},
+    {"time":null,"text":"4 那二十四位长老与四活物就俯伏敬拜坐宝座的　神，说：阿们！哈利路亚！","translation":"4 And the four and twenty elders and the four beasts fell down and worshipped God that sat on the throne, saying, Amen; Alleluia."},
+    {"time":null,"text":"5 有声音从宝座出来说：　神的众仆人哪，凡敬畏他的，无论大小，都要赞美我们的　神！","translation":"5 And a voice came out of the throne, saying, Praise our God, all ye his servants, and ye that fear him, both small and great."},
+    {"time":null,"text":"6 我听见好像群众的声音，众水的声音，大雷的声音，说：哈利路亚！因为主—我们的　神、全能者作王了。","translation":"6 And I heard as it were the voice of a great multitude, and as the voice of many waters, and as the voice of mighty thunderings, saying, Alleluia: for the Lord God omnipotent reigneth."},
+    {"time":null,"text":"7 我们要欢喜快乐，将荣耀归给他。因为，羔羊婚娶的时候到了；新妇也自己预备好了，","translation":"7 Let us be glad and rejoice, and give honour to him: for the marriage of the Lamb is come, and his wife hath made herself ready."},
+    {"time":null,"text":"8 就蒙恩得穿光明洁白的细麻衣。（这细麻衣就是圣徒所行的义。）","translation":"8 And to her was granted that she should be arrayed in fine linen, clean and white: for the fine linen is the righteousness of saints."},
+    {"time":null,"text":"9 天使吩咐我说：「你要写上：凡被请赴羔羊之婚筵的有福了！」又对我说：「这是　神真实的话。」","translation":"9 And he saith unto me, Write, Blessed are they which are called unto the marriage supper of the Lamb. And he saith unto me, These are the true sayings of God."},
+    {"time":null,"text":"10 我就俯伏在他脚前要拜他。他说：「千万不可！我和你，并你那些为耶稣作见证的弟兄同是作仆人的，你要敬拜　神。」因为预言中的灵意乃是为耶稣作见证。","translation":"10 And I fell at his feet to worship him. And he said unto me, See thou do it not: I am thy fellowservant, and of thy brethren that have the testimony of Jesus: worship God: for the testimony of Jesus is the spirit of prophecy."},
+    {"time":null,"text":"11 我观看，见天开了。有一匹白马，骑在马上的称为诚信真实，他审判，争战，都按着公义。","translation":"11 And I saw heaven opened, and behold a white horse; and he that sat upon him was called Faithful and True, and in righteousness he doth judge and make war."},
+    {"time":null,"text":"12 他的眼睛如火焰，他头上戴着许多冠冕；又有写着的名字，除了他自己没有人知道。","translation":"12 His eyes were as a flame of fire, and on his head were many crowns; and he had a name written, that no man knew, but he himself."},
+    {"time":null,"text":"13 他穿着溅了血的衣服；他的名称为　神之道。","translation":"13 And he was clothed with a vesture dipped in blood: and his name is called The Word of God."},
+    {"time":null,"text":"14 在天上的众军骑着白马，穿着细麻衣，又白又洁，跟随他。","translation":"14 And the armies which were in heaven followed him upon white horses, clothed in fine linen, white and clean."},
+    {"time":null,"text":"15 有利剑从他口中出来，可以击杀列国。他必用铁杖辖管他们，并要踹全能　神烈怒的酒榨。","translation":"15 And out of his mouth goeth a sharp sword, that with it he should smite the nations: and he shall rule them with a rod of iron: and he treadeth the winepress of the fierceness and wrath of Almighty God."},
+    {"time":null,"text":"16 在他衣服和大腿上有名写着说：「万王之王，万主之主。」","translation":"16 And he hath on his vesture and on his thigh a name written, KING OF KINGS, AND LORD OF LORDS."},
+    {"time":null,"text":"17 我又看见一位天使站在日头中，向天空所飞的鸟大声喊着说：「你们聚集来赴　神的大筵席，","translation":"17 And I saw an angel standing in the sun; and he cried with a loud voice, saying to all the fowls that fly in the midst of heaven, Come and gather yourselves together unto the supper of the great God;"},
+    {"time":null,"text":"18 可以吃君王与将军的肉，壮士与马和骑马者的肉，并一切自主的为奴的，以及大小人民的肉。」","translation":"18 That ye may eat the flesh of kings, and the flesh of captains, and the flesh of mighty men, and the flesh of horses, and of them that sit on them, and the flesh of all men, both free and bond, both small and great."},
+    {"time":null,"text":"19 我看见那兽和地上的君王，并他们的众军都聚集，要与骑白马的并他的军兵争战。","translation":"19 And I saw the beast, and the kings of the earth, and their armies, gathered together to make war against him that sat on the horse, and against his army."},
+    {"time":null,"text":"20 那兽被擒拿；那在兽面前曾行奇事、迷惑受兽印记和拜兽像之人的假先知，也与兽同被擒拿。他们两个就活活地被扔在烧着硫磺的火湖里；","translation":"20 And the beast was taken, and with him the false prophet that wrought miracles before him, with which he deceived them that had received the mark of the beast, and them that worshipped his image. These both were cast alive into a lake of fire burning with brimstone."},
+    {"time":null,"text":"21 其余的被骑白马者口中出来的剑杀了；飞鸟都吃饱了他们的肉。","translation":"21 And the remnant were slain with the sword of him that sat upon the horse, which sword proceeded out of his mouth: and all the fowls were filled with their flesh."}
+  ]
+});

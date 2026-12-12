@@ -49,8 +49,10 @@ function loadWork(workDir) {
     : work.title;
 
   const movements = work.movements.map(m => {
-    const timingFile = path.join(workDir, m.audio.replace(/\.mp3$/, '.timing.js'));
-    const timing = loadCall(timingFile, 'onePageMp3Timing');
+    // Next to the audio (or video); a text-only movement (a chapter of the Bible) names it as timingFile
+    const media = m.audio ?? m.video;
+    const timingFile = path.join(workDir, m.timingFile ?? media.replace(/\.[^./]+$/, '.timing.js'));
+    const timing = fs.existsSync(timingFile) ? loadCall(timingFile, 'onePageMp3Timing') : { lines: [] };
     return {
       number: m.number,
       title: m.title,

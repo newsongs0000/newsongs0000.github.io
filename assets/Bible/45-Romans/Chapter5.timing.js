@@ -1,0 +1,30 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "romans",
+  "movement": "ch5",
+  "lines": [
+    {"time":null,"text":"1 我们既因信称义，就借着我们的主耶稣基督得与　神相和。","translation":"1 Therefore being justified by faith, we have peace with God through our Lord Jesus Christ:"},
+    {"time":null,"text":"2 我们又借着他，因信得进入现在所站的这恩典中，并且欢欢喜喜盼望　神的荣耀。","translation":"2 By whom also we have access by faith into this grace wherein we stand, and rejoice in hope of the glory of God."},
+    {"time":null,"text":"3 不但如此，就是在患难中也是欢欢喜喜的；因为知道患难生忍耐，","translation":"3 And not only so, but we glory in tribulations also: knowing that tribulation worketh patience;"},
+    {"time":null,"text":"4 忍耐生老练，老练生盼望；","translation":"4 And patience, experience; and experience, hope:"},
+    {"time":null,"text":"5 盼望不至于羞耻，因为所赐给我们的圣灵将　神的爱浇灌在我们心里。","translation":"5 And hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us."},
+    {"time":null,"text":"6 因我们还软弱的时候，基督就按所定的日期为罪人死。","translation":"6 For when we were yet without strength, in due time Christ died for the ungodly."},
+    {"time":null,"text":"7 为义人死，是少有的；为仁人死，或者有敢做的。","translation":"7 For scarcely for a righteous man will one die: yet peradventure for a good man some would even dare to die."},
+    {"time":null,"text":"8 惟有基督在我们还作罪人的时候为我们死，　神的爱就在此向我们显明了。","translation":"8 But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us."},
+    {"time":null,"text":"9 现在我们既靠着他的血称义，就更要借着他免去　神的忿怒。","translation":"9 Much more then, being now justified by his blood, we shall be saved from wrath through him."},
+    {"time":null,"text":"10 因为我们作仇敌的时候，且借着　神儿子的死，得与　神和好；既已和好，就更要因他的生得救了。","translation":"10 For if, when we were enemies, we were reconciled to God by the death of his Son, much more, being reconciled, we shall be saved by his life."},
+    {"time":null,"text":"11 不但如此，我们既借着我主耶稣基督得与　神和好，也就借着他以　神为乐。","translation":"11 And not only so, but we also joy in God through our Lord Jesus Christ, by whom we have now received the atonement."},
+    {"time":null,"text":"12 这就如罪是从一人入了世界，死又是从罪来的，于是死就临到众人，因为众人都犯了罪。","translation":"12 Wherefore, as by one man sin entered into the world, and death by sin; and so death passed upon all men, for that all have sinned:"},
+    {"time":null,"text":"13 没有律法之先，罪已经在世上；但没有律法，罪也不算罪。","translation":"13 (For until the law sin was in the world: but sin is not imputed when there is no law."},
+    {"time":null,"text":"14 然而从亚当到摩西，死就作了王，连那些不与亚当犯一样罪过的，也在他的权下。亚当乃是那以后要来之人的预像。","translation":"14 Nevertheless death reigned from Adam to Moses, even over them that had not sinned after the similitude of Adam’s transgression, who is the figure of him that was to come."},
+    {"time":null,"text":"15 只是过犯不如恩赐，若因一人的过犯，众人都死了，何况　神的恩典，与那因耶稣基督一人恩典中的赏赐，岂不更加倍地临到众人吗？","translation":"15 But not as the offence, so also is the free gift. For if through the offence of one many be dead, much more the grace of God, and the gift by grace, which is by one man, Jesus Christ, hath abounded unto many."},
+    {"time":null,"text":"16 因一人犯罪就定罪，也不如恩赐，原来审判是由一人而定罪，恩赐乃是由许多过犯而称义。","translation":"16 And not as it was by one that sinned, so is the gift: for the judgment was by one to condemnation, but the free gift is of many offences unto justification."},
+    {"time":null,"text":"17 若因一人的过犯，死就因这一人作了王，何况那些受洪恩又蒙所赐之义的，岂不更要因耶稣基督一人在生命中作王吗？","translation":"17 For if by one man’s offence death reigned by one; much more they which receive abundance of grace and of the gift of righteousness shall reign in life by one, Jesus Christ.)"},
+    {"time":null,"text":"18 如此说来，因一次的过犯，众人都被定罪；照样，因一次的义行，众人也就被称义得生命了。","translation":"18 Therefore as by the offence of one judgment came upon all men to condemnation; even so by the righteousness of one the free gift came upon all men unto justification of life."},
+    {"time":null,"text":"19 因一人的悖逆，众人成为罪人；照样，因一人的顺从，众人也成为义了。","translation":"19 For as by one man’s disobedience many were made sinners, so by the obedience of one shall many be made righteous."},
+    {"time":null,"text":"20 律法本是外添的，叫过犯显多；只是罪在哪里显多，恩典就更显多了。","translation":"20 Moreover the law entered, that the offence might abound. But where sin abounded, grace did much more abound:"},
+    {"time":null,"text":"21 就如罪作王叫人死；照样，恩典也借着义作王，叫人因我们的主耶稣基督得永生。","translation":"21 That as sin hath reigned unto death, even so might grace reign through righteousness unto eternal life by Jesus Christ our Lord."}
+  ]
+});

@@ -1,0 +1,32 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "ezekiel",
+  "movement": "ch38",
+  "lines": [
+    {"time":null,"text":"1 耶和华的话临到我说：","translation":"1 And the word of the LORD came unto me, saying,"},
+    {"time":null,"text":"2 「人子啊，你要面向玛各地的歌革，就是罗施、米设、土巴的王发预言攻击他，","translation":"2 Son of man, set thy face against Gog, the land of Magog, the chief prince of Meshech and Tubal, and prophesy against him,"},
+    {"time":null,"text":"3 说主耶和华如此说：罗施、米设、土巴的王歌革啊，我与你为敌。","translation":"3 And say, Thus saith the Lord GOD; Behold, I am against thee, O Gog, the chief prince of Meshech and Tubal:"},
+    {"time":null,"text":"4 我必用钩子钩住你的腮颊，调转你，将你和你的军兵、马匹、马兵带出来，都披挂整齐，成了大队，有大小盾牌，各拿刀剑。","translation":"4 And I will turn thee back, and put hooks into thy jaws, and I will bring thee forth, and all thine army, horses and horsemen, all of them clothed with all sorts of armour, even a great company with bucklers and shields, all of them handling swords:"},
+    {"time":null,"text":"5 波斯人、古实人，和弗人，各拿盾牌，头上戴盔；","translation":"5 Persia, Ethiopia, and Libya with them; all of them with shield and helmet:"},
+    {"time":null,"text":"6 歌篾人和他的军队，北方极处的陀迦玛族和他的军队，这许多国的民都同着你。","translation":"6 Gomer, and all his bands; the house of Togarmah of the north quarters, and all his bands: and many people with thee."},
+    {"time":null,"text":"7 「那聚集到你这里的各队都当准备；你自己也要准备，作他们的大帅。","translation":"7 Be thou prepared, and prepare for thyself, thou, and all thy company that are assembled unto thee, and be thou a guard unto them."},
+    {"time":null,"text":"8 过了多日，你必被差派。到末后之年，你必来到脱离刀剑从列国收回之地，到以色列常久荒凉的山上；但那从列国中招聚出来的必在其上安然居住。","translation":"8 After many days thou shalt be visited: in the latter years thou shalt come into the land that is brought back from the sword, and is gathered out of many people, against the mountains of Israel, which have been always waste: but it is brought forth out of the nations, and they shall dwell safely all of them."},
+    {"time":null,"text":"9 你和你的军队，并同着你许多国的民，必如暴风上来，如密云遮盖地面。」","translation":"9 Thou shalt ascend and come like a storm, thou shalt be like a cloud to cover the land, thou, and all thy bands, and many people with thee."},
+    {"time":null,"text":"10 主耶和华如此说：「到那时，你心必起意念，图谋恶计，","translation":"10 Thus saith the Lord GOD; It shall also come to pass, that at the same time shall things come into thy mind, and thou shalt think an evil thought:"},
+    {"time":null,"text":"11 说：『我要上那无城墙的乡村，我要到那安静的民那里，他们都没有城墙，无门、无闩，安然居住。","translation":"11 And thou shalt say, I will go up to the land of unwalled villages; I will go to them that are at rest, that dwell safely, all of them dwelling without walls, and having neither bars nor gates,"},
+    {"time":null,"text":"12 我去要抢财为掳物，夺货为掠物，反手攻击那从前荒凉、现在有人居住之地，又攻击那住世界中间、从列国招聚、得了牲畜财货的民。』","translation":"12 To take a spoil, and to take a prey; to turn thine hand upon the desolate places that are now inhabited, and upon the people that are gathered out of the nations, which have gotten cattle and goods, that dwell in the midst of the land."},
+    {"time":null,"text":"13 示巴人、底但人、他施的客商，和其间的少壮狮子都必问你说：『你来要抢财为掳物吗？你聚集军队要夺货为掠物吗？要夺取金银，掳去牲畜、财货吗？要抢夺许多财宝为掳物吗？』","translation":"13 Sheba, and Dedan, and the merchants of Tarshish, with all the young lions thereof, shall say unto thee, Art thou come to take a spoil? hast thou gathered thy company to take a prey? to carry away silver and gold, to take away cattle and goods, to take a great spoil?"},
+    {"time":null,"text":"14 「人子啊，你要因此发预言，对歌革说，主耶和华如此说：到我民以色列安然居住之日，你岂不知道吗？","translation":"14 Therefore, son of man, prophesy and say unto Gog, Thus saith the Lord GOD; In that day when my people of Israel dwelleth safely, shalt thou not know it?"},
+    {"time":null,"text":"15 你必从本地，从北方的极处率领许多国的民来，都骑着马，乃一大队极多的军兵。","translation":"15 And thou shalt come from thy place out of the north parts, thou, and many people with thee, all of them riding upon horses, a great company, and a mighty army:"},
+    {"time":null,"text":"16 歌革啊，你必上来攻击我的民以色列，如密云遮盖地面。末后的日子，我必带你来攻击我的地，到我在外邦人眼前，在你身上显为圣的时候，好叫他们认识我。","translation":"16 And thou shalt come up against my people of Israel, as a cloud to cover the land; it shall be in the latter days, and I will bring thee against my land, that the heathen may know me, when I shall be sanctified in thee, O Gog, before their eyes."},
+    {"time":null,"text":"17 主耶和华如此说：我在古时借我的仆人以色列的先知所说的，就是你吗？当日他们多年预言我必带你来攻击以色列人。」","translation":"17 Thus saith the Lord GOD; Art thou he of whom I have spoken in old time by my servants the prophets of Israel, which prophesied in those days many years that I would bring thee against them?"},
+    {"time":null,"text":"18 主耶和华说：「歌革上来攻击以色列地的时候，我的怒气要从鼻孔里发出。","translation":"18 And it shall come to pass at the same time when Gog shall come against the land of Israel, saith the Lord GOD, that my fury shall come up in my face."},
+    {"time":null,"text":"19 我发愤恨和烈怒如火说：那日在以色列地必有大震动，","translation":"19 For in my jealousy and in the fire of my wrath have I spoken, Surely in that day there shall be a great shaking in the land of Israel;"},
+    {"time":null,"text":"20 甚至海中的鱼、天空的鸟、田野的兽，并地上的一切昆虫，和其上的众人，因见我的面就都震动；山岭必崩裂，陡岩必塌陷，墙垣都必坍倒。」","translation":"20 So that the fishes of the sea, and the fowls of the heaven, and the beasts of the field, and all creeping things that creep upon the earth, and all the men that are upon the face of the earth, shall shake at my presence, and the mountains shall be thrown down, and the steep places shall fall, and every wall shall fall to the ground."},
+    {"time":null,"text":"21 主耶和华说：「我必命我的诸山发刀剑来攻击歌革；人都要用刀剑杀害弟兄。","translation":"21 And I will call for a sword against him throughout all my mountains, saith the Lord GOD: every man’s sword shall be against his brother."},
+    {"time":null,"text":"22 我必用瘟疫和流血的事刑罚他。我也必将暴雨、大雹与火，并硫磺降与他和他的军队，并他所率领的众民。","translation":"22 And I will plead against him with pestilence and with blood; and I will rain upon him, and upon his bands, and upon the many people that are with him, an overflowing rain, and great hailstones, fire, and brimstone."},
+    {"time":null,"text":"23 我必显为大，显为圣，在多国人的眼前显现；他们就知道我是耶和华。」","translation":"23 Thus will I magnify myself, and sanctify myself; and I will be known in the eyes of many nations, and they shall know that I am the LORD."}
+  ]
+});

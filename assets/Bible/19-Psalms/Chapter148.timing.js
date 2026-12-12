@@ -1,0 +1,23 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "psalms",
+  "movement": "ch148",
+  "lines": [
+    {"time":null,"text":"1 你们要赞美耶和华！从天上赞美耶和华，在高处赞美他！","translation":"1 Praise ye the LORD. Praise ye the LORD from the heavens: praise him in the heights."},
+    {"time":null,"text":"2 他的众使者都要赞美他！他的诸军都要赞美他！","translation":"2 Praise ye him, all his angels: praise ye him, all his hosts."},
+    {"time":null,"text":"3 日头月亮，你们要赞美他！放光的星宿，你们都要赞美他！","translation":"3 Praise ye him, sun and moon: praise him, all ye stars of light."},
+    {"time":null,"text":"4 天上的天和天上的水，你们都要赞美他！","translation":"4 Praise him, ye heavens of heavens, and ye waters that be above the heavens."},
+    {"time":null,"text":"5 愿这些都赞美耶和华的名！因他一吩咐便都造成。","translation":"5 Let them praise the name of the LORD: for he commanded, and they were created."},
+    {"time":null,"text":"6 他将这些立定，直到永永远远；他定了命，不能废去。","translation":"6 He hath also stablished them for ever and ever: he hath made a decree which shall not pass."},
+    {"time":null,"text":"7 所有在地上的，大鱼和一切深洋，","translation":"7 Praise the LORD from the earth, ye dragons, and all deeps:"},
+    {"time":null,"text":"8 火与冰雹，雪和雾气，成就他命的狂风，","translation":"8 Fire, and hail; snow, and vapour; stormy wind fulfilling his word:"},
+    {"time":null,"text":"9 大山和小山，结果的树木和一切香柏树，","translation":"9 Mountains, and all hills; fruitful trees, and all cedars:"},
+    {"time":null,"text":"10 野兽和一切牲畜，昆虫和飞鸟，","translation":"10 Beasts, and all cattle; creeping things, and flying fowl:"},
+    {"time":null,"text":"11 世上的君王和万民，首领和世上一切审判官，","translation":"11 Kings of the earth, and all people; princes, and all judges of the earth:"},
+    {"time":null,"text":"12 少年人和处女，老年人和孩童，都当赞美耶和华！","translation":"12 Both young men, and maidens; old men, and children:"},
+    {"time":null,"text":"13 愿这些都赞美耶和华的名！因为独有他的名被尊崇；他的荣耀在天地之上。","translation":"13 Let them praise the name of the LORD: for his name alone is excellent; his glory is above the earth and heaven."},
+    {"time":null,"text":"14 他将他百姓的角高举，因此他一切圣民以色列人，就是与他相近的百姓，都赞美他！你们要赞美耶和华！","translation":"14 He also exalteth the horn of his people, the praise of all his saints; even of the children of Israel, a people near unto him. Praise ye the LORD."}
+  ]
+});

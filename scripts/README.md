@@ -8,6 +8,8 @@ Helper scripts for maintaining the assets. Run everything from the repository ro
   OpenAI Whisper, and ffmpeg.
 - The [denoise-audio](denoise-audio/README.md) scripts, which find and remove high-frequency noise from MP3 files,
   need Python 3 with NumPy, and ffmpeg.
+- [bible](#bible), which generates `assets/Bible` (the text of the Bible) from eBible.org's USFM files, needs Python 3
+  only.
 - [level-loudness](#level-loudness), which brings a work's movements to −18 LUFS and fades the ones that start or end
   in mid-sound, needs Python 3 and ffmpeg (with libmp3lame) only.
 - The [denoise-audio-v2](denoise-audio-v2/README.md) scripts, which remove the wobbling whines and the hiss from
@@ -242,3 +244,38 @@ Applied in December 2026 to Sleeping only: the 12 videos of 音の日, whose sou
 the same rules (from −23 to −18 LUFS). Later Sleeping's published works were put back to their original level, and
 the leveled ("smooth") versions moved to `assets/Sleeping/local/*Smooth`, on this computer only. The other works are as they were, from −26 to −16 LUFS; run the script without
 `--apply` to see each file.
+
+## bible
+
+[bible/make-bible.py](bible/make-bible.py) generates `assets/Bible`: for each of the 66 books a folder
+(`01-Genesis` … `66-Revelation`) with its `work.js` (one text-only movement per chapter, see **Text only** in the main
+README) and one `ChapterN.timing.js` per chapter. Each verse is one untimed line: the Chinese Union Version (和合本,
+simplified) as `text`, the King James Version as `translation`, both with the verse number in front. It overwrites
+those files; `assets/Bible/artist.js` (the list of books) is kept by hand, and the script prints its `workFiles`.
+
+The sources are eBible.org's USFM files, both marked public domain there:
+
+```sh
+mkdir -p ~/bible-src/cuv ~/bible-src/kjv
+curl -L -o ~/bible-src/cuv.zip https://ebible.org/Scriptures/cmn-cu89s_usfm.zip   # 新标点和合本, simplified
+curl -L -o ~/bible-src/kjv.zip https://ebible.org/Scriptures/eng-kjv2006_usfm.zip # King James Version
+unzip -q ~/bible-src/cuv.zip -d ~/bible-src/cuv && unzip -q ~/bible-src/kjv.zip -d ~/bible-src/kjv
+python3 scripts/bible/make-bible.py ~/bible-src/cuv ~/bible-src/kjv
+```
+
+What it keeps and leaves out of the USFM:
+
+- Kept as plain text: the words added by the translators (`\add`, italics in the KJV), names (`\pn`), LORD (`\nd`),
+  Selah / （细拉）, and the ideographic space the CUV prints before 神.
+- A psalm's title (`\d`) is a line of its own, before verse 1. The five books of the Psalms (诗篇卷一 …) become the
+  subtitles of Psalms 1, 42, 73, 90 and 107. The CUV's speakers in the Song of Songs (〔新娘〕, `\sp`) go in front of
+  the words they speak.
+- Left out: footnotes, parallel passages (`\r`), the KJV's ¶ marks, its section headings (`\s1`: the Hebrew letters
+  of Psalm 119 and the notes after the epistles) and the CUV's oracle headings in Amos (`\s2`).
+- Verses are matched by number. Where the CUV joins verses (`\v 13-14`) the line holds both KJV verses, each with its
+  number. A KJV verse the CUV leaves out gets a line of its own, with the CUV's footnote text for it as
+  （有古卷加：…） where there is one (11 verses, e.g. Matthew 18:11; John 7:53 has none, as the CUV joins it to 8:1).
+  3 John 1:15 and Revelation 12:18 are only in the CUV. The script prints each of these as a `note:`.
+
+Checked on 2026-12-12: every verse matches eBible.org's plain-text (VPL) editions of both translations, apart from the
+psalm titles and speakers above.

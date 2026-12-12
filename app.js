@@ -23,6 +23,7 @@
 const APP_DATA = {
   version: "1.0",
   artistFiles: [
+    "assets/Bible/artist.js",
     "assets/Christmas/artist.js",
     "assets/Handel/artist.js",
     "assets/HuaguOpera/artist.js",
@@ -91,8 +92,8 @@ function resolveArtistPaths(artist, artistUrl) {
   else if (artist.thumbnail) artist.thumbnail = dir + artist.thumbnail;
 }
 
-// A work's files (its thumbnail, its movements' audio, video, thumbnail, background, background2) are named
-// relative to its work.js file: make them relative to index.html, as the rest of app.js uses them.
+// A work's files (its thumbnail, its movements' audio, video, timingFile, thumbnail, background, background2) are
+// named relative to its work.js file: make them relative to index.html, as the rest of app.js uses them.
 // A background may be a list of files (see BACKGROUND)
 function resolveWorkPaths(work, workUrl) {
   const dir = dirOf(workUrl);
@@ -103,7 +104,7 @@ function resolveWorkPaths(work, workUrl) {
   };
   resolve(work, 'thumbnail');
   (work.movements ?? []).forEach(movement => {
-    ['audio', 'video', 'thumbnail', 'background', 'background2'].forEach(key => resolve(movement, key));
+    ['audio', 'video', 'timingFile', 'thumbnail', 'background', 'background2'].forEach(key => resolve(movement, key));
   });
 }
 
@@ -586,8 +587,9 @@ function loadMovement(composer, work, movement, autoplay = false) {
   updateBackground();  // and the picture over the lyrics (see PICTURE BEFORE PLAYBACK)
   updateInfoPane(composer, work);
 
-  // Load the audio, or the video (see VIDEO)
+  // Load the audio, or the video (see VIDEO); a text-only movement has neither (see TEXT-ONLY MOVEMENTS)
   loadMedia(movement);
+  updateStepping();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -635,6 +637,7 @@ function loadWork(composer, work) {
   updateInfoPane(composer, work);
 
   loadMedia(null);  // stops what was playing
+  updateStepping();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -669,6 +672,7 @@ function loadArtist(composer) {
   updateArtistInfoPane(composer);
 
   loadMedia(null);  // stops what was playing
+  updateStepping();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -798,7 +802,7 @@ function renderLyrics(movement, keepHighlight = false) {
       // also jumps the highlight to this line. While recording it doesn't seek: the click
       // records the line's time from where the audio is.
       el.addEventListener('click', () => {
-        if (state.highlightMode === 'manual') selectLyricLine(idx);
+        if (stepsByHand()) selectLyricLine(idx);
         if (timing.recording) return;
         const time = lyricLineStartTime(movement, idx);
         if (time != null) audio.currentTime = time;
@@ -811,9 +815,9 @@ function renderLyrics(movement, keepHighlight = false) {
   bottomSpacer.className = 'lyrics-spacer';
   inner.appendChild(bottomSpacer);
 
-  // Manual mode starts with no line highlighted; the first key press highlights line 0
-  const idx = keepHighlight                   ? state.lastLyricIdx
-            : state.highlightMode === 'manual' ? -1 : getCurrentLyricIdx();
+  // Manual mode (and a text-only movement) starts with no line highlighted; the first key press highlights line 0
+  const idx = keepHighlight ? state.lastLyricIdx
+            : stepsByHand() ? -1 : getCurrentLyricIdx();
   highlightLyricLine(idx, true);
 }
 
@@ -900,16 +904,39 @@ function setHighlightMode(mode) {
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on);
   });
-  document.getElementById('manual-hint').hidden = mode !== 'manual';
-  document.getElementById('lyrics-container').dataset.mode = mode;  // swipes only in manual (see SWIPE)
+  updateStepping();
 
   // Recording captures manual selections only
   if (mode !== 'manual' && timing.recording) setRecording(false);
 
-  // Back to auto: resync the highlight to the audio position
-  if (mode === 'auto' && state.composerIdx !== null) {
+  // Back to auto: resync the highlight to the audio position (a text-only movement has none)
+  if (mode === 'auto' && state.composerIdx !== null && !isTextOnly(currentMovement())) {
     highlightLyricLine(getCurrentLyricIdx());
   }
+}
+
+/* ================================================================
+   TEXT-ONLY MOVEMENTS
+   A movement with neither audio nor video (a chapter of the Bible, which
+   names its lyrics file with timingFile in work.js) has no audio position
+   for Auto mode to follow. So its lines are stepped by hand in either
+   mode, as in Manual: ↓ → / ↑ ←, a swipe or a click, starting with no
+   line highlighted; ◀◀ clears the highlight. ▶ and Space do nothing.
+================================================================ */
+function isTextOnly(movement) {
+  return !!movement && !mediaFile(movement);
+}
+
+// True when the operator moves the highlight: in Manual mode, or on a text-only movement
+function stepsByHand() {
+  return state.highlightMode === 'manual' || isTextOnly(currentMovement());
+}
+
+// The hint in the lyrics corner, and swipes (see SWIPE), go with stepping by hand
+function updateStepping() {
+  const byHand = stepsByHand();
+  document.getElementById('manual-hint').hidden = !byHand;
+  document.getElementById('lyrics-container').dataset.mode = byHand ? 'manual' : 'auto';
 }
 
 function stepLyricLine(delta) {
@@ -946,7 +973,7 @@ const SWIPE_MIN = 40;  // px
   });
   container.addEventListener('pointercancel', () => { start = null; });
   container.addEventListener('pointerup', e => {
-    if (!start || state.highlightMode !== 'manual') { start = null; return; }
+    if (!start || !stepsByHand()) { start = null; return; }
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     start = null;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_MIN) return;  // a tap
@@ -1587,8 +1614,10 @@ function workKey(composer, work) {
   return `${composer.id}/${work.id}`;
 }
 
-// assets/.../Chapter1.mp3 (or .mp4, see VIDEO) -> assets/.../Chapter1.timing.js
+// assets/.../Chapter1.mp3 (or .mp4, see VIDEO) -> assets/.../Chapter1.timing.js; a movement with neither (see
+// TEXT-ONLY MOVEMENTS) names its file in work.js: timingFile: "Chapter1.timing.js"
 function timingFileUrl(movement) {
+  if (movement.timingFile) return movement.timingFile;
   return (mediaFile(movement) ?? movement.id).replace(/\.[^./]+$/, '') + '.timing.js';
 }
 
@@ -1926,7 +1955,7 @@ function updateTimingPanel() {
 // Timing of the current movement changed: refresh the panel and, in auto mode, the highlight
 function refreshAfterTimingChange() {
   updateTimingPanel();
-  if (state.highlightMode === 'auto' && currentMovement()) {
+  if (!stepsByHand() && currentMovement()) {
     highlightLyricLine(getCurrentLyricIdx());
   }
 }
@@ -2204,7 +2233,7 @@ function togglePlay() {
 
 document.getElementById('btn-rewind-start').addEventListener('click', () => {
   audio.currentTime = 0;
-  if (state.highlightMode === 'manual') highlightLyricLine(-1);
+  if (stepsByHand()) highlightLyricLine(-1);
 });
 
 document.getElementById('btn-rewind-15').addEventListener('click', () => {
@@ -2393,7 +2422,7 @@ setRepeat(REPEAT_LEVELS.includes(urlParam('repeat')) ? urlParam('repeat') : 'off
    Auto mode:
      Left/Right:       ±5 seconds
      Shift+Left/Right: ±15 seconds
-   Manual mode:
+   Manual mode (and a text-only movement in either mode, see TEXT-ONLY MOVEMENTS):
      Down / Right:     highlight next lyric line (recorded while Rec is on)
      Up / Left:        highlight previous lyric line
 ================================================================ */
@@ -2409,7 +2438,7 @@ document.addEventListener('keydown', e => {
     return;
   }
 
-  if (state.highlightMode === 'manual' && e.code in MANUAL_KEYS) {
+  if (stepsByHand() && e.code in MANUAL_KEYS) {  // also on a text-only movement (see TEXT-ONLY MOVEMENTS)
     if (!e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       if (!e.repeat) stepLyricLine(MANUAL_KEYS[e.code]);  // holding a key advances one line only

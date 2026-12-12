@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "deuteronomy",
+  "movement": "ch10",
+  "lines": [
+    {"time":null,"text":"1 「那时，耶和华吩咐我说：『你要凿出两块石版，和先前的一样，上山到我这里来，又要做一木柜。","translation":"1 At that time the LORD said unto me, Hew thee two tables of stone like unto the first, and come up unto me into the mount, and make thee an ark of wood."},
+    {"time":null,"text":"2 你先前摔碎的那版，其上的字我要写在这版上；你要将这版放在柜中。』","translation":"2 And I will write on the tables the words that were in the first tables which thou brakest, and thou shalt put them in the ark."},
+    {"time":null,"text":"3 于是我用皂荚木做了一柜，又凿出两块石版，和先前的一样，手里拿这两块版上山去了。","translation":"3 And I made an ark of shittim wood, and hewed two tables of stone like unto the first, and went up into the mount, having the two tables in mine hand."},
+    {"time":null,"text":"4 耶和华将那大会之日、在山上从火中所传与你们的十条诫，照先前所写的，写在这版上，将版交给我了。","translation":"4 And he wrote on the tables, according to the first writing, the ten commandments, which the LORD spake unto you in the mount out of the midst of the fire in the day of the assembly: and the LORD gave them unto me."},
+    {"time":null,"text":"5 我转身下山，将这版放在我所做的柜中，现今还在那里，正如耶和华所吩咐我的。」（","translation":"5 And I turned myself and came down from the mount, and put the tables in the ark which I had made; and there they be, as the LORD commanded me."},
+    {"time":null,"text":"6 以色列人从比罗比尼·亚干起行，到了摩西拉。亚伦死在那里，就葬在那里。他儿子以利亚撒接续他供祭司的职分。","translation":"6 And the children of Israel took their journey from Beeroth of the children of Jaakan to Mosera: there Aaron died, and there he was buried; and Eleazar his son ministered in the priest’s office in his stead."},
+    {"time":null,"text":"7 他们从那里起行，到了谷歌大，又从谷歌大到了有溪水之地的约巴他。","translation":"7 From thence they journeyed unto Gudgodah; and from Gudgodah to Jotbath, a land of rivers of waters."},
+    {"time":null,"text":"8 那时，耶和华将利未支派分别出来，抬耶和华的约柜，又侍立在耶和华面前事奉他，奉他的名祝福，直到今日。","translation":"8 At that time the LORD separated the tribe of Levi, to bear the ark of the covenant of the LORD, to stand before the LORD to minister unto him, and to bless in his name, unto this day."},
+    {"time":null,"text":"9 所以利未人在他弟兄中无分无业，耶和华是他的产业，正如耶和华—你　神所应许他的。","translation":"9 Wherefore Levi hath no part nor inheritance with his brethren; the LORD is his inheritance, according as the LORD thy God promised him."},
+    {"time":null,"text":"10 「我又像从前在山上住了四十昼夜。那次耶和华也应允我，不忍将你灭绝。","translation":"10 And I stayed in the mount, according to the first time, forty days and forty nights; and the LORD hearkened unto me at that time also, and the LORD would not destroy thee."},
+    {"time":null,"text":"11 耶和华吩咐我说：『你起来引导这百姓，使他们进去得我向他们列祖起誓应许所赐之地。』」","translation":"11 And the LORD said unto me, Arise, take thy journey before the people, that they may go in and possess the land, which I sware unto their fathers to give unto them."},
+    {"time":null,"text":"12 「以色列啊，现在耶和华—你　神向你所要的是什么呢？只要你敬畏耶和华—你的　神，遵行他的道，爱他，尽心尽性事奉他，","translation":"12 And now, Israel, what doth the LORD thy God require of thee, but to fear the LORD thy God, to walk in all his ways, and to love him, and to serve the LORD thy God with all thy heart and with all thy soul,"},
+    {"time":null,"text":"13 遵守他的诫命律例，就是我今日所吩咐你的，为要叫你得福。","translation":"13 To keep the commandments of the LORD, and his statutes, which I command thee this day for thy good?"},
+    {"time":null,"text":"14 看哪，天和天上的天，地和地上所有的，都属耶和华—你的　神。","translation":"14 Behold, the heaven and the heaven of heavens is the LORD’s thy God, the earth also, with all that therein is."},
+    {"time":null,"text":"15 耶和华但喜悦你的列祖，爱他们，从万民中拣选他们的后裔，就是你们，像今日一样。","translation":"15 Only the LORD had a delight in thy fathers to love them, and he chose their seed after them, even you above all people, as it is this day."},
+    {"time":null,"text":"16 所以你们要将心里的污秽除掉，不可再硬着颈项。","translation":"16 Circumcise therefore the foreskin of your heart, and be no more stiffnecked."},
+    {"time":null,"text":"17 因为耶和华—你们的　神—他是万神之神，万主之主，至大的　神，大有能力，大而可畏，不以貌取人，也不受贿赂。","translation":"17 For the LORD your God is God of gods, and Lord of lords, a great God, a mighty, and a terrible, which regardeth not persons, nor taketh reward:"},
+    {"time":null,"text":"18 他为孤儿寡妇伸冤，又怜爱寄居的，赐给他衣食。","translation":"18 He doth execute the judgment of the fatherless and widow, and loveth the stranger, in giving him food and raiment."},
+    {"time":null,"text":"19 所以你们要怜爱寄居的，因为你们在埃及地也作过寄居的。","translation":"19 Love ye therefore the stranger: for ye were strangers in the land of Egypt."},
+    {"time":null,"text":"20 你要敬畏耶和华—你的　神，事奉他，专靠他，也要指着他的名起誓。","translation":"20 Thou shalt fear the LORD thy God; him shalt thou serve, and to him shalt thou cleave, and swear by his name."},
+    {"time":null,"text":"21 他是你所赞美的，是你的　神，为你做了那大而可畏的事，是你亲眼所看见的。","translation":"21 He is thy praise, and he is thy God, that hath done for thee these great and terrible things, which thine eyes have seen."},
+    {"time":null,"text":"22 你的列祖七十人下埃及；现在耶和华—你的　神使你如同天上的星那样多。」","translation":"22 Thy fathers went down into Egypt with threescore and ten persons; and now the LORD thy God hath made thee as the stars of heaven for multitude."}
+  ]
+});

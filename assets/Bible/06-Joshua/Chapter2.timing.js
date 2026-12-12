@@ -1,0 +1,33 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "joshua",
+  "movement": "ch2",
+  "lines": [
+    {"time":null,"text":"1 当下，嫩的儿子约书亚从什亭暗暗打发两个人作探子，吩咐说：「你们去窥探那地和耶利哥。」于是二人去了，来到一个妓女名叫喇合的家里，就在那里躺卧。","translation":"1 And Joshua the son of Nun sent out of Shittim two men to spy secretly, saying, Go view the land, even Jericho. And they went, and came into an harlot’s house, named Rahab, and lodged there."},
+    {"time":null,"text":"2 有人告诉耶利哥王说：「今夜有以色列人来到这里窥探此地。」","translation":"2 And it was told the king of Jericho, saying, Behold, there came men in hither to night of the children of Israel to search out the country."},
+    {"time":null,"text":"3 耶利哥王打发人去见喇合说：「那来到你这里、进了你家的人要交出来，因为他们来窥探全地。」","translation":"3 And the king of Jericho sent unto Rahab, saying, Bring forth the men that are come to thee, which are entered into thine house: for they be come to search out all the country."},
+    {"time":null,"text":"4 女人将二人隐藏，就回答说：「那人果然到我这里来；他们是哪里来的我却不知道。","translation":"4 And the woman took the two men, and hid them, and said thus, There came men unto me, but I wist not whence they were:"},
+    {"time":null,"text":"5 天黑、要关城门的时候，他们出去了，往哪里去我却不知道。你们快快地去追赶，就必追上。」（","translation":"5 And it came to pass about the time of shutting of the gate, when it was dark, that the men went out: whither the men went I wot not: pursue after them quickly; for ye shall overtake them."},
+    {"time":null,"text":"6 先是女人领二人上了房顶，将他们藏在那里所摆的麻秸中。）","translation":"6 But she had brought them up to the roof of the house, and hid them with the stalks of flax, which she had laid in order upon the roof."},
+    {"time":null,"text":"7 那些人就往约旦河的渡口追赶他们去了。追赶他们的人一出去，城门就关了。","translation":"7 And the men pursued after them the way to Jordan unto the fords: and as soon as they which pursued after them were gone out, they shut the gate."},
+    {"time":null,"text":"8 二人还没有躺卧，女人就上房顶，到他们那里，","translation":"8 And before they were laid down, she came up unto them upon the roof;"},
+    {"time":null,"text":"9 对他们说：「我知道耶和华已经把这地赐给你们，并且因你们的缘故我们都惊慌了。这地的一切居民在你们面前心都消化了；","translation":"9 And she said unto the men, I know that the LORD hath given you the land, and that your terror is fallen upon us, and that all the inhabitants of the land faint because of you."},
+    {"time":null,"text":"10 因为我们听见你们出埃及的时候，耶和华怎样在你们前面使红海的水干了，并且你们怎样待约旦河东的两个亚摩利王西宏和噩，将他们尽行毁灭。","translation":"10 For we have heard how the LORD dried up the water of the Red sea for you, when ye came out of Egypt; and what ye did unto the two kings of the Amorites, that were on the other side Jordan, Sihon and Og, whom ye utterly destroyed."},
+    {"time":null,"text":"11 我们一听见这些事，心就消化了。因你们的缘故，并无一人有胆气。耶和华—你们的　神本是上天下地的　神。","translation":"11 And as soon as we had heard these things, our hearts did melt, neither did there remain any more courage in any man, because of you: for the LORD your God, he is God in heaven above, and in earth beneath."},
+    {"time":null,"text":"12 现在我既是恩待你们，求你们指着耶和华向我起誓，也要恩待我父家，并给我一个实在的证据，","translation":"12 Now therefore, I pray you, swear unto me by the LORD, since I have shewed you kindness, that ye will also shew kindness unto my father’s house, and give me a true token:"},
+    {"time":null,"text":"13 要救活我的父母、弟兄、姊妹，和一切属他们的，拯救我们性命不死。」","translation":"13 And that ye will save alive my father, and my mother, and my brethren, and my sisters, and all that they have, and deliver our lives from death."},
+    {"time":null,"text":"14 二人对她说：「你若不泄漏我们这件事，我们情愿替你们死。耶和华将这地赐给我们的时候，我们必以慈爱诚实待你。」","translation":"14 And the men answered her, Our life for yours, if ye utter not this our business. And it shall be, when the LORD hath given us the land, that we will deal kindly and truly with thee."},
+    {"time":null,"text":"15 于是女人用绳子将二人从窗户里缒下去；因她的房子是在城墙边上，她也住在城墙上。","translation":"15 Then she let them down by a cord through the window: for her house was upon the town wall, and she dwelt upon the wall."},
+    {"time":null,"text":"16 她对他们说：「你们且往山上去，恐怕追赶的人碰见你们；要在那里隐藏三天，等追赶的人回来，然后才可以走你们的路。」","translation":"16 And she said unto them, Get you to the mountain, lest the pursuers meet you; and hide yourselves there three days, until the pursuers be returned: and afterward may ye go your way."},
+    {"time":null,"text":"17 二人对她说：「你要这样行。不然，你叫我们所起的誓就与我们无干了。","translation":"17 And the men said unto her, We will be blameless of this thine oath which thou hast made us swear."},
+    {"time":null,"text":"18 我们来到这地的时候，你要把这条朱红线绳系在缒我们下去的窗户上，并要使你的父母、弟兄，和你父的全家都聚集在你家中。","translation":"18 Behold, when we come into the land, thou shalt bind this line of scarlet thread in the window which thou didst let us down by: and thou shalt bring thy father, and thy mother, and thy brethren, and all thy father’s household, home unto thee."},
+    {"time":null,"text":"19 凡出了你家门往街上去的，他的罪必归到自己的头上，与我们无干了。凡在你家里的，若有人下手害他，流他血的罪就归到我们的头上。","translation":"19 And it shall be, that whosoever shall go out of the doors of thy house into the street, his blood shall be upon his head, and we will be guiltless: and whosoever shall be with thee in the house, his blood shall be on our head, if any hand be upon him."},
+    {"time":null,"text":"20 你若泄漏我们这件事，你叫我们所起的誓就与我们无干了。」","translation":"20 And if thou utter this our business, then we will be quit of thine oath which thou hast made us to swear."},
+    {"time":null,"text":"21 女人说：「照你们的话行吧！」于是打发他们去了，又把朱红线绳系在窗户上。","translation":"21 And she said, According unto your words, so be it. And she sent them away, and they departed: and she bound the scarlet line in the window."},
+    {"time":null,"text":"22 二人到山上，在那里住了三天，等着追赶的人回去了。追赶的人一路找他们，却找不着。","translation":"22 And they went, and came unto the mountain, and abode there three days, until the pursuers were returned: and the pursuers sought them throughout all the way, but found them not."},
+    {"time":null,"text":"23 二人就下山回来，过了河，到嫩的儿子约书亚那里，向他述说所遭遇的一切事；","translation":"23 So the two men returned, and descended from the mountain, and passed over, and came to Joshua the son of Nun, and told him all things that befell them:"},
+    {"time":null,"text":"24 又对约书亚说：「耶和华果然将那全地交在我们手中；那地的一切居民在我们面前心都消化了。」","translation":"24 And they said unto Joshua, Truly the LORD hath delivered into our hands all the land; for even all the inhabitants of the country do faint because of us."}
+  ]
+});

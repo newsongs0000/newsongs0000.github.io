@@ -1,0 +1,15 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "psalms",
+  "movement": "ch15",
+  "lines": [
+    {"time":null,"text":"大卫的诗。","translation":"A Psalm of David."},
+    {"time":null,"text":"1 耶和华啊，谁能寄居你的帐幕？谁能住在你的圣山？","translation":"1 LORD, who shall abide in thy tabernacle? who shall dwell in thy holy hill?"},
+    {"time":null,"text":"2 就是行为正直、做事公义、心里说实话的人。","translation":"2 He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart."},
+    {"time":null,"text":"3 他不以舌头谗谤人，不恶待朋友，也不随伙毁谤邻里。","translation":"3 He that backbiteth not with his tongue, nor doeth evil to his neighbour, nor taketh up a reproach against his neighbour."},
+    {"time":null,"text":"4 他眼中藐视匪类，却尊重那敬畏耶和华的人。他发了誓，虽然自己吃亏也不更改。","translation":"4 In whose eyes a vile person is contemned; but he honoureth them that fear the LORD. He that sweareth to his own hurt, and changeth not."},
+    {"time":null,"text":"5 他不放债取利，不受贿赂以害无辜。行这些事的人必永不动摇。","translation":"5 He that putteth not out his money to usury, nor taketh reward against the innocent. He that doeth these things shall never be moved."}
+  ]
+});

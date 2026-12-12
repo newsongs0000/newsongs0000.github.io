@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "deuteronomy",
+  "movement": "ch15",
+  "lines": [
+    {"time":null,"text":"1 「每逢七年末一年，你要施行豁免。","translation":"1 At the end of every seven years thou shalt make a release."},
+    {"time":null,"text":"2 豁免的定例乃是这样：凡债主要把所借给邻舍的豁免了；不可向邻舍和弟兄追讨，因为耶和华的豁免年已经宣告了。","translation":"2 And this is the manner of the release: Every creditor that lendeth ought unto his neighbour shall release it; he shall not exact it of his neighbour, or of his brother; because it is called the LORD’s release."},
+    {"time":null,"text":"3 若借给外邦人，你可以向他追讨；但借给你弟兄，无论是什么，你要松手豁免了。","translation":"3 Of a foreigner thou mayest exact it again: but that which is thine with thy brother thine hand shall release;"},
+    {"time":null,"text":"4-5 你若留意听从耶和华—你　神的话，谨守遵行我今日所吩咐你这一切的命令，就必在你们中间没有穷人了（在耶和华—你　神所赐你为业的地上，耶和华必大大赐福与你。）","translation":"4 Save when there shall be no poor among you; for the LORD shall greatly bless thee in the land which the LORD thy God giveth thee for an inheritance to possess it: 5 Only if thou carefully hearken unto the voice of the LORD thy God, to observe to do all these commandments which I command thee this day."},
+    {"time":null,"text":"6 因为耶和华—你的　神必照他所应许你的赐福与你。你必借给许多国民，却不致向他们借贷；你必管辖许多国民，他们却不能管辖你。","translation":"6 For the LORD thy God blesseth thee, as he promised thee: and thou shalt lend unto many nations, but thou shalt not borrow; and thou shalt reign over many nations, but they shall not reign over thee."},
+    {"time":null,"text":"7 「在耶和华—你　神所赐你的地上，无论哪一座城里，你弟兄中若有一个穷人，你不可忍着心、揝着手不帮补你穷乏的弟兄。","translation":"7 If there be among you a poor man of one of thy brethren within any of thy gates in thy land which the LORD thy God giveth thee, thou shalt not harden thine heart, nor shut thine hand from thy poor brother:"},
+    {"time":null,"text":"8 总要向他松开手，照他所缺乏的借给他，补他的不足。","translation":"8 But thou shalt open thine hand wide unto him, and shalt surely lend him sufficient for his need, in that which he wanteth."},
+    {"time":null,"text":"9 你要谨慎，不可心里起恶念，说：『第七年的豁免年快到了』，你便恶眼看你穷乏的弟兄，什么都不给他，以致他因你求告耶和华，罪便归于你了。","translation":"9 Beware that there be not a thought in thy wicked heart, saying, The seventh year, the year of release, is at hand; and thine eye be evil against thy poor brother, and thou givest him nought; and he cry unto the LORD against thee, and it be sin unto thee."},
+    {"time":null,"text":"10 你总要给他，给他的时候心里不可愁烦；因耶和华—你的　神必在你这一切所行的，并你手里所办的事上，赐福与你。","translation":"10 Thou shalt surely give him, and thine heart shall not be grieved when thou givest unto him: because that for this thing the LORD thy God shall bless thee in all thy works, and in all that thou puttest thine hand unto."},
+    {"time":null,"text":"11 原来那地上的穷人永不断绝；所以我吩咐你说：『总要向你地上困苦穷乏的弟兄松开手。』」","translation":"11 For the poor shall never cease out of the land: therefore I command thee, saying, Thou shalt open thine hand wide unto thy brother, to thy poor, and to thy needy, in thy land."},
+    {"time":null,"text":"12 「你弟兄中，若有一个希伯来男人或希伯来女人被卖给你，服事你六年，到第七年就要任他自由出去。","translation":"12 And if thy brother, an Hebrew man, or an Hebrew woman, be sold unto thee, and serve thee six years; then in the seventh year thou shalt let him go free from thee."},
+    {"time":null,"text":"13 你任他自由的时候，不可使他空手而去，","translation":"13 And when thou sendest him out free from thee, thou shalt not let him go away empty:"},
+    {"time":null,"text":"14 要从你羊群、禾场、酒榨之中多多地给他；耶和华—你的　神怎样赐福与你，你也要照样给他。","translation":"14 Thou shalt furnish him liberally out of thy flock, and out of thy floor, and out of thy winepress: of that wherewith the LORD thy God hath blessed thee thou shalt give unto him."},
+    {"time":null,"text":"15 要记念你在埃及地作过奴仆，耶和华—你的　神将你救赎；因此，我今日吩咐你这件事。","translation":"15 And thou shalt remember that thou wast a bondman in the land of Egypt, and the LORD thy God redeemed thee: therefore I command thee this thing to day."},
+    {"time":null,"text":"16 他若对你说：『我不愿意离开你』，是因他爱你和你的家，且因在你那里很好，","translation":"16 And it shall be, if he say unto thee, I will not go away from thee; because he loveth thee and thine house, because he is well with thee;"},
+    {"time":null,"text":"17 你就要拿锥子将他的耳朵在门上刺透，他便永为你的奴仆了。你待婢女也要这样。","translation":"17 Then thou shalt take an aul, and thrust it through his ear unto the door, and he shall be thy servant for ever. And also unto thy maidservant thou shalt do likewise."},
+    {"time":null,"text":"18 你任他自由的时候，不可以为难事，因他服事你六年，较比雇工的工价多加一倍了。耶和华—你的　神就必在你所做的一切事上赐福与你。」","translation":"18 It shall not seem hard unto thee, when thou sendest him away free from thee; for he hath been worth a double hired servant to thee, in serving thee six years: and the LORD thy God shall bless thee in all that thou doest."},
+    {"time":null,"text":"19 「你牛群羊群中头生的，凡是公的，都要分别为圣，归耶和华—你的　神。牛群中头生的，不可用它耕地；羊群中头生的，不可剪毛。","translation":"19 All the firstling males that come of thy herd and of thy flock thou shalt sanctify unto the LORD thy God: thou shalt do no work with the firstling of thy bullock, nor shear the firstling of thy sheep."},
+    {"time":null,"text":"20 这头生的，你和你的家属，每年要在耶和华所选择的地方，在耶和华—你　神面前吃。","translation":"20 Thou shalt eat it before the LORD thy God year by year in the place which the LORD shall choose, thou and thy household."},
+    {"time":null,"text":"21 这头生的若有什么残疾，就如瘸腿的、瞎眼的，无论有什么恶残疾，都不可献给耶和华—你的　神；","translation":"21 And if there be any blemish therein, as if it be lame, or blind, or have any ill blemish, thou shalt not sacrifice it unto the LORD thy God."},
+    {"time":null,"text":"22 可以在你城里吃；洁净人与不洁净人都可以吃，就如吃羚羊与鹿一般。","translation":"22 Thou shalt eat it within thy gates: the unclean and the clean person shall eat it alike, as the roebuck, and as the hart."},
+    {"time":null,"text":"23 只是不可吃它的血；要倒在地上，如同倒水一样。」","translation":"23 Only thou shalt not eat the blood thereof; thou shalt pour it upon the ground as water."}
+  ]
+});

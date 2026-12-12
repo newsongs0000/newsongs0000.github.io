@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "ephesians",
+  "movement": "ch2",
+  "lines": [
+    {"time":null,"text":"1 你们死在过犯罪恶之中，他叫你们活过来。","translation":"1 And you hath he quickened, who were dead in trespasses and sins;"},
+    {"time":null,"text":"2 那时，你们在其中行事为人，随从今世的风俗，顺服空中掌权者的首领，就是现今在悖逆之子心中运行的邪灵。","translation":"2 Wherein in time past ye walked according to the course of this world, according to the prince of the power of the air, the spirit that now worketh in the children of disobedience:"},
+    {"time":null,"text":"3 我们从前也都在他们中间，放纵肉体的私欲，随着肉体和心中所喜好的去行，本为可怒之子，和别人一样。","translation":"3 Among whom also we all had our conversation in times past in the lusts of our flesh, fulfilling the desires of the flesh and of the mind; and were by nature the children of wrath, even as others."},
+    {"time":null,"text":"4 然而，　神既有丰富的怜悯，因他爱我们的大爱，","translation":"4 But God, who is rich in mercy, for his great love wherewith he loved us,"},
+    {"time":null,"text":"5 当我们死在过犯中的时候，便叫我们与基督一同活过来。你们得救是本乎恩。","translation":"5 Even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)"},
+    {"time":null,"text":"6 他又叫我们与基督耶稣一同复活，一同坐在天上，","translation":"6 And hath raised us up together, and made us sit together in heavenly places in Christ Jesus:"},
+    {"time":null,"text":"7 要将他极丰富的恩典，就是他在基督耶稣里向我们所施的恩慈，显明给后来的世代看。","translation":"7 That in the ages to come he might shew the exceeding riches of his grace in his kindness toward us through Christ Jesus."},
+    {"time":null,"text":"8 你们得救是本乎恩，也因着信；这并不是出于自己，乃是　神所赐的；","translation":"8 For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:"},
+    {"time":null,"text":"9 也不是出于行为，免得有人自夸。","translation":"9 Not of works, lest any man should boast."},
+    {"time":null,"text":"10 我们原是他的工作，在基督耶稣里造成的，为要叫我们行善，就是　神所预备叫我们行的。","translation":"10 For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them."},
+    {"time":null,"text":"11 所以你们应当记念：你们从前按肉体是外邦人，是称为没受割礼的；这名原是那些凭人手在肉身上称为受割礼之人所起的。","translation":"11 Wherefore remember, that ye being in time past Gentiles in the flesh, who are called Uncircumcision by that which is called the Circumcision in the flesh made by hands;"},
+    {"time":null,"text":"12 那时，你们与基督无关，在以色列国民以外，在所应许的诸约上是局外人，并且活在世上没有指望，没有　神。","translation":"12 That at that time ye were without Christ, being aliens from the commonwealth of Israel, and strangers from the covenants of promise, having no hope, and without God in the world:"},
+    {"time":null,"text":"13 你们从前远离　神的人，如今却在基督耶稣里，靠着他的血，已经得亲近了。","translation":"13 But now in Christ Jesus ye who sometimes were far off are made nigh by the blood of Christ."},
+    {"time":null,"text":"14 因他使我们和睦，将两下合而为一，拆毁了中间隔断的墙；","translation":"14 For he is our peace, who hath made both one, and hath broken down the middle wall of partition between us;"},
+    {"time":null,"text":"15 而且以自己的身体废掉冤仇，就是那记在律法上的规条，为要将两下借着自己造成一个新人，如此便成就了和睦。","translation":"15 Having abolished in his flesh the enmity, even the law of commandments contained in ordinances; for to make in himself of twain one new man, so making peace;"},
+    {"time":null,"text":"16 既在十字架上灭了冤仇，便借这十字架使两下归为一体，与　神和好了，","translation":"16 And that he might reconcile both unto God in one body by the cross, having slain the enmity thereby:"},
+    {"time":null,"text":"17 并且来传和平的福音给你们远处的人，也给那近处的人。","translation":"17 And came and preached peace to you which were afar off, and to them that were nigh."},
+    {"time":null,"text":"18 因为我们两下借着他被一个圣灵所感，得以进到父面前。","translation":"18 For through him we both have access by one Spirit unto the Father."},
+    {"time":null,"text":"19 这样，你们不再作外人和客旅，是与圣徒同国，是　神家里的人了；","translation":"19 Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God;"},
+    {"time":null,"text":"20 并且被建造在使徒和先知的根基上，有基督耶稣自己为房角石，","translation":"20 And are built upon the foundation of the apostles and prophets, Jesus Christ himself being the chief corner stone;"},
+    {"time":null,"text":"21 各房靠他联络得合式，渐渐成为主的圣殿。","translation":"21 In whom all the building fitly framed together groweth unto an holy temple in the Lord:"},
+    {"time":null,"text":"22 你们也靠他同被建造，成为　神借着圣灵居住的所在。","translation":"22 In whom ye also are builded together for an habitation of God through the Spirit."}
+  ]
+});

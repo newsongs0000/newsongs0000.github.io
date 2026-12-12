@@ -1,0 +1,30 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "2-corinthians",
+  "movement": "ch5",
+  "lines": [
+    {"time":null,"text":"1 我们原知道，我们这地上的帐棚若拆毁了，必得　神所造，不是人手所造，在天上永存的房屋。","translation":"1 For we know that if our earthly house of this tabernacle were dissolved, we have a building of God, an house not made with hands, eternal in the heavens."},
+    {"time":null,"text":"2 我们在这帐棚里叹息，深想得那从天上来的房屋，好像穿上衣服；","translation":"2 For in this we groan, earnestly desiring to be clothed upon with our house which is from heaven:"},
+    {"time":null,"text":"3 倘若穿上，被遇见的时候就不至于赤身了。","translation":"3 If so be that being clothed we shall not be found naked."},
+    {"time":null,"text":"4 我们在这帐棚里叹息劳苦，并非愿意脱下这个，乃是愿意穿上那个，好叫这必死的被生命吞灭了。","translation":"4 For we that are in this tabernacle do groan, being burdened: not for that we would be unclothed, but clothed upon, that mortality might be swallowed up of life."},
+    {"time":null,"text":"5 为此，培植我们的就是　神，他又赐给我们圣灵作凭据。","translation":"5 Now he that hath wrought us for the selfsame thing is God, who also hath given unto us the earnest of the Spirit."},
+    {"time":null,"text":"6 所以，我们时常坦然无惧，并且晓得我们住在身内，便与主相离。","translation":"6 Therefore we are always confident, knowing that, whilst we are at home in the body, we are absent from the Lord:"},
+    {"time":null,"text":"7 因我们行事为人是凭着信心，不是凭着眼见。","translation":"7 (For we walk by faith, not by sight:)"},
+    {"time":null,"text":"8 我们坦然无惧，是更愿意离开身体与主同住。","translation":"8 We are confident, I say, and willing rather to be absent from the body, and to be present with the Lord."},
+    {"time":null,"text":"9 所以，无论是住在身内，离开身外，我们立了志向，要得主的喜悦。","translation":"9 Wherefore we labour, that, whether present or absent, we may be accepted of him."},
+    {"time":null,"text":"10 因为我们众人必要在基督台前显露出来，叫各人按着本身所行的，或善或恶受报。","translation":"10 For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he hath done, whether it be good or bad."},
+    {"time":null,"text":"11 我们既知道主是可畏的，所以劝人。但我们在　神面前是显明的，盼望在你们的良心里也是显明的。","translation":"11 Knowing therefore the terror of the Lord, we persuade men; but we are made manifest unto God; and I trust also are made manifest in your consciences."},
+    {"time":null,"text":"12 我们不是向你们再举荐自己，乃是叫你们因我们有可夸之处，好对那凭外貌不凭内心夸口的人，有言可答。","translation":"12 For we commend not ourselves again unto you, but give you occasion to glory on our behalf, that ye may have somewhat to answer them which glory in appearance, and not in heart."},
+    {"time":null,"text":"13 我们若果颠狂，是为　神；若果谨守，是为你们。","translation":"13 For whether we be beside ourselves, it is to God: or whether we be sober, it is for your cause."},
+    {"time":null,"text":"14 原来基督的爱激励我们；因我们想，一人既替众人死，众人就都死了；","translation":"14 For the love of Christ constraineth us; because we thus judge, that if one died for all, then were all dead:"},
+    {"time":null,"text":"15 并且他替众人死，是叫那些活着的人不再为自己活，乃为替他们死而复活的主活。","translation":"15 And that he died for all, that they which live should not henceforth live unto themselves, but unto him which died for them, and rose again."},
+    {"time":null,"text":"16 所以，我们从今以后，不凭着外貌认人了。虽然凭着外貌认过基督，如今却不再这样认他了。","translation":"16 Wherefore henceforth know we no man after the flesh: yea, though we have known Christ after the flesh, yet now henceforth know we him no more."},
+    {"time":null,"text":"17 若有人在基督里，他就是新造的人，旧事已过，都变成新的了。","translation":"17 Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."},
+    {"time":null,"text":"18 一切都是出于　神；他借着基督使我们与他和好，又将劝人与他和好的职分赐给我们。","translation":"18 And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation;"},
+    {"time":null,"text":"19 这就是　神在基督里，叫世人与自己和好，不将他们的过犯归到他们身上，并且将这和好的道理托付了我们。","translation":"19 To wit, that God was in Christ, reconciling the world unto himself, not imputing their trespasses unto them; and hath committed unto us the word of reconciliation."},
+    {"time":null,"text":"20 所以，我们作基督的使者，就好像　神借我们劝你们一般。我们替基督求你们与　神和好。","translation":"20 Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ’s stead, be ye reconciled to God."},
+    {"time":null,"text":"21　神使那无罪的，替我们成为罪，好叫我们在他里面成为　神的义。","translation":"21 For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him."}
+  ]
+});

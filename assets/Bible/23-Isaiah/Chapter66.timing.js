@@ -1,0 +1,33 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "isaiah",
+  "movement": "ch66",
+  "lines": [
+    {"time":null,"text":"1 耶和华如此说：天是我的座位；地是我的脚凳。你们要为我造何等的殿宇？哪里是我安息的地方呢？","translation":"1 Thus saith the LORD, The heaven is my throne, and the earth is my footstool: where is the house that ye build unto me? and where is the place of my rest?"},
+    {"time":null,"text":"2 耶和华说：这一切都是我手所造的，所以就都有了。但我所看顾的，就是虚心痛悔、因我话而战兢的人。","translation":"2 For all those things hath mine hand made, and all those things have been, saith the LORD: but to this man will I look, even to him that is poor and of a contrite spirit, and trembleth at my word."},
+    {"time":null,"text":"3 假冒为善的宰牛，好像杀人，献羊羔，好像打折狗项，献供物，好像献猪血，烧乳香，好像称颂偶像。这等人拣选自己的道路，心里喜悦行可憎恶的事。","translation":"3 He that killeth an ox is as if he slew a man; he that sacrificeth a lamb, as if he cut off a dog’s neck; he that offereth an oblation, as if he offered swine’s blood; he that burneth incense, as if he blessed an idol. Yea, they have chosen their own ways, and their soul delighteth in their abominations."},
+    {"time":null,"text":"4 我也必拣选迷惑他们的事，使他们所惧怕的临到他们；因为我呼唤，无人答应；我说话，他们不听从；反倒行我眼中看为恶的，拣选我所不喜悦的。","translation":"4 I also will choose their delusions, and will bring their fears upon them; because when I called, none did answer; when I spake, they did not hear: but they did evil before mine eyes, and chose that in which I delighted not."},
+    {"time":null,"text":"5 你们因耶和华言语战兢的人当听他的话：你们的弟兄—就是恨恶你们，因我名赶出你们的，曾说：愿耶和华得荣耀，使我们得见你们的喜乐；但蒙羞的究竟是他们！","translation":"5 Hear the word of the LORD, ye that tremble at his word; Your brethren that hated you, that cast you out for my name’s sake, said, Let the LORD be glorified: but he shall appear to your joy, and they shall be ashamed."},
+    {"time":null,"text":"6 有喧哗的声音出自城中！有声音出于殿中！是耶和华向仇敌施行报应的声音！","translation":"6 A voice of noise from the city, a voice from the temple, a voice of the LORD that rendereth recompence to his enemies."},
+    {"time":null,"text":"7 锡安未曾劬劳就生产，未觉疼痛就生出男孩。","translation":"7 Before she travailed, she brought forth; before her pain came, she was delivered of a man child."},
+    {"time":null,"text":"8 国岂能一日而生？民岂能一时而产？因为锡安一劬劳便生下儿女，这样的事谁曾听见？谁曾看见呢？","translation":"8 Who hath heard such a thing? who hath seen such things? Shall the earth be made to bring forth in one day? or shall a nation be born at once? for as soon as Zion travailed, she brought forth her children."},
+    {"time":null,"text":"9 耶和华说：我既使她临产，岂不使她生产呢？你的　神说：我既使她生产，岂能使她闭胎不生呢？","translation":"9 Shall I bring to the birth, and not cause to bring forth? saith the LORD: shall I cause to bring forth, and shut the womb? saith thy God."},
+    {"time":null,"text":"10 你们爱慕耶路撒冷的都要与她一同欢喜快乐；你们为她悲哀的都要与她一同乐上加乐；","translation":"10 Rejoice ye with Jerusalem, and be glad with her, all ye that love her: rejoice for joy with her, all ye that mourn for her:"},
+    {"time":null,"text":"11 使你们在她安慰的怀中吃奶得饱，使他们得她丰盛的荣耀，犹如挤奶，满心喜乐。","translation":"11 That ye may suck, and be satisfied with the breasts of her consolations; that ye may milk out, and be delighted with the abundance of her glory."},
+    {"time":null,"text":"12 耶和华如此说：我要使平安延及她，好像江河，使列国的荣耀延及她，如同涨溢的河。你们要从中享受；你们必蒙抱在肋旁，摇弄在膝上。","translation":"12 For thus saith the LORD, Behold, I will extend peace to her like a river, and the glory of the Gentiles like a flowing stream: then shall ye suck, ye shall be borne upon her sides, and be dandled upon her knees."},
+    {"time":null,"text":"13 母亲怎样安慰儿子，我就照样安慰你们；你们也必因耶路撒冷得安慰。","translation":"13 As one whom his mother comforteth, so will I comfort you; and ye shall be comforted in Jerusalem."},
+    {"time":null,"text":"14 你们看见，就心中快乐；你们的骨头必得滋润像嫩草一样；而且耶和华的手向他仆人所行的必被人知道；他也要向仇敌发恼恨。","translation":"14 And when ye see this, your heart shall rejoice, and your bones shall flourish like an herb: and the hand of the LORD shall be known toward his servants, and his indignation toward his enemies."},
+    {"time":null,"text":"15 看哪，耶和华必在火中降临；他的车辇像旋风，以烈怒施行报应，以火焰施行责罚；","translation":"15 For, behold, the LORD will come with fire, and with his chariots like a whirlwind, to render his anger with fury, and his rebuke with flames of fire."},
+    {"time":null,"text":"16 因为耶和华在一切有血气的人身上，必以火与刀施行审判；被耶和华所杀的必多。","translation":"16 For by fire and by his sword will the LORD plead with all flesh: and the slain of the LORD shall be many."},
+    {"time":null,"text":"17 「那些分别为圣、洁净自己的，进入园内跟在其中一个人的后头，吃猪肉和仓鼠并可憎之物，他们必一同灭绝；这是耶和华说的。","translation":"17 They that sanctify themselves, and purify themselves in the gardens behind one tree in the midst, eating swine’s flesh, and the abomination, and the mouse, shall be consumed together, saith the LORD."},
+    {"time":null,"text":"18 「我知道他们的行为和他们的意念。时候将到，我必将万民万族聚来，看见我的荣耀，","translation":"18 For I know their works and their thoughts: it shall come, that I will gather all nations and tongues; and they shall come, and see my glory."},
+    {"time":null,"text":"19 我要显神迹在他们中间。逃脱的，我要差到列国去，就是到他施、普勒、拉弓的路德和土巴、雅完，并素来没有听见我名声、没有看见我荣耀辽远的海岛；他们必将我的荣耀传扬在列国中。","translation":"19 And I will set a sign among them, and I will send those that escape of them unto the nations, to Tarshish, Pul, and Lud, that draw the bow, to Tubal, and Javan, to the isles afar off, that have not heard my fame, neither have seen my glory; and they shall declare my glory among the Gentiles."},
+    {"time":null,"text":"20 他们必将你们的弟兄从列国中送回，使他们或骑马，或坐车，坐轿，骑骡子，骑独峰驼，到我的圣山耶路撒冷，作为供物献给耶和华，好像以色列人用洁净的器皿盛供物奉到耶和华的殿中；这是耶和华说的。","translation":"20 And they shall bring all your brethren for an offering unto the LORD out of all nations upon horses, and in chariots, and in litters, and upon mules, and upon swift beasts, to my holy mountain Jerusalem, saith the LORD, as the children of Israel bring an offering in a clean vessel into the house of the LORD."},
+    {"time":null,"text":"21 耶和华说：我也必从他们中间取人为祭司，为利未人。」","translation":"21 And I will also take of them for priests and for Levites, saith the LORD."},
+    {"time":null,"text":"22 耶和华说：我所要造的新天新地，怎样在我面前长存；你们的后裔和你们的名字也必照样长存。","translation":"22 For as the new heavens and the new earth, which I will make, shall remain before me, saith the LORD, so shall your seed and your name remain."},
+    {"time":null,"text":"23 每逢月朔、安息日，凡有血气的必来在我面前下拜。这是耶和华说的。","translation":"23 And it shall come to pass, that from one new moon to another, and from one sabbath to another, shall all flesh come to worship before me, saith the LORD."},
+    {"time":null,"text":"24 他们必出去观看那些违背我人的尸首；因为他们的虫是不死的；他们的火是不灭的；凡有血气的都必憎恶他们。","translation":"24 And they shall go forth, and look upon the carcases of the men that have transgressed against me: for their worm shall not die, neither shall their fire be quenched; and they shall be an abhorring unto all flesh."}
+  ]
+});

@@ -1,0 +1,19 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "psalms",
+  "movement": "ch47",
+  "lines": [
+    {"time":null,"text":"可拉后裔的诗，交与伶长。","translation":"To the chief Musician, A Psalm for the sons of Korah."},
+    {"time":null,"text":"1 万民哪，你们都要拍掌！要用夸胜的声音向　神呼喊！","translation":"1 O clap your hands, all ye people; shout unto God with the voice of triumph."},
+    {"time":null,"text":"2 因为耶和华至高者是可畏的；他是治理全地的大君王。","translation":"2 For the LORD most high is terrible; he is a great King over all the earth."},
+    {"time":null,"text":"3 他叫万民服在我们以下，又叫列邦服在我们脚下。","translation":"3 He shall subdue the people under us, and the nations under our feet."},
+    {"time":null,"text":"4 他为我们选择产业，就是他所爱之雅各的荣耀。（细拉）","translation":"4 He shall choose our inheritance for us, the excellency of Jacob whom he loved. Selah."},
+    {"time":null,"text":"5　神上升，有喊声相送；耶和华上升，有角声相送。","translation":"5 God is gone up with a shout, the LORD with the sound of a trumpet."},
+    {"time":null,"text":"6 你们要向　神歌颂，歌颂！向我们王歌颂，歌颂！","translation":"6 Sing praises to God, sing praises: sing praises unto our King, sing praises."},
+    {"time":null,"text":"7 因为　神是全地的王；你们要用悟性歌颂。","translation":"7 For God is the King of all the earth: sing ye praises with understanding."},
+    {"time":null,"text":"8　神作王治理万国；　神坐在他的圣宝座上。","translation":"8 God reigneth over the heathen: God sitteth upon the throne of his holiness."},
+    {"time":null,"text":"9 列邦的君王聚集要作亚伯拉罕之　神的民。因为世界的盾牌是属　神的；他为至高！","translation":"9 The princes of the people are gathered together, even the people of the God of Abraham: for the shields of the earth belong unto God: he is greatly exalted."}
+  ]
+});

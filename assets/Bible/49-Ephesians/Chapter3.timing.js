@@ -1,0 +1,30 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "ephesians",
+  "movement": "ch3",
+  "lines": [
+    {"time":null,"text":"1 因此，我—保罗为你们外邦人作了基督耶稣被囚的，替你们祈祷。","translation":"1 For this cause I Paul, the prisoner of Jesus Christ for you Gentiles,"},
+    {"time":null,"text":"2 谅必你们曾听见　神赐恩给我，将关切你们的职分托付我，","translation":"2 If ye have heard of the dispensation of the grace of God which is given me to you-ward:"},
+    {"time":null,"text":"3 用启示使我知道福音的奥秘，正如我以前略略写过的。","translation":"3 How that by revelation he made known unto me the mystery; (as I wrote afore in few words,"},
+    {"time":null,"text":"4 你们念了，就能晓得我深知基督的奥秘。","translation":"4 Whereby, when ye read, ye may understand my knowledge in the mystery of Christ)"},
+    {"time":null,"text":"5 这奥秘在以前的世代没有叫人知道，像如今借着圣灵启示他的圣使徒和先知一样。","translation":"5 Which in other ages was not made known unto the sons of men, as it is now revealed unto his holy apostles and prophets by the Spirit;"},
+    {"time":null,"text":"6 这奥秘就是外邦人在基督耶稣里，借着福音，得以同为后嗣，同为一体，同蒙应许。","translation":"6 That the Gentiles should be fellowheirs, and of the same body, and partakers of his promise in Christ by the gospel:"},
+    {"time":null,"text":"7 我作了这福音的执事，是照　神的恩赐，这恩赐是照他运行的大能赐给我的。","translation":"7 Whereof I was made a minister, according to the gift of the grace of God given unto me by the effectual working of his power."},
+    {"time":null,"text":"8 我本来比众圣徒中最小的还小，然而他还赐我这恩典，叫我把基督那测不透的丰富传给外邦人，","translation":"8 Unto me, who am less than the least of all saints, is this grace given, that I should preach among the Gentiles the unsearchable riches of Christ;"},
+    {"time":null,"text":"9 又使众人都明白，这历代以来隐藏在创造万物之　神里的奥秘是如何安排的，","translation":"9 And to make all men see what is the fellowship of the mystery, which from the beginning of the world hath been hid in God, who created all things by Jesus Christ:"},
+    {"time":null,"text":"10 为要借着教会使天上执政的、掌权的，现在得知　神百般的智慧。","translation":"10 To the intent that now unto the principalities and powers in heavenly places might be known by the church the manifold wisdom of God,"},
+    {"time":null,"text":"11 这是照　神从万世以前，在我们主基督耶稣里所定的旨意。","translation":"11 According to the eternal purpose which he purposed in Christ Jesus our Lord:"},
+    {"time":null,"text":"12 我们因信耶稣，就在他里面放胆无惧，笃信不疑地来到　神面前。","translation":"12 In whom we have boldness and access with confidence by the faith of him."},
+    {"time":null,"text":"13 所以，我求你们不要因我为你们所受的患难丧胆，这原是你们的荣耀。","translation":"13 Wherefore I desire that ye faint not at my tribulations for you, which is your glory."},
+    {"time":null,"text":"14 因此，我在父面前屈膝，（","translation":"14 For this cause I bow my knees unto the Father of our Lord Jesus Christ,"},
+    {"time":null,"text":"15 天上地上的各家，都是从他得名。）","translation":"15 Of whom the whole family in heaven and earth is named,"},
+    {"time":null,"text":"16 求他按着他丰盛的荣耀，借着他的灵，叫你们心里的力量刚强起来，","translation":"16 That he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man;"},
+    {"time":null,"text":"17 使基督因你们的信，住在你们心里，叫你们的爱心有根有基，","translation":"17 That Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love,"},
+    {"time":null,"text":"18 能以和众圣徒一同明白基督的爱是何等长阔高深，","translation":"18 May be able to comprehend with all saints what is the breadth, and length, and depth, and height;"},
+    {"time":null,"text":"19 并知道这爱是过于人所能测度的，便叫　神一切所充满的，充满了你们。","translation":"19 And to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God."},
+    {"time":null,"text":"20　神能照着运行在我们心里的大力充充足足地成就一切，超过我们所求所想的。","translation":"20 Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us,"},
+    {"time":null,"text":"21 但愿他在教会中，并在基督耶稣里，得着荣耀，直到世世代代，永永远远。阿们！","translation":"21 Unto him be glory in the church by Christ Jesus throughout all ages, world without end. Amen."}
+  ]
+});

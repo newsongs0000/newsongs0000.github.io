@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "genesis",
+  "movement": "ch28",
+  "lines": [
+    {"time":null,"text":"1 以撒叫了雅各来，给他祝福，并嘱咐他说：「你不要娶迦南的女子为妻。","translation":"1 And Isaac called Jacob, and blessed him, and charged him, and said unto him, Thou shalt not take a wife of the daughters of Canaan."},
+    {"time":null,"text":"2 你起身往巴旦·亚兰去，到你外祖彼土利家里，在你母舅拉班的女儿中娶一女为妻。","translation":"2 Arise, go to Padan-aram, to the house of Bethuel thy mother’s father; and take thee a wife from thence of the daughters of Laban thy mother’s brother."},
+    {"time":null,"text":"3 愿全能的　神赐福给你，使你生养众多，成为多族，","translation":"3 And God Almighty bless thee, and make thee fruitful, and multiply thee, that thou mayest be a multitude of people;"},
+    {"time":null,"text":"4 将应许亚伯拉罕的福赐给你和你的后裔，使你承受你所寄居的地为业，就是　神赐给亚伯拉罕的地。」","translation":"4 And give thee the blessing of Abraham, to thee, and to thy seed with thee; that thou mayest inherit the land wherein thou art a stranger, which God gave unto Abraham."},
+    {"time":null,"text":"5 以撒打发雅各走了，他就往巴旦·亚兰去，到亚兰人彼土利的儿子拉班那里。拉班是雅各、以扫的母舅。","translation":"5 And Isaac sent away Jacob: and he went to Padan-aram unto Laban, son of Bethuel the Syrian, the brother of Rebekah, Jacob’s and Esau’s mother."},
+    {"time":null,"text":"6 以扫见以撒已经给雅各祝福，而且打发他往巴旦·亚兰去，在那里娶妻，并见祝福的时候嘱咐他说：「不要娶迦南的女子为妻」，","translation":"6 When Esau saw that Isaac had blessed Jacob, and sent him away to Padan-aram, to take him a wife from thence; and that as he blessed him he gave him a charge, saying, Thou shalt not take a wife of the daughters of Canaan;"},
+    {"time":null,"text":"7 又见雅各听从父母的话往巴旦·亚兰去了，","translation":"7 And that Jacob obeyed his father and his mother, and was gone to Padan-aram;"},
+    {"time":null,"text":"8 以扫就晓得他父亲以撒看不中迦南的女子，","translation":"8 And Esau seeing that the daughters of Canaan pleased not Isaac his father;"},
+    {"time":null,"text":"9 便往以实玛利那里去，在他二妻之外又娶了玛哈拉为妻。她是亚伯拉罕儿子以实玛利的女儿，尼拜约的妹子。","translation":"9 Then went Esau unto Ishmael, and took unto the wives which he had Mahalath the daughter of Ishmael Abraham’s son, the sister of Nebajoth, to be his wife."},
+    {"time":null,"text":"10 雅各出了别是巴，向哈兰走去；","translation":"10 And Jacob went out from Beer-sheba, and went toward Haran."},
+    {"time":null,"text":"11 到了一个地方，因为太阳落了，就在那里住宿，便拾起那地方的一块石头枕在头下，在那里躺卧睡了，","translation":"11 And he lighted upon a certain place, and tarried there all night, because the sun was set; and he took of the stones of that place, and put them for his pillows, and lay down in that place to sleep."},
+    {"time":null,"text":"12 梦见一个梯子立在地上，梯子的头顶着天，有　神的使者在梯子上，上去下来。","translation":"12 And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it."},
+    {"time":null,"text":"13 耶和华站在梯子以上，说：「我是耶和华—你祖亚伯拉罕的　神，也是以撒的　神；我要将你现在所躺卧之地赐给你和你的后裔。","translation":"13 And, behold, the LORD stood above it, and said, I am the LORD God of Abraham thy father, and the God of Isaac: the land whereon thou liest, to thee will I give it, and to thy seed;"},
+    {"time":null,"text":"14 你的后裔必像地上的尘沙那样多，必向东西南北开展；地上万族必因你和你的后裔得福。","translation":"14 And thy seed shall be as the dust of the earth, and thou shalt spread abroad to the west, and to the east, and to the north, and to the south: and in thee and in thy seed shall all the families of the earth be blessed."},
+    {"time":null,"text":"15 我也与你同在。你无论往哪里去，我必保佑你，领你归回这地，总不离弃你，直到我成全了向你所应许的。」","translation":"15 And, behold, I am with thee, and will keep thee in all places whither thou goest, and will bring thee again into this land; for I will not leave thee, until I have done that which I have spoken to thee of."},
+    {"time":null,"text":"16 雅各睡醒了，说：「耶和华真在这里，我竟不知道！」","translation":"16 And Jacob awaked out of his sleep, and he said, Surely the LORD is in this place; and I knew it not."},
+    {"time":null,"text":"17 就惧怕，说：「这地方何等可畏！这不是别的，乃是　神的殿，也是天的门。」","translation":"17 And he was afraid, and said, How dreadful is this place! this is none other but the house of God, and this is the gate of heaven."},
+    {"time":null,"text":"18 雅各清早起来，把所枕的石头立作柱子，浇油在上面。","translation":"18 And Jacob rose up early in the morning, and took the stone that he had put for his pillows, and set it up for a pillar, and poured oil upon the top of it."},
+    {"time":null,"text":"19 他就给那地方起名叫伯特利；但那地方起先名叫路斯。","translation":"19 And he called the name of that place Beth-el: but the name of that city was called Luz at the first."},
+    {"time":null,"text":"20 雅各许愿说：「　神若与我同在，在我所行的路上保佑我，又给我食物吃，衣服穿，","translation":"20 And Jacob vowed a vow, saying, If God will be with me, and will keep me in this way that I go, and will give me bread to eat, and raiment to put on,"},
+    {"time":null,"text":"21 使我平平安安地回到我父亲的家，我就必以耶和华为我的　神。","translation":"21 So that I come again to my father’s house in peace; then shall the LORD be my God:"},
+    {"time":null,"text":"22 我所立为柱子的石头也必作　神的殿；凡你所赐给我的，我必将十分之一献给你。」","translation":"22 And this stone, which I have set for a pillar, shall be God’s house: and of all that thou shalt give me I will surely give the tenth unto thee."}
+  ]
+});

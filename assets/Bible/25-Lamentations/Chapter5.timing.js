@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "lamentations",
+  "movement": "ch5",
+  "lines": [
+    {"time":null,"text":"1 耶和华啊，求你记念我们所遭遇的事，观看我们所受的凌辱。","translation":"1 Remember, O LORD, what is come upon us: consider, and behold our reproach."},
+    {"time":null,"text":"2 我们的产业归与外邦人；我们的房屋归与外路人。","translation":"2 Our inheritance is turned to strangers, our houses to aliens."},
+    {"time":null,"text":"3 我们是无父的孤儿；我们的母亲好像寡妇。","translation":"3 We are orphans and fatherless, our mothers are as widows."},
+    {"time":null,"text":"4 我们出钱才得水喝；我们的柴是人卖给我们的。","translation":"4 We have drunken our water for money; our wood is sold unto us."},
+    {"time":null,"text":"5 追赶我们的，到了我们的颈项上；我们疲乏不得歇息。","translation":"5 Our necks are under persecution: we labour, and have no rest."},
+    {"time":null,"text":"6 我们投降埃及人和亚述人，为要得粮吃饱。","translation":"6 We have given the hand to the Egyptians, and to the Assyrians, to be satisfied with bread."},
+    {"time":null,"text":"7 我们列祖犯罪，而今不在了；我们担当他们的罪孽。","translation":"7 Our fathers have sinned, and are not; and we have borne their iniquities."},
+    {"time":null,"text":"8 奴仆辖制我们，无人救我们脱离他们的手。","translation":"8 Servants have ruled over us: there is none that doth deliver us out of their hand."},
+    {"time":null,"text":"9 因为旷野的刀剑，我们冒着险才得粮食。","translation":"9 We gat our bread with the peril of our lives because of the sword of the wilderness."},
+    {"time":null,"text":"10 因饥饿燥热，我们的皮肤就黑如炉。","translation":"10 Our skin was black like an oven because of the terrible famine."},
+    {"time":null,"text":"11 敌人在锡安玷污妇人，在犹大的城邑玷污处女。","translation":"11 They ravished the women in Zion, and the maids in the cities of Judah."},
+    {"time":null,"text":"12 他们吊起首领的手，也不尊敬老人的面。","translation":"12 Princes are hanged up by their hand: the faces of elders were not honoured."},
+    {"time":null,"text":"13 少年人扛磨石，孩童背木柴，都绊跌了。","translation":"13 They took the young men to grind, and the children fell under the wood."},
+    {"time":null,"text":"14 老年人在城门口断绝；少年人不再作乐。","translation":"14 The elders have ceased from the gate, the young men from their musick."},
+    {"time":null,"text":"15 我们心中的快乐止息，跳舞变为悲哀。","translation":"15 The joy of our heart is ceased; our dance is turned into mourning."},
+    {"time":null,"text":"16 冠冕从我们的头上落下；我们犯罪了，我们有祸了！","translation":"16 The crown is fallen from our head: woe unto us, that we have sinned!"},
+    {"time":null,"text":"17 这些事我们心里发昏，我们的眼睛昏花。","translation":"17 For this our heart is faint; for these things our eyes are dim."},
+    {"time":null,"text":"18 锡安山荒凉，野狗行在其上。","translation":"18 Because of the mountain of Zion, which is desolate, the foxes walk upon it."},
+    {"time":null,"text":"19 耶和华啊，你存到永远；你的宝座存到万代。","translation":"19 Thou, O LORD, remainest for ever; thy throne from generation to generation."},
+    {"time":null,"text":"20 你为何永远忘记我们？为何许久离弃我们？","translation":"20 Wherefore dost thou forget us for ever, and forsake us so long time?"},
+    {"time":null,"text":"21 耶和华啊，求你使我们向你回转，我们便得回转。求你复新我们的日子，像古时一样。","translation":"21 Turn thou us unto thee, O LORD, and we shall be turned; renew our days as of old."},
+    {"time":null,"text":"22 你竟全然弃绝我们，向我们大发烈怒？","translation":"22 But thou hast utterly rejected us; thou art very wroth against us."}
+  ]
+});

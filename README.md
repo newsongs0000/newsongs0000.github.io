@@ -1,7 +1,8 @@
 # MP3 Song Player with Lyrics Highlighting
 
 OnePageMP3 is an MP3 song player built with plain HTML and JavaScript. While a song plays, it shows several lines of
-lyrics and highlights the line being sung. A movement can also be a short video, shown in the lyrics area.
+lyrics and highlights the line being sung. A movement can also be a short video, shown in the lyrics area, or text
+only, with no recording, such as the chapters of the Bible (和合本 with the King James Version beside it), read verse by verse.
 
 - **One page, offline.** No server, build step, framework or internet connection is needed: open `index.html` and play.
 - **No dependencies.** It is plain HTML5, CSS Grid and ES6+ JavaScript, using the browser's `<audio>` element (and its
@@ -190,6 +191,11 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     fades in when it starts. All the playback controls, Mute, Max, Prev / Next and auto-advance work as for an MP3. A
     video without lyrics shows no "No lyrics" message. A phone keeps playing an MP3 with the screen off, but may pause a
     video.
+  - **Text only.** A movement with no `audio` or `video` in `work.js` (each chapter of 圣经 Holy Bible) has only its
+    lines, which it reads from the file named by its `timingFile`. With no audio position to follow, its lines are
+    stepped by hand in **either** highlight mode, as in Manual: ↓ / → for the next line, ↑ / ← for the previous one, a
+    swipe, or a click on a line. It starts with no line highlighted; ◀◀ clears the highlight. ▶ and Space do nothing,
+    and there is no picture over the text. Prev / Next go to the chapter before or after, across books.
   - **Movement heading.** The number and title, then the subtitle (e.g. the Bible references) and the voicing.
   - **Lyric lines.** The current line has a gold left border, a tinted background and a larger font. Up to 4 lines
     above and 4 below it use the "above" and "below" colors. Lines further away are faded. The current line is kept
@@ -342,6 +348,9 @@ How Auto mode chooses the current line:
    timed line, no line is highlighted.
 2. If the movement has no times at all, the lines are spread evenly over the length of the audio. This is a rough
    approximation.
+
+A text-only movement (no audio or video, such as a chapter of the Bible) is always stepped as in Manual mode, whichever
+mode is chosen: see **Text only** in [Screen layout](#screen-layout).
 
 Clicking a lyric line (in either mode) jumps the audio to where that line starts: its time if it has one. A line without
 a time is placed evenly between the nearest timed lines before and after it, or the start and end of the audio where
@@ -594,7 +603,9 @@ onePageMp3Work({
       voicing: "合唱",             // lyrics heading, second line (optional)
       voicingTranslation: "Chorus",          // translation column's heading (optional)
       audio: "Chapter1.mp3",      // or, for a movement that is a video, video: "Chapter1.mp4" instead (H.264 + AAC
-                                  // in an MP4 plays in every browser); it is shown in the lyrics area
+                                  // in an MP4 plays in every browser); it is shown in the lyrics area; or, for a
+                                  // text-only movement (no recording), neither, but timingFile: "Chapter1.timing.js",
+                                  // its lyrics file (see Text only in Screen layout)
       thumbnail: "Chapter1.jpg",  // optional (defaults to the work's): leave it out when every movement has the same
       background: "Chapter1-bg.jpg",  // optional: the movement's picture (defaults to the thumbnail)
       backgroundTitle: "Jesus Preaching from a Boat on Lake Tiberias",  // the picture's caption: title (optional)
@@ -644,7 +655,8 @@ onePageMp3Timing({
 ```
 
 `"audio"` is the MP3's name, relative to the `.timing.js` file beside it. It is for information only: the app finds
-the `.timing.js` file from the movement's `audio` in `work.js`.
+the `.timing.js` file from the movement's `audio` in `work.js` (or its `video`; a text-only movement names the file
+itself with `timingFile`, and its `.timing.js` file has no `"audio"`).
 
 > **The three ids must match exactly.** `"composer"`, `"work"` and `"movement"` must equal the `id` in `artist.js`,
 > the `id` in `work.js` and the movement's `id`. If any of them differs, the app ignores the file, shows **no
@@ -661,7 +673,7 @@ on), and the rest of the app keeps working.
 | File | Wrapper call | Holds | Loaded |
 |---|---|---|---|
 | `assets/<Artist>/artist.js` | `onePageMp3Artist({...})` | Artist: id, name, nameSort, bio, thumbnail, thumbnailTitle, thumbnailPainter, workFiles | At startup, from `APP_DATA.artistFiles` |
-| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, movements (each with its `audio`, or its `video`) | At startup, from the artist's `workFiles` |
+| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, movements (each with its `audio`, or its `video`, or, text only, its `timingFile`) | At startup, from the artist's `workFiles` |
 | `<mp3 name>.timing.js` | `onePageMp3Timing({...})` | The movement's lyrics, one `{time, text, translation}` per line (`translation` optional) | When the movement is first selected |
 
 Each file contains one call to a function that `app.js` defines, so it can be loaded with a `<script>` tag. This works
@@ -678,6 +690,15 @@ index1.html                same page with the audio always silent (the Mute box 
 common.css                 all styles; color variables at the top
 app.js                     all behavior; APP_DATA.artistFiles at the top
 assets/
+  Bible/                   圣经 Holy Bible — 66 books (works) in canonical order, 1,189 chapters (movements), text only:
+    artist.js              no recordings and no pictures. Each verse is a line: the Chinese Union Version (和合本,
+                           1919; new punctuation, simplified script) with the King James Version (1769 text) as its
+                           translation, both from eBible.org's USFM files, marked public domain
+    01-Genesis/ … 66-Revelation/
+      work.js              the book: one movement per chapter (Psalms: 第一篇 / Psalm 1, with 诗篇卷一–五 as subtitles)
+      Chapter1..N.timing.js  one line per verse, untimed; a psalm's title is a line of its own; Song of Songs keeps the
+                           CUV's speakers (〔新娘〕); a KJV verse the CUV gives only in a footnote (e.g. Matthew 18:11)
+                           is shown as （有古卷加：…）. All generated by scripts/bible/make-bible.py
   AnlunHuang/              黄安伦 — Chinese Requiem (安魂曲, Op. 63), 8 movements
     artist.js
     HuangAnlun.jpg         the artist's picture (portrait of the composer)

@@ -1,0 +1,15 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "psalms",
+  "movement": "ch100",
+  "lines": [
+    {"time":null,"text":"称谢诗。","translation":"A Psalm of praise."},
+    {"time":null,"text":"1 普天下当向耶和华欢呼！","translation":"1 Make a joyful noise unto the LORD, all ye lands."},
+    {"time":null,"text":"2 你们当乐意事奉耶和华，当来向他歌唱！","translation":"2 Serve the LORD with gladness: come before his presence with singing."},
+    {"time":null,"text":"3 你们当晓得耶和华是　神！我们是他造的，也是属他的；我们是他的民，也是他草场的羊。","translation":"3 Know ye that the LORD he is God: it is he that hath made us, and not we ourselves; we are his people, and the sheep of his pasture."},
+    {"time":null,"text":"4 当称谢进入他的门；当赞美进入他的院。当感谢他，称颂他的名！","translation":"4 Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."},
+    {"time":null,"text":"5 因为耶和华本为善。他的慈爱存到永远；他的信实直到万代。","translation":"5 For the LORD is good; his mercy is everlasting; and his truth endureth to all generations."}
+  ]
+});

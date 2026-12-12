@@ -1,0 +1,30 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "isaiah",
+  "movement": "ch9",
+  "lines": [
+    {"time":null,"text":"1 但那受过痛苦的必不再见幽暗。从前　神使西布伦地和拿弗他利地被藐视，末后却使这沿海的路，约旦河外，外邦人的加利利地得着荣耀。","translation":"1 Nevertheless the dimness shall not be such as was in her vexation, when at the first he lightly afflicted the land of Zebulun and the land of Naphtali, and afterward did more grievously afflict her by the way of the sea, beyond Jordan, in Galilee of the nations."},
+    {"time":null,"text":"2 在黑暗中行走的百姓看见了大光；住在死荫之地的人有光照耀他们。","translation":"2 The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."},
+    {"time":null,"text":"3 你使这国民繁多，加增他们的喜乐；他们在你面前欢喜，好像收割的欢喜，像人分掳物那样的快乐。","translation":"3 Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil."},
+    {"time":null,"text":"4 因为他们所负的重轭和肩头上的杖，并欺压他们人的棍，你都已经折断，好像在米甸的日子一样。","translation":"4 For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian."},
+    {"time":null,"text":"5 战士在乱杀之间所穿戴的盔甲，并那滚在血中的衣服，都必作为可烧的，当作火柴。","translation":"5 For every battle of the warrior is with confused noise, and garments rolled in blood; but this shall be with burning and fuel of fire."},
+    {"time":null,"text":"6 因有一婴孩为我们而生；有一子赐给我们。政权必担在他的肩头上；他名称为「奇妙策士、全能的　神、永在的父、和平的君」。","translation":"6 For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."},
+    {"time":null,"text":"7 他的政权与平安必加增无穷。他必在大卫的宝座上治理他的国，以公平公义使国坚定稳固，从今直到永远。万军之耶和华的热心必成就这事。","translation":"7 Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the LORD of hosts will perform this."},
+    {"time":null,"text":"8 主使一言入于雅各家，落于以色列家。","translation":"8 The Lord sent a word into Jacob, and it hath lighted upon Israel."},
+    {"time":null,"text":"9 这众百姓，就是以法莲和撒马利亚的居民，都要知道；他们凭骄傲自大的心说：","translation":"9 And all the people shall know, even Ephraim and the inhabitant of Samaria, that say in the pride and stoutness of heart,"},
+    {"time":null,"text":"10 砖墙塌了，我们却要凿石头建筑；桑树砍了，我们却要换香柏树。","translation":"10 The bricks are fallen down, but we will build with hewn stones: the sycomores are cut down, but we will change them into cedars."},
+    {"time":null,"text":"11 因此，耶和华要高举利汛的敌人来攻击以色列，并要激动以色列的仇敌。","translation":"11 Therefore the LORD shall set up the adversaries of Rezin against him, and join his enemies together;"},
+    {"time":null,"text":"12 东有亚兰人，西有非利士人；他们张口要吞吃以色列。虽然如此，耶和华的怒气还未转消；他的手仍伸不缩。","translation":"12 The Syrians before, and the Philistines behind; and they shall devour Israel with open mouth. For all this his anger is not turned away, but his hand is stretched out still."},
+    {"time":null,"text":"13 这百姓还没有归向击打他们的主，也没有寻求万军之耶和华。","translation":"13 For the people turneth not unto him that smiteth them, neither do they seek the LORD of hosts."},
+    {"time":null,"text":"14 因此，耶和华一日之间必从以色列中剪除头与尾，棕枝与芦苇—","translation":"14 Therefore the LORD will cut off from Israel head and tail, branch and rush, in one day."},
+    {"time":null,"text":"15 长老和尊贵人就是头，以谎言教人的先知就是尾。","translation":"15 The ancient and honourable, he is the head; and the prophet that teacheth lies, he is the tail."},
+    {"time":null,"text":"16 因为，引导这百姓的使他们走错了路；被引导的都必败亡。","translation":"16 For the leaders of this people cause them to err; and they that are led of them are destroyed."},
+    {"time":null,"text":"17 所以，主必不喜悦他们的少年人，也不怜恤他们的孤儿寡妇；因为，各人是亵渎的，是行恶的，并且各人的口都说愚妄的话。虽然如此，耶和华的怒气还未转消；他的手仍伸不缩。","translation":"17 Therefore the Lord shall have no joy in their young men, neither shall have mercy on their fatherless and widows: for every one is an hypocrite and an evildoer, and every mouth speaketh folly. For all this his anger is not turned away, but his hand is stretched out still."},
+    {"time":null,"text":"18 邪恶像火焚烧，烧灭荆棘和蒺藜，在稠密的树林中着起来，就成为烟柱，旋转上腾。","translation":"18 For wickedness burneth as the fire: it shall devour the briers and thorns, and shall kindle in the thickets of the forest, and they shall mount up like the lifting up of smoke."},
+    {"time":null,"text":"19 因万军之耶和华的烈怒，地都烧遍；百姓成为火柴；无人怜爱弟兄。","translation":"19 Through the wrath of the LORD of hosts is the land darkened, and the people shall be as the fuel of the fire: no man shall spare his brother."},
+    {"time":null,"text":"20 有人右边抢夺，仍受饥饿，左边吞吃，仍不饱足；各人吃自己膀臂上的肉。","translation":"20 And he shall snatch on the right hand, and be hungry; and he shall eat on the left hand, and they shall not be satisfied: they shall eat every man the flesh of his own arm:"},
+    {"time":null,"text":"21 玛拿西吞吃以法莲；以法莲吞吃玛拿西，又一同攻击犹大。虽然如此，耶和华的怒气还未转消；他的手仍伸不缩。","translation":"21 Manasseh, Ephraim; and Ephraim, Manasseh: and they together shall be against Judah. For all this his anger is not turned away, but his hand is stretched out still."}
+  ]
+});

@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "2-chronicles",
+  "movement": "ch4",
+  "lines": [
+    {"time":null,"text":"1 他又制造一座铜坛，长二十肘，宽二十肘，高十肘；","translation":"1 Moreover he made an altar of brass, twenty cubits the length thereof, and twenty cubits the breadth thereof, and ten cubits the height thereof."},
+    {"time":null,"text":"2 又铸一个铜海，样式是圆的，高五肘，径十肘，围三十肘；","translation":"2 Also he made a molten sea of ten cubits from brim to brim, round in compass, and five cubits the height thereof; and a line of thirty cubits did compass it round about."},
+    {"time":null,"text":"3 海周围有野瓜的样式，每肘十瓜，共有两行，是铸海的时候铸上的；","translation":"3 And under it was the similitude of oxen, which did compass it round about: ten in a cubit, compassing the sea round about. Two rows of oxen were cast, when it was cast."},
+    {"time":null,"text":"4 有十二只铜牛驮海：三只向北，三只向西，三只向南，三只向东；海在牛上，牛尾向内；","translation":"4 It stood upon twelve oxen, three looking toward the north, and three looking toward the west, and three looking toward the south, and three looking toward the east: and the sea was set above upon them, and all their hinder parts were inward."},
+    {"time":null,"text":"5 海厚一掌，边如杯边，又如百合花，可容三千罢特；","translation":"5 And the thickness of it was an handbreadth, and the brim of it like the work of the brim of a cup, with flowers of lilies; and it received and held three thousand baths."},
+    {"time":null,"text":"6 又制造十个盆：五个放在右边，五个放在左边，献燔祭所用之物都洗在其内；但海是为祭司沐浴的。","translation":"6 He made also ten lavers, and put five on the right hand, and five on the left, to wash in them: such things as they offered for the burnt offering they washed in them; but the sea was for the priests to wash in."},
+    {"time":null,"text":"7 他又照所定的样式造十个金灯台放在殿里：五个在右边，五个在左边；","translation":"7 And he made ten candlesticks of gold according to their form, and set them in the temple, five on the right hand, and five on the left."},
+    {"time":null,"text":"8 又造十张桌子放在殿里：五张在右边，五张在左边；又造一百个金碗；","translation":"8 He made also ten tables, and placed them in the temple, five on the right side, and five on the left. And he made an hundred basons of gold."},
+    {"time":null,"text":"9 又建立祭司院和大院，并院门，用铜包裹门扇；","translation":"9 Furthermore he made the court of the priests, and the great court, and doors for the court, and overlaid the doors of them with brass."},
+    {"time":null,"text":"10 将海安在殿门的右边，就是南边。","translation":"10 And he set the sea on the right side of the east end, over against the south."},
+    {"time":null,"text":"11 户兰又造了盆、铲、碗。这样，他为所罗门王做完了　神殿的工。","translation":"11 And Huram made the pots, and the shovels, and the basons. And Huram finished the work that he was to make for king Solomon for the house of God;"},
+    {"time":null,"text":"12 所造的就是：两根柱子和柱上两个如球的顶，并两个盖柱顶的网子","translation":"12 To wit, the two pillars, and the pommels, and the chapiters which were on the top of the two pillars, and the two wreaths to cover the two pommels of the chapiters which were on the top of the pillars;"},
+    {"time":null,"text":"13 和四百石榴，安在两个网子上（每网两行盖着两个柱上如球的顶）。","translation":"13 And four hundred pomegranates on the two wreaths; two rows of pomegranates on each wreath, to cover the two pommels of the chapiters which were upon the pillars."},
+    {"time":null,"text":"14 盆座和其上的盆，","translation":"14 He made also bases, and lavers made he upon the bases;"},
+    {"time":null,"text":"15 海和海下的十二只牛，","translation":"15 One sea, and twelve oxen under it."},
+    {"time":null,"text":"16 盆、铲子、肉锸子，与耶和华殿里的一切器皿，都是巧匠户兰用光亮的铜为所罗门王造成的，","translation":"16 The pots also, and the shovels, and the fleshhooks, and all their instruments, did Huram his father make to king Solomon for the house of the LORD of bright brass."},
+    {"time":null,"text":"17 是在约旦平原疏割和撒利但中间借胶泥铸成的。","translation":"17 In the plain of Jordan did the king cast them, in the clay ground between Succoth and Zeredathah."},
+    {"time":null,"text":"18 所罗门制造的这一切甚多，铜的轻重无法可查。","translation":"18 Thus Solomon made all these vessels in great abundance: for the weight of the brass could not be found out."},
+    {"time":null,"text":"19 所罗门又造　神殿里的金坛和陈设饼的桌子，","translation":"19 And Solomon made all the vessels that were for the house of God, the golden altar also, and the tables whereon the shewbread was set;"},
+    {"time":null,"text":"20 并精金的灯台和灯盏，可以照例点在内殿前。","translation":"20 Moreover the candlesticks with their lamps, that they should burn after the manner before the oracle, of pure gold;"},
+    {"time":null,"text":"21 灯台上的花和灯盏，并蜡剪都是金的，且是纯金的；","translation":"21 And the flowers, and the lamps, and the tongs, made he of gold, and that perfect gold;"},
+    {"time":null,"text":"22 又用精金制造镊子、盘子、调羹、火鼎。至于殿门和至圣所的门扇，并殿的门扇，都是金子妆饰的。","translation":"22 And the snuffers, and the basons, and the spoons, and the censers, of pure gold: and the entry of the house, the inner doors thereof for the most holy place, and the doors of the house of the temple, were of gold."}
+  ]
+});

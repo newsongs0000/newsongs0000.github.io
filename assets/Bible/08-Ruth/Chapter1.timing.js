@@ -1,0 +1,31 @@
+onePageMp3Timing({
+  "format": "onepagemp3-lyrics-timing",
+  "version": 1,
+  "composer": "bible",
+  "work": "ruth",
+  "movement": "ch1",
+  "lines": [
+    {"time":null,"text":"1 当士师秉政的时候，国中遭遇饥荒。在犹大的伯利恒，有一个人带着妻子和两个儿子往摩押地去寄居。","translation":"1 Now it came to pass in the days when the judges ruled, that there was a famine in the land. And a certain man of Beth-lehem-judah went to sojourn in the country of Moab, he, and his wife, and his two sons."},
+    {"time":null,"text":"2 这人名叫以利米勒，他的妻名叫拿俄米；他两个儿子，一个名叫玛伦，一个名叫基连，都是犹大伯利恒的以法他人。他们到了摩押地，就住在那里。","translation":"2 And the name of the man was Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Beth-lehem-judah. And they came into the country of Moab, and continued there."},
+    {"time":null,"text":"3 后来拿俄米的丈夫以利米勒死了，剩下妇人和她两个儿子。","translation":"3 And Elimelech Naomi’s husband died; and she was left, and her two sons."},
+    {"time":null,"text":"4 这两个儿子娶了摩押女子为妻，一个名叫俄珥巴，一个名叫路得，在那里住了约有十年。","translation":"4 And they took them wives of the women of Moab; the name of the one was Orpah, and the name of the other Ruth: and they dwelled there about ten years."},
+    {"time":null,"text":"5 玛伦和基连二人也死了，剩下拿俄米，没有丈夫，也没有儿子。","translation":"5 And Mahlon and Chilion died also both of them; and the woman was left of her two sons and her husband."},
+    {"time":null,"text":"6 她就与两个儿妇起身，要从摩押地归回；因为她在摩押地听见耶和华眷顾自己的百姓，赐粮食与他们。","translation":"6 Then she arose with her daughters in law, that she might return from the country of Moab: for she had heard in the country of Moab how that the LORD had visited his people in giving them bread."},
+    {"time":null,"text":"7 于是她和两个儿妇起行离开所住的地方，要回犹大地去。","translation":"7 Wherefore she went forth out of the place where she was, and her two daughters in law with her; and they went on the way to return unto the land of Judah."},
+    {"time":null,"text":"8 拿俄米对两个儿妇说：「你们各人回娘家去吧。愿耶和华恩待你们，像你们恩待已死的人与我一样！","translation":"8 And Naomi said unto her two daughters in law, Go, return each to her mother’s house: the LORD deal kindly with you, as ye have dealt with the dead, and with me."},
+    {"time":null,"text":"9 愿耶和华使你们各在新夫家中得平安！」于是拿俄米与她们亲嘴。她们就放声而哭，","translation":"9 The LORD grant you that ye may find rest, each of you in the house of her husband. Then she kissed them; and they lifted up their voice, and wept."},
+    {"time":null,"text":"10 说：「不然，我们必与你一同回你本国去。」","translation":"10 And they said unto her, Surely we will return with thee unto thy people."},
+    {"time":null,"text":"11 拿俄米说：「我女儿们哪，回去吧！为何要跟我去呢？我还能生子作你们的丈夫吗？","translation":"11 And Naomi said, Turn again, my daughters: why will ye go with me? are there yet any more sons in my womb, that they may be your husbands?"},
+    {"time":null,"text":"12 我女儿们哪，回去吧！我年纪老迈，不能再有丈夫；即或说，我还有指望，今夜有丈夫可以生子，","translation":"12 Turn again, my daughters, go your way; for I am too old to have an husband. If I should say, I have hope, if I should have an husband also to night, and should also bear sons;"},
+    {"time":null,"text":"13 你们岂能等着他们长大呢？你们岂能等着他们不嫁别人呢？我女儿们哪，不要这样。我为你们的缘故甚是愁苦，因为耶和华伸手攻击我。」","translation":"13 Would ye tarry for them till they were grown? would ye stay for them from having husbands? nay, my daughters; for it grieveth me much for your sakes that the hand of the LORD is gone out against me."},
+    {"time":null,"text":"14 两个儿妇又放声而哭，俄珥巴与婆婆亲嘴而别，只是路得舍不得拿俄米。","translation":"14 And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her."},
+    {"time":null,"text":"15 拿俄米说：「看哪，你嫂子已经回她本国和她所拜的神那里去了，你也跟着你嫂子回去吧！」","translation":"15 And she said, Behold, thy sister in law is gone back unto her people, and unto her gods: return thou after thy sister in law."},
+    {"time":null,"text":"16 路得说：「不要催我回去不跟随你。你往哪里去，我也往那里去；你在哪里住宿，我也在那里住宿；你的国就是我的国，你的　神就是我的　神。","translation":"16 And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God:"},
+    {"time":null,"text":"17 你在哪里死，我也在那里死，也葬在那里。除非死能使你我相离！不然，愿耶和华重重地降罚与我。」","translation":"17 Where thou diest, will I die, and there will I be buried: the LORD do so to me, and more also, if ought but death part thee and me."},
+    {"time":null,"text":"18 拿俄米见路得定意要跟随自己去，就不再劝她了。","translation":"18 When she saw that she was stedfastly minded to go with her, then she left speaking unto her."},
+    {"time":null,"text":"19 于是二人同行，来到伯利恒。她们到了伯利恒，合城的人就都惊讶。妇女们说：「这是拿俄米吗？」","translation":"19 So they two went until they came to Beth-lehem. And it came to pass, when they were come to Beth-lehem, that all the city was moved about them, and they said, Is this Naomi?"},
+    {"time":null,"text":"20 拿俄米对她们说：「不要叫我拿俄米，要叫我玛拉，因为全能者使我受了大苦。","translation":"20 And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me."},
+    {"time":null,"text":"21 我满满地出去，耶和华使我空空地回来。耶和华降祸与我；全能者使我受苦。既是这样，你们为何还叫我拿俄米呢？」","translation":"21 I went out full, and the LORD hath brought me home again empty: why then call ye me Naomi, seeing the LORD hath testified against me, and the Almighty hath afflicted me?"},
+    {"time":null,"text":"22 拿俄米和她儿妇摩押女子路得，从摩押地回来到伯利恒，正是动手割大麦的时候。","translation":"22 So Naomi returned, and Ruth the Moabitess, her daughter in law, with her, which returned out of the country of Moab: and they came to Beth-lehem in the beginning of barley harvest."}
+  ]
+});
