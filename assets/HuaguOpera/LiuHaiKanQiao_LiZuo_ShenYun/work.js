@@ -3,7 +3,7 @@ onePageMp3Work({
   id: "liu-hai-kan-qiao-li-zuo",
   title: "刘海砍樵（李左、申云）",
   titleTranslation: "Liu Hai Cuts Firewoods (Li Zuo, Shen Yun)",
-  titleSort: "Liu Hai Kan Qiao (Li Zuo, Shen Yun)",  // sorts after the other recording of the play
+  titleSort: "1Liu Hai Kan Qiao (Li Zuo, Shen Yun)",  // sorts after the other recording of the play
   language: "zh",
   translationLanguage: "en",
   thumbnail: "../LiuHaiKanQiao/work.jpg",  // the same picture as the other recording (Liu Haichan, Yuan dynasty;

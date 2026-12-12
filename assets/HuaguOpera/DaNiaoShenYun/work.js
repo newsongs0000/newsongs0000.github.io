@@ -3,7 +3,7 @@ onePageMp3Work({
   id: "da-niao-shen-yun",
   title: "打鸟（申云）",
   titleTranslation: "Bird Hunting (Shen Yun)",
-  titleSort: "Da Niao (Shen Yun)",
+  titleSort: "3Da Niao (Shen Yun)",
   language: "zh",
   translationLanguage: "en",
   thumbnail: "work.jpg",  // shown when the work is selected (Ju Lian's Peony and Butterflies; see backgrounds.md)

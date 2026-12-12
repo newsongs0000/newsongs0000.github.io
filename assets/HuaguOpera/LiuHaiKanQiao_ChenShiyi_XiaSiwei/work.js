@@ -3,7 +3,7 @@ onePageMp3Work({
   id: "liu-hai-kan-qiao",
   title: "刘海砍樵（陈适宜、夏思娓）",
   titleTranslation: "Liu Hai Cuts Firewoods (Chen Shiyi, Xia Siwei)",
-  titleSort: "Liu Hai Kan Qiao (Chen Shiyi, Xia Siwei)",  // sorts before the other recording (Li Zuo, Shen Yun)
+  titleSort: "2Liu Hai Kan Qiao (Chen Shiyi, Xia Siwei)",  // sorts before the other recording (Li Zuo, Shen Yun)
   language: "zh",
   translationLanguage: "en",
   thumbnail: "work.jpg",  // shown when the work is selected (the Yuan-dynasty painting of the immortal Liu Haichan,
