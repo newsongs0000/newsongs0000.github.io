@@ -4,7 +4,7 @@
 onePageMp3Artist({
   id: "bible",
   name: "圣经 Holy Bible",
-  nameSort: "Holy Bible",
+  nameSort: "2Holy Bible",
   bio: "圣经：旧约39卷，新约27卷，共1189章。中文为和合本（1919年；新标点，简体），英文对照为英王钦定本（King James Version，1769年牛津标准本），两者均取自 eBible.org，标为公有领域。每节一行，节号在前；诗篇的标题单独一行。和合本省略而只在脚注中注明“有古卷加”的经节，以括号列出。没有录音：用 ↓ / ↑ 键、轻扫或点击逐节显示。\nThe Holy Bible: 39 books of the Old Testament and 27 of the New, 1,189 chapters. Chinese: the Chinese Union Version (1919; new punctuation, simplified script); English: the King James Version (1769 Oxford standard text); both from eBible.org, marked public domain. One verse per line, with its number; a psalm's title is a line of its own. Verses the CUV leaves out and gives only in a footnote (\"some ancient manuscripts add\") are shown in parentheses. No recordings: step through the verses with ↓ / ↑, a swipe or a click.",
   workFiles: [
     "01-Genesis/work.js",

@@ -1,8 +1,8 @@
 /* Artist data for OnePageMP3: loaded by app.js from APP_DATA.artistFiles */
 onePageMp3Artist({
   id: "anlun-huang",
-  name: "Huang, An-Lun 黄安伦",
-  nameSort: "Huang, An-Lun",
+  name: "黄安伦 Huang, An-Lun",
+  nameSort: "3Huang, An-Lun",
   bio: "黄安伦（1949–），加拿大华人作曲家。",
   thumbnail: "HuangAnlun.jpg",  // shown when the artist is selected
   thumbnailTitle: "An-lun Huang 黄安伦: Piano Music (Toccata Classics album cover)",  // the picture's caption
