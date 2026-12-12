@@ -392,6 +392,11 @@ field.
 
 Add parameters to the page URL. Colors are any CSS color, and `#` must be written as `%23`.
 
+The app rewrites the URL as you change the view options (the mode, Show, Mute, font size, divider, panels,
+background, image set and repeat), so reloading or sharing the link keeps them. It writes only the options that differ
+from their default and removes the others, so a page with every option at its default has just the selection in its
+URL, e.g. `index.html?movement=bible/psalms/ch23`.
+
 | Parameter | Sets | Default |
 |---|---|---|
 | `above-color` | Text color of the lines above the current line | `#7f94b0` |

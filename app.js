@@ -412,12 +412,31 @@ function setArtistInUrl(composer) {
     [MOVEMENT_PARAM]: null, [TIME_PARAM]: null });
 }
 
-// Set the URL parameters (null removes one), keeping the others and adding no history
-// entry
+// The default of each view option (see VIEW OPTIONS IN URL): a parameter with its default value is left
+// out of the URL, as a missing one gives the default. Keep in step with the code that reads each one
+// (font: DEFAULT_PCT in LYRICS FONT SIZE; chinese-width: DEFAULT_CHINESE_WIDTH)
+const URL_DEFAULTS = {
+  'highlight-mode': 'auto',
+  mute:             '0',
+  show:             'both',
+  font:             '80',
+  'chinese-width':  '45',
+  songs:            'open',
+  timing:           'collapsed',
+  'view-options':   'collapsed',
+  info:             'open',
+  bg:               'graphics',
+  pictures:         '1',
+  repeat:           'off',
+  'repeat-order':   'sort'
+};
+
+// Set the URL parameters (null, or a default value, removes one), keeping the others and adding no
+// history entry
 function rewriteUrlParams(values) {
   const params = new URLSearchParams(location.search);
   Object.entries(values).forEach(([name, value]) => {
-    if (value == null) params.delete(name);
+    if (value == null || String(value) === URL_DEFAULTS[name]) params.delete(name);
     else params.set(name, value);
   });
   if (params.has(TIME_PARAM)) {  // the position, which changes most often, goes last
@@ -427,7 +446,7 @@ function rewriteUrlParams(values) {
   }
   const search = params.toString().replace(/%2F/g, '/');  // keep the movement key readable
   try {
-    history.replaceState(history.state, '', `?${search}${location.hash}`);
+    history.replaceState(history.state, '', `${search ? `?${search}` : location.pathname}${location.hash}`);
   } catch (err) {
     console.warn('Cannot rewrite the URL:', err.message);
   }
@@ -478,9 +497,9 @@ function updateTimeInUrl() {
 
 /* ================================================================
    VIEW OPTIONS IN URL
-   The view options are kept in URL parameters, always written in full, so
-   reloading or sharing the link restores them (a missing or invalid value
-   gives the default):
+   The view options are kept in URL parameters, so reloading or sharing the
+   link restores them. Only a value other than the default is written (see
+   URL_DEFAULTS): a missing or invalid value gives the default:
      highlight-mode  auto | manual                 (default auto; see LYRICS HIGHLIGHT MODE)
      mute            1 | 0                         (default 0, unmuted; ignored on a mobile device; see MUTE)
      show            original | translation | both (default both; see LYRICS SHOWN)
