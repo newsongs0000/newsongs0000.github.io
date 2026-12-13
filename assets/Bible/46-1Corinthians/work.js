@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "46 1 Corinthians",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第7卷 · 保罗书信 · 共16章\nThe First Epistle of Paul the Apostle to the Corinthians\nNew Testament, book 7 · Pauline Epistles · 16 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

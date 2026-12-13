@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "31 Obadiah",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "旧约第31卷 · 小先知书 · 共1章\nObadiah\nOld Testament, book 31 · Minor Prophets · 1 chapter",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" }

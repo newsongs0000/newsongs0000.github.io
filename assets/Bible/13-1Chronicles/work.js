@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "13 1 Chronicles",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第13卷 · 历史书 · 共29章\nThe First Book of the Chronicles\nOld Testament, book 13 · History · 29 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

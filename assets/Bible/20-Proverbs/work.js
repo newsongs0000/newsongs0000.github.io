@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "20 Proverbs",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第20卷 · 诗歌智慧书 · 共31章\nThe Proverbs\nOld Testament, book 20 · Poetry and Wisdom · 31 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

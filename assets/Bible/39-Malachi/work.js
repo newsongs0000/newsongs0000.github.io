@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "39 Malachi",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "旧约第39卷 · 小先知书 · 共4章\nMalachi\nOld Testament, book 39 · Minor Prophets · 4 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

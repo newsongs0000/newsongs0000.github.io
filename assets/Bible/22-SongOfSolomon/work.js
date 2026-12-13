@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "22 Song of Solomon",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第22卷 · 诗歌智慧书 · 共8章\nThe Song of Solomon\nOld Testament, book 22 · Poetry and Wisdom · 8 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

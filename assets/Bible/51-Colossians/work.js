@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "51 Colossians",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第12卷 · 保罗书信 · 共4章\nThe Epistle of Paul the Apostle to the Colossians\nNew Testament, book 12 · Pauline Epistles · 4 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

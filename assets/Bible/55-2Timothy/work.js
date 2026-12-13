@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "55 2 Timothy",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第16卷 · 保罗书信 · 共4章\nThe Second Epistle of Paul the Apostle to Timothy\nNew Testament, book 16 · Pauline Epistles · 4 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

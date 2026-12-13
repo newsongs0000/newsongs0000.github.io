@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "40 Matthew",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第1卷 · 福音书 · 共28章\nThe Gospel According to St. Matthew\nNew Testament, book 1 · Gospels · 28 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

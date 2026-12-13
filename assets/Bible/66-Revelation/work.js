@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "66 Revelation",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第27卷 · 预言书 · 共22章\nThe Revelation of St. John the Divine\nNew Testament, book 27 · Prophecy · 22 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

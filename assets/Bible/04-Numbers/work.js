@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "04 Numbers",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第4卷 · 律法书 · 共36章\nThe Fourth Book of Moses, called Numbers\nOld Testament, book 4 · The Law · 36 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

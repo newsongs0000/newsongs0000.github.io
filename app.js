@@ -9,7 +9,8 @@
    artist.works = [work, ...] once loaded.
    A movement's lyrics are not here: they are read from the .timing.js
    file next to its audio (see LYRICS TIMING), and become
-   movement.lyrics = [{ text, translation }] once loaded.
+   movement.lyrics = [{ text, translation, translation2 }] once loaded
+   (translation2: a second translation, see TRANSLATION VERSIONS).
    If any line has a translation, the lyrics panel shows two columns:
    each line's original text beside its translation, highlighted together
    (see BILINGUAL LYRICS DIVIDER), unless the Original or Translation
@@ -313,8 +314,9 @@ function collapseOpenSiblings(folderEl, headerEl) {
 
 // On page load: select the movement named in the URL (see MOVEMENT IN URL), at the
 // position in the URL (see POSITION IN URL), else the work named in the URL, else the
-// artist named in the URL, else the first movement of the first artist's first work in
-// the tree (skipping any without one), opening their folders to show it
+// artist named in the URL, opening their folders to show it. With none of them nothing
+// is selected: the page asks to pick a song in SONGS, and ▶ or Next starts the first
+// movement in the tree (see firstTreeMovement, playSelection and navNeighbors)
 function selectInitialItem() {
   const fromUrl = movementFromUrl();
   const workEntry = fromUrl ? null : workFromUrl();
@@ -323,17 +325,18 @@ function selectInitialItem() {
     loadWork(workEntry.composer, workEntry.work);
   } else if (artist) {
     loadArtist(artist);
+  } else if (fromUrl) {
+    loadMovement(fromUrl.composer, fromUrl.work, fromUrl.data);
+    startAtTimeFromUrl();
   } else {
-    const entry = fromUrl ?? firstTreeMovement();
-    if (!entry) return;
-    loadMovement(entry.composer, entry.work, entry.data);
-    if (fromUrl) startAtTimeFromUrl();
+    return;
   }
   const el = document.querySelector('.tree-movement.active, .tree-work-header.active, .tree-composer-header.active');
   el?.closest('.tree-work')?.classList.add('open');
   el?.closest('.tree-composer').classList.add('open');
 }
 
+// The first movement of the first artist's first work in the tree (skipping any without one)
 function firstTreeMovement() {
   for (const composer of sortedArtists()) {
     for (const work of sortedWorks(composer)) {
@@ -421,10 +424,11 @@ const URL_DEFAULTS = {
   show:             'both',
   font:             '80',
   'chinese-width':  '45',
-  songs:            'open',
+  songs:            'collapsed',
   timing:           'collapsed',
   'view-options':   'collapsed',
   info:             'open',
+  translation:      '1',
   bg:               'graphics',
   pictures:         '1',
   repeat:           'off',
@@ -506,7 +510,7 @@ function updateTimeInUrl() {
      font            lyrics font size in percent, 10-250 (default 80; see LYRICS FONT SIZE)
      chinese-width   the Chinese lyrics column's percent of the width, 20-80 (default 45;
                      see BILINGUAL LYRICS DIVIDER)
-     songs           open | collapsed, the Songs panel with the tree (default open; see
+     songs           open | collapsed, the Songs panel with the tree (default collapsed; see
                      setTreePanelOpen)
      timing          open | collapsed, the Lyrics Timing panel (default collapsed; see
                      setTimingPanelOpen)
@@ -515,6 +519,7 @@ function updateTimeInUrl() {
      info            open | collapsed, the info pane under the lyrics (default open; on a mobile
                      device in landscape it starts collapsed whatever this says; see
                      setInfoPaneOpen and mobileLandscape)
+     translation     1 | 2, which translation a work with two shows (default 1; see TRANSLATION VERSIONS)
      bg              none | graphics | image, the lyrics background (default graphics; see BACKGROUND)
      pictures        1 | 2, which version of the movements' pictures the image background shows
                      (default 1; see PICTURE VERSIONS)
@@ -722,12 +727,13 @@ function markActiveTreeNode() {
   });
 }
 
-// A selected artist (see SELECT ARTIST): its name and bio
+// A selected artist (see SELECT ARTIST): its name, bio and links
 function updateArtistInfoPane(composer) {
   document.getElementById('info-composer').textContent = composer.name;
   document.getElementById('info-work').textContent = '';
   document.getElementById('info-dates').textContent = '';
   document.getElementById('info-description').textContent = composer.bio || '';
+  updateInfoLinks(composer, null);
 }
 
 function updateInfoPane(composer, work) {
@@ -737,6 +743,56 @@ function updateInfoPane(composer, work) {
   document.getElementById('info-dates').textContent =
     work.premiered ? `Premiere: ${work.premiered}` : '';
   document.getElementById('info-description').textContent = work.description || '';
+  updateInfoLinks(composer, work);
+}
+
+// The info pane's links, beside the titles (on a phone right below the artist's name): the links of the selected
+// work (its own, else its artist's) or artist (work null), from links in work.js or artist.js
+// ([{ text, title, url, version }]), under their linksLabel, a line each, indented and separated by ";"; each opens in a new tab, its title (and URL) as its tooltip. A link with a
+// version names a translation (see TRANSLATION VERSIONS) and says whether it is the one selected (shown), the other
+// one available, or not in this work (not among its translationVersions), e.g. the Bible's
+//   English:
+//     OEB ↗ (selected);
+//     KJV ↗ (available)
+// and, in a book the OEB does not have, OEB ↗ (not in this book); KJV ↗ (selected). For a selected artist they are
+// marked by the translations of its first work that has two. Updated when the choice changes (setTranslationVersion)
+function updateInfoLinks(composer, work) {
+  const { links = [], linksLabel = '' } = work?.links?.length ? work : composer;
+  const versions = (work ?? composer.works?.find(w => w.translationVersions?.length > 1))?.translationVersions ?? [];
+  const selected = versions[versions.length > 1 && translationVersion === '2' ? 1 : 0];
+  const items = links.filter(l => l?.url).map(l => {
+    const item = document.createElement('span');
+    item.className = 'info-link';
+    const a = document.createElement('a');
+    a.href = l.url;
+    a.textContent = l.text || l.url;
+    a.title = l.title ? `${l.title}\n${l.url}` : l.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    item.append(a);
+    if (l.version && versions.length) {
+      const state = document.createElement('span');
+      state.className = 'link-state';
+      if (l.version === selected) {
+        state.classList.add('selected');
+        state.textContent = '(selected)';
+        state.title = 'The translation shown';
+      } else if (versions.includes(l.version)) {
+        state.textContent = '(available)';
+        state.title = 'Pick it with the Bible English ver buttons in VIEW OPTIONS';
+      } else {
+        state.classList.add('missing');
+        state.textContent = work ? '(not in this book)' : '';
+        state.title = 'This translation does not have this book (yet)';
+      }
+      if (state.textContent) item.append(' ', state);
+    }
+    return item;
+  });
+  items.slice(0, -1).forEach(item => item.append(';'));
+  const label = document.createElement('span');
+  label.textContent = linksLabel;
+  document.getElementById('info-links').replaceChildren(...(items.length && linksLabel ? [label] : []), ...items);
 }
 
 /* ================================================================
@@ -747,7 +803,8 @@ function updateInfoPane(composer, work) {
 function renderLyrics(movement, keepHighlight = false) {
   const inner = document.getElementById('lyrics-inner');
   inner.innerHTML = '';
-  const hasTranslation = !!movement?.lyrics?.some(l => l.translation);
+  updateTranslationRow();  // the Bible English ver buttons follow the work and the lyrics shown, as the lyrics do
+  const hasTranslation = !!movement?.lyrics?.some(l => lyricTranslation(l));
   const { original: showOriginal, translation: showTranslation } = state.lyricsShown;
   // Two columns only when both are checked; Translation alone shows one column of
   // translations (a line without one shows its original)
@@ -812,10 +869,10 @@ function renderLyrics(movement, keepHighlight = false) {
         original.className    = 'lyric-original';
         translation.className = 'lyric-translation';
         original.textContent    = lyric.text;
-        translation.textContent = lyric.translation;
+        translation.textContent = lyricTranslation(lyric);
         el.append(original, translation);
       } else {
-        el.textContent = translationOnly ? lyric.translation || lyric.text : lyric.text;
+        el.textContent = translationOnly ? lyricTranslation(lyric) || lyric.text : lyric.text;
       }
       // Clicking seeks to where the line starts (see lyricLineStartTime); in manual mode it
       // also jumps the highlight to this line. While recording it doesn't seek: the click
@@ -1082,6 +1139,68 @@ lyricsShownBoxes.forEach(box => {
     }
   });
 });
+
+/* ================================================================
+   TRANSLATION VERSIONS
+   A work may have two translations of its lyrics: each line's
+   translation and translation2 in its .timing.js files, named (in that
+   order) by translationVersions in work.js, e.g. the Bible's
+   translationVersions: ["OEB", "KJV"] (the Open English Bible, the
+   default, and the King James Version, see scripts/bible). (A single
+   name, as in the Bible's books the OEB does not have yet, ["KJV"], only
+   names the translation, for the info pane's links: see updateInfoLinks.)
+   For such a
+   work the View Options panel shows a "Bible English ver:" row, one
+   button per translation, named after it, to pick the one the
+   translation column shows (the first by default); the row is
+   hidden for other works and while the translations aren't shown (see
+   LYRICS SHOWN). The choice applies to every work that has two (a work
+   without translationVersions shows its translation) and is kept in the
+   URL parameter translation (see VIEW OPTIONS IN URL).
+================================================================ */
+const translationRow  = document.getElementById('translation-toggle');
+const translationBtns = [...translationRow.querySelectorAll('.ctrl-btn')];
+const TRANSLATION_VERSIONS = ['1', '2'];
+let translationVersion = '1';
+
+// The translation of a lyric line of the selected work that the translation column shows
+function lyricTranslation(lyric) {
+  const second = translationVersion === '2' && currentWork()?.translationVersions?.length > 1;
+  return second ? lyric.translation2 : lyric.translation;
+}
+
+// Show the Bible English ver row for the selected work's translations, if it has two (see renderLyrics)
+function updateTranslationRow() {
+  const names = currentWork()?.translationVersions ?? [];
+  translationRow.hidden = names.length < 2 || !state.lyricsShown.translation;
+  translationBtns.forEach((btn, i) => {
+    btn.textContent = names[i] ?? btn.dataset.translation;
+    btn.title = `Show the ${names[i] ?? `translation ${i + 1}`} translation`;
+  });
+}
+
+function setTranslationVersion(version) {
+  translationVersion = version;
+  rewriteUrlParams({ translation: version });
+  translationBtns.forEach(btn => {
+    const on = btn.dataset.translation === version;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on);
+  });
+  if (currentArtist()) {
+    renderLyrics(currentMovement(), true);
+    updateInfoLinks(currentArtist(), currentWork());  // which English is selected (see updateInfoLinks)
+  }
+}
+
+translationBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    setTranslationVersion(btn.dataset.translation);
+    btn.blur();  // so Space doesn't re-activate the button
+  });
+});
+
+setTranslationVersion(TRANSLATION_VERSIONS.includes(urlParam('translation')) ? urlParam('translation') : '1');
 
 /* ================================================================
    MUTE
@@ -1678,9 +1797,10 @@ function timingDoc(movement) {
     movement: movement.id,
     audio:    timingFileAudio(movement),
     saved:    new Date().toISOString(),
-    // A line without a translation has no "translation" key (JSON drops undefined)
+    // A line without a translation has no "translation" key (JSON drops undefined), nor "translation2"
     lines:    movement.lyrics.map((l, i) => ({ time: times[i] ?? null, text: l.text,
-                                               translation: l.translation || undefined }))
+                                               translation: l.translation || undefined,
+                                               translation2: l.translation2 || undefined }))
   };
 }
 
@@ -1716,7 +1836,8 @@ function applyTimingDoc(doc, source) {
   const movement = timingDocMovement(doc);
   if (source === 'file' || !movement.lyrics?.length) {
     movement.lyrics = doc.lines.map(l => ({ text: String(l?.text ?? ''),
-                                            translation: String(l?.translation ?? '') }));
+                                            translation: String(l?.translation ?? ''),
+                                            translation2: String(l?.translation2 ?? '') }));
   } else if (doc.lines.length !== movement.lyrics.length) {
     console.warn(`Timing for ${doc.movement} has ${doc.lines.length} lines, lyrics have ${movement.lyrics.length}`);
   }
@@ -1979,8 +2100,8 @@ function refreshAfterTimingChange() {
   }
 }
 
-// The Songs panel (#tree-panel: the artist / work / movement tree) is open unless the URL says
-// collapsed (see VIEW OPTIONS IN URL); its arrow button closes and opens it, and the URL follows
+// The Songs panel (#tree-panel: the artist / work / movement tree) is collapsed to its title bar unless the URL
+// says open (see VIEW OPTIONS IN URL); its arrow button opens and closes it, and the URL follows
 function setTreePanelOpen(open) {
   const btn = document.getElementById('btn-tree-toggle');
   document.getElementById('tree-panel').classList.toggle('collapsed', !open);
@@ -1989,7 +2110,7 @@ function setTreePanelOpen(open) {
   rewriteUrlParams({ songs: open ? 'open' : 'collapsed' });
 }
 
-setTreePanelOpen(urlParam('songs') !== 'collapsed');
+setTreePanelOpen(urlParam('songs') === 'open');
 
 // The panel is collapsed to its arrow button unless the URL says open (see VIEW OPTIONS IN
 // URL); the button opens and closes it, and the URL follows
@@ -2042,24 +2163,26 @@ mobileLandscape.addEventListener('change', () => {
   setInfoPaneOpen(!mobileLandscape.matches && urlParam('info') !== 'collapsed', true);
 });
 
-// The collapsible panels: SONGS, LYRICS TIMING, VIEW OPTIONS (left pane) and INFO (under the
-// lyrics). Each one's arrow button opens and closes it, and opening one collapses all the others,
-// so one panel at most is open at a time. (When the page loads, each panel is as the URL says,
-// above, so two can start open: by default SONGS and INFO.) Clicking or tapping anywhere on a
-// panel's title bar does what its arrow does; a click on the arrow itself is left to the arrow's
-// handler (the forwarded click bubbles back to the title bar with the arrow as its target, so no loop)
+// The collapsible panels: SONGS, LYRICS TIMING, VIEW OPTIONS (the left pane's group) and INFO (under
+// the lyrics, a group of its own). Each one's arrow button opens and closes it, and opening one
+// collapses the others of its group, so one panel of the left pane at most is open at a time, while
+// INFO opens and closes independently of them. (When the page loads, each panel is as the URL says,
+// above, so two of the left pane's can start open; by default none is, and INFO is open.) Clicking or
+// tapping anywhere on a panel's title bar does what its arrow does; a click on the arrow itself is left
+// to the arrow's handler (the forwarded click bubbles back to the title bar with the arrow as its
+// target, so no loop)
 const PANELS = [
-  { headerId: 'tree-header',   btnId: 'btn-tree-toggle',   setOpen: setTreePanelOpen },
-  { headerId: 'timing-header', btnId: 'btn-timing-toggle', setOpen: setTimingPanelOpen },
-  { headerId: 'view-header',   btnId: 'btn-view-toggle',   setOpen: setViewPanelOpen },
-  { headerId: 'info-header',   btnId: 'btn-info-toggle',   setOpen: setInfoPaneOpen },
+  { headerId: 'tree-header',   btnId: 'btn-tree-toggle',   setOpen: setTreePanelOpen,   group: 'left' },
+  { headerId: 'timing-header', btnId: 'btn-timing-toggle', setOpen: setTimingPanelOpen, group: 'left' },
+  { headerId: 'view-header',   btnId: 'btn-view-toggle',   setOpen: setViewPanelOpen,   group: 'left' },
+  { headerId: 'info-header',   btnId: 'btn-info-toggle',   setOpen: setInfoPaneOpen,    group: 'info' },
 ];
 
 for (const panel of PANELS) {
   const btn = document.getElementById(panel.btnId);
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
-    if (open) PANELS.forEach(other => { if (other !== panel) other.setOpen(false); });
+    if (open) PANELS.forEach(other => { if (other !== panel && other.group === panel.group) other.setOpen(false); });
     panel.setOpen(open);
     btn.blur();  // so Space doesn't re-activate the button
   });
@@ -2223,10 +2346,14 @@ onMedia('error', () => {
 ================================================================ */
 // Play the selected movement; a selected work (see SELECT WORK) plays from its first movement,
 // and a selected artist (see SELECT ARTIST) from the first movement of its first work
-// (while repeating in random order, from a random one of them: see REPEAT)
+// (while repeating in random order, from a random one of them: see REPEAT). With nothing
+// selected (see selectInitialItem), the first movement in the tree
 function playSelection() {
   const work = currentWork();
-  if (currentArtist() && !currentMovement()) {
+  if (!currentArtist()) {
+    const first = firstTreeMovement();
+    if (first) loadMovement(first.composer, first.work, first.data, true);
+  } else if (!currentMovement()) {
     const entries = state.allMovements.filter(e => work ? e.work === work : e.composer === currentArtist());
     const first = repeat.level !== 'off' && repeat.order === 'random'
       ? entries[Math.floor(Math.random() * entries.length)]
@@ -2507,9 +2634,11 @@ function currentFlatIdx() {
 }
 
 // The flat-list entries Prev and Next go to: those around the selected movement, or for a
-// selected work (see SELECT WORK) or artist (see SELECT ARTIST) its first movement and the one before it
+// selected work (see SELECT WORK) or artist (see SELECT ARTIST) its first movement and the one before it;
+// with nothing selected (see selectInitialItem), Next goes to the first movement in the tree
 function navNeighbors() {
   const list = state.allMovements;
+  if (!currentArtist()) return { next: firstTreeMovement() ?? undefined };
   if (currentMovement()) {
     const idx = currentFlatIdx();
     return idx < 0 ? {} : { prev: list[idx - 1], next: list[idx + 1] };

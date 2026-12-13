@@ -2,7 +2,8 @@
 
 OnePageMP3 is an MP3 song player built with plain HTML and JavaScript. While a song plays, it shows several lines of
 lyrics and highlights the line being sung. A movement can also be a short video, shown in the lyrics area, or text
-only, with no recording, such as the chapters of the Bible (和合本 with the King James Version beside it), read verse by verse.
+only, with no recording, such as the chapters of the Bible (和合本 with the Open English Bible or the King James Version
+beside it), read verse by verse.
 
 - **One page, offline.** No server, build step, framework or internet connection is needed: open `index.html` and play.
 - **No dependencies.** It is plain HTML5, CSS Grid and ES6+ JavaScript, using the browser's `<audio>` element (and its
@@ -81,7 +82,7 @@ Run one of these commands in the project folder (the folder that contains `index
 - **Other devices.** `http-server` lists the addresses it listens on, including the network one (e.g.
   `http://192.168.1.20:8080`). Open that address on the other device. Your firewall may ask whether to allow it.
 - **`serve` and links to `index.html`.** `serve` redirects `/index.html?…` to `/index` and drops everything after
-  the `?`, so a link such as `index.html?movement=…&bg=image` opens the first movement with the default options.
+  the `?`, so a link such as `index.html?movement=…&bg=image` opens with nothing selected and the default options.
   Leave out `index.html` (`http://localhost:3000/?movement=…`), or use `http-server`, which keeps the link as it is.
 - Press **Ctrl+C** in the terminal to stop the server.
 
@@ -132,8 +133,10 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     never stops it): its picture (`thumbnail`) and information show, nothing plays yet, and ▶, Space or a click on the
     picture plays its first movement (an artist's: the first movement of its first work in `workFiles`); **Next**
     selects that movement and **Prev** the movement before it. Closing an artist or a work changes nothing. The
-    selected artist, work or movement is highlighted. The tree is under a **SONGS** title bar, whose
-    arrow button collapses the whole tree to that bar and opens it again. It is open by default; the state is kept in
+    selected artist, work or movement is highlighted. Opening `index.html` selects nothing (unless the URL names a
+    movement, work or artist): the lyrics area asks you to open **SONGS** and select a song, and ▶, Space or **Next**
+    starts the first movement in the tree. The tree is under a **SONGS** title bar, whose
+    arrow button opens the tree and collapses it to that bar again. It is collapsed by default; the state is kept in
     the `songs` URL parameter (`open` or `collapsed`). On a wider window the panels below the tree stay at the bottom of
     the pane when it is collapsed.
   - **LYRICS TIMING panel.** Docked near the bottom of the pane and collapsed by default, showing its title and a `^`
@@ -141,10 +144,16 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
   - **VIEW OPTIONS panel.** At the bottom of the pane, under the LYRICS TIMING panel, holding the rows below. It is
     collapsed by default to its title and an arrow button (on any screen); the arrow opens it and closes it again. The
     state is kept in the `view-options` URL parameter (`open` or `collapsed`).
+  - **One panel at a time.** Opening SONGS, LYRICS TIMING or VIEW OPTIONS collapses the other two. The INFO pane
+    under the lyrics is independent of them: opening or collapsing it leaves them as they are, and the other way
+    round.
   - **Lyrics: Auto | Manual** (the first row of the VIEW OPTIONS panel) switches the
     [highlight mode](#lyrics-highlight-modes). The player starts in Manual.
   - **Show: ☑ Orig ☑ Transltn** (Original and Translation, under them) chooses which lyrics the panel shows, and which titles the top
     bar shows. See **Translation** below.
+  - **Bible English ver: OEB | KJV** (only for a work with two translations, such as the books of the Bible the Open
+    English Bible has, and only while Translation is shown) picks which translation the translation column shows: the
+    Open English Bible (the default) or the King James Version. See **Translation versions** below.
   - **Audio: ☑ Mute** (not on `index1.html`, see [Silent and sound pages](#silent-and-sound-pages))
     silences the audio without stopping it. The music keeps playing with no sound, so the lyrics are highlighted, the
     progress bar moves and the keyboard works exactly as usual. This suits showing the timed lyrics while the music is
@@ -218,6 +227,12 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     does a movement with no translations at all. At least one box must stay checked, so the last checked box is
     disabled. The highlighted line stays the same when you change them. The choice applies to every movement and is
     not saved: reloading the page checks both again.
+  - **Translation versions.** A work may have two translations: each line's `"translation"` and `"translation2"` in
+    its `.timing.js` files, named by `translationVersions` in `work.js` (in that order). The **Bible English ver** row
+    then has one button per translation, named after it, e.g. **OEB | KJV** for the 44 books of the Bible that the
+    Open English Bible has so far (the other 22 books have only the KJV, `translationVersions: ["KJV"]`, and no such
+    row). The first is shown by default. The info pane says which is selected (see **Bottom info pane**). The choice applies to every work that has two, keeps the highlighted line, and is kept in the
+    `translation` URL parameter (`1`, the first, by default).
   - **Divider.** Drag the line between the two columns to change their widths (from 20% to 80% for each column).
     It turns gold under the mouse. Double-click it to go back to 45% for the Chinese column. The new width belongs to
     the Chinese column, so it keeps it when you go to a work that has its Chinese lyrics on the other side. It is kept in the
@@ -266,7 +281,21 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     Either way the page color covers the background at 70% (`bg-dim`) and the lyrics get a soft shadow, so they stay
     easy to read. With the system's "reduce motion" setting on, the graphics never move.
 - **Bottom info pane.** Shows the artist's name, the work's title with its opus number and year, the premiere
-  (`Premiere: …`) and the work's description; for a selected artist, its name and `bio`. The arrow button at its
+  (`Premiere: …`) and the work's description; for a selected artist, its name and `bio`. Beside the titles (in the
+  smartphone layout right below the artist's name, e.g. 圣经 Holy Bible) it lists the `links` of the work (its own,
+  else its artist's): their
+  `linksLabel` on a line, then each link on a line of its own, indented two spaces, each opening in a new tab, e.g. for the Bible, its books and chapters the Open English Bible (openenglishbible.org) and the King James
+  Version (eBible.org); hover for the full name. A link with a `version` (one of the work's `translationVersions`)
+  says which translation is selected, i.e. shown, and that the other is available:
+
+  ```text
+  English:
+    OEB ↗ (selected);
+    KJV ↗ (available)
+  ```
+
+  and after **KJV** is picked in **Bible English ver** the other way round. In a book the OEB does not have yet:
+  **OEB ↗ (not in this book);** **KJV ↗ (selected)**. The arrow button at its
   top right collapses it to an **INFO** title bar, giving the lyrics the room, and opens it again. It is open by
   default; the state is kept in the `info` URL parameter (`open` or `collapsed`). On a mobile device (phone or
   tablet) in landscape the pane collapses by itself, when the page loads or the device is turned; the arrow still
@@ -392,8 +421,8 @@ field.
 
 Add parameters to the page URL. Colors are any CSS color, and `#` must be written as `%23`.
 
-The app rewrites the URL as you change the view options (the mode, Show, Mute, font size, divider, panels,
-background, image set and repeat), so reloading or sharing the link keeps them. It writes only the options that differ
+The app rewrites the URL as you change the view options (the mode, Show, translation version, Mute, font size,
+divider, panels, background, image set and repeat), so reloading or sharing the link keeps them. It writes only the options that differ
 from their default and removes the others, so a page with every option at its default has just the selection in its
 URL, e.g. `index.html?movement=bible/psalms/ch23`.
 
@@ -404,12 +433,13 @@ URL, e.g. `index.html?movement=bible/psalms/ch23`.
 | `below-color` | Text color of the lines below the current line | `#7f94b0` |
 | `below-bg` | Background of the lines below the current line | `transparent` |
 | `highlight-mode` | `auto` starts in Auto mode; anything else starts in Manual | `manual` |
-| `movement` | The movement selected on load, as `<artist id>/<work id>/<movement id>` (the `id`s in `artist.js` and `work.js`). The app rewrites it whenever you select a movement, so reloading or sharing the URL opens that movement | the first movement in the tree |
+| `movement` | The movement selected on load, as `<artist id>/<work id>/<movement id>` (the `id`s in `artist.js` and `work.js`). The app rewrites it whenever you select a movement, so reloading or sharing the URL opens that movement | none: with no `movement`, `work` or `artist`, nothing is selected (▶ or **Next** starts the first movement in the tree) |
 | `work` | The work selected on load, as `<artist id>/<work id>`, used when there is no `movement`. The app writes it instead of `movement` when you select a work | — |
 | `artist` | The artist selected on load, as `<artist id>`, used when there is no `movement` or `work`. The app writes it instead of them when you select an artist | — |
 | `bg` | The lyrics background: `none`, `graphics` or `image` (see **Background** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `graphics` |
 | `repeat` | What plays over and over: `off`, `artist` (the selected movement's artist) or `song` (its work). See [Repeat](#repeat). The app rewrites it when you pick one | `off` |
 | `repeat-order` | The order it plays in: `sort` (as in the tree) or `random`. The app rewrites it when you pick one | `sort` |
+| `translation` | Which translation the translation column shows, `1` or `2`, for a work that has two, e.g. the Bible's `1` OEB or `2` KJV (see **Translation versions** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `1` |
 | `pictures` | Which image set the `image` background shows, `1` or `2`, for a movement that has two (see **Image sets** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `1` |
 | `bg-image` | The picture of the `image` background for every movement, a path relative to `index.html` or a URL, e.g. `assets/Handel/Handel.jpg`. Without it each movement shows its own `background` or `thumbnail` | — |
 | `bg-dim` | How much the page color covers the background, in percent (0 to 95). Lower shows more of the picture or graphics; higher keeps the lyrics clearer | `70` |
@@ -523,7 +553,8 @@ source material only, and the app does not read them.
          {"time":2.2,"text":"求主","translation":"O Lord,"},
      ```
 
-     **Save** and **Export** keep the translations.
+     A work with two translations (see **Translation versions** in [Screen layout](#screen-layout)) has the second as
+     `"translation2"` in each row. **Save** and **Export** keep the translations.
 2. If this browser has a recording for the movement (the panel says `· this browser`), click **Clear**. A recording
    matches times to lines by **position**, so after lines are added or removed its times would land on the wrong
    lines.
@@ -568,6 +599,11 @@ onePageMp3Artist({
   name: "黄安伦",                  // shown in the tree and info pane
   nameSort: "Huang, An-Lun",      // tree sort key (optional; defaults to name)
   bio: "黄安伦（1949–），加拿大华人作曲家。",  // info pane, when the artist is selected
+  // linksLabel: "English:",       // info pane, for the artist and its works and movements: "English: OEB ↗"
+  // links: [{ text: "OEB", title: "Open English Bible", url: "https://openenglishbible.org/", version: "OEB" }],
+                                  // (optional; version: a name in the works' translationVersions, to say
+                                  // "(selected)" or "(available)"; a work.js may have its own links and linksLabel,
+                                  // shown instead)
   thumbnail: "HuangAnlun.jpg",    // shown when the artist is selected (optional; defaults to its first work's)
   thumbnailTitle: "黄安伦",        // the thumbnail's caption: title (optional)
   thumbnailPainter: "…",          // ... "by" painter or maker (optional)
@@ -589,6 +625,9 @@ onePageMp3Work({
   pictureVersions: ["1: 基督教绘画", "2: 中国山水画"],  // tooltips of the Image set 1 | 2 buttons (optional)
   language: "zh",                 // language of the lyrics' "text"; the "zh" column gets 45% of the lyrics width
   translationLanguage: "en",      // language of the lyrics' "translation"
+  // translationVersions: ["OEB", "KJV"],  // two translations: names of the Bible English ver buttons for the
+                                  // lyrics' "translation" (the default) and "translation2"; one name just names
+                                  // the translation (optional; see Translation versions and Bottom info pane)
   year: 2004,                     // info pane: "title Op. 63 (2004)"
   opusNumber: "Op. 63",
   premiered: "Toronto, May 2004", // info pane: "Premiere: Toronto, May 2004"
@@ -677,8 +716,8 @@ on), and the rest of the app keeps working.
 
 | File | Wrapper call | Holds | Loaded |
 |---|---|---|---|
-| `assets/<Artist>/artist.js` | `onePageMp3Artist({...})` | Artist: id, name, nameSort, bio, thumbnail, thumbnailTitle, thumbnailPainter, workFiles | At startup, from `APP_DATA.artistFiles` |
-| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, movements (each with its `audio`, or its `video`, or, text only, its `timingFile`) | At startup, from the artist's `workFiles` |
+| `assets/<Artist>/artist.js` | `onePageMp3Artist({...})` | Artist: id, name, nameSort, bio, linksLabel, links, thumbnail, thumbnailTitle, thumbnailPainter, workFiles | At startup, from `APP_DATA.artistFiles` |
+| `assets/<Artist>/<Work>/work.js` | `onePageMp3Work({...})` | Work: id, title, titleSort, language, translationLanguage, translationVersions, year, opusNumber, premiered, thumbnail, thumbnailTitle, thumbnailPainter, description, linksLabel, links, movements (each with its `audio`, or its `video`, or, text only, its `timingFile`) | At startup, from the artist's `workFiles` |
 | `<mp3 name>.timing.js` | `onePageMp3Timing({...})` | The movement's lyrics, one `{time, text, translation}` per line (`translation` optional) | When the movement is first selected |
 
 Each file contains one call to a function that `app.js` defines, so it can be loaded with a `<script>` tag. This works
@@ -697,13 +736,17 @@ app.js                     all behavior; APP_DATA.artistFiles at the top
 assets/
   Bible/                   圣经 Holy Bible — 66 books (works) in canonical order, 1,189 chapters (movements), text only:
     artist.js              no recordings and no pictures. Each verse is a line: the Chinese Union Version (和合本,
-                           1919; new punctuation, simplified script) with the King James Version (1769 text) as its
-                           translation, both from eBible.org's USFM files, marked public domain
+                           1919; new punctuation, simplified script) with an English translation (Bible English ver:
+                           OEB | KJV): the Open English Bible (release 2025.6, US spelling, CC0 public domain,
+                           openenglishbible.org), the default, in the 44 books it has (the New Testament, Genesis,
+                           Joshua, Ruth, Esther, Psalms and Hosea–Malachi), and the King James Version (1769 text) in
+                           all 66. The CUV and KJV are from eBible.org's USFM files, marked public domain
     01-Genesis/ … 66-Revelation/
       work.js              the book: one movement per chapter (Psalms: 第一篇 / Psalm 1, with 诗篇卷一–五 as subtitles)
       Chapter1..N.timing.js  one line per verse, untimed; a psalm's title is a line of its own; Song of Songs keeps the
                            CUV's speakers (〔新娘〕); a KJV verse the CUV gives only in a footnote (e.g. Matthew 18:11)
-                           is shown as （有古卷加：…）. All generated by scripts/bible/make-bible.py
+                           is shown as （有古卷加：…）, and an OEB verse it gives only in a footnote as (Some later
+                           manuscripts add: …). All generated by scripts/bible/make-bible.py
   AnlunHuang/              黄安伦 — Chinese Requiem (安魂曲, Op. 63), 8 movements
     artist.js
     HuangAnlun.jpg         the artist's picture (portrait of the composer)

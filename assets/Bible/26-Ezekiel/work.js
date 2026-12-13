@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "26 Ezekiel",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第26卷 · 大先知书 · 共48章\nThe Book of the Prophet Ezekiel\nOld Testament, book 26 · Major Prophets · 48 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

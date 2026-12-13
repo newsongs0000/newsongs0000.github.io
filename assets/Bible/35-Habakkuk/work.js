@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "35 Habakkuk",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "旧约第35卷 · 小先知书 · 共3章\nHabakkuk\nOld Testament, book 35 · Minor Prophets · 3 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

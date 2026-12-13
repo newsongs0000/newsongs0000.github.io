@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "14 2 Chronicles",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第14卷 · 历史书 · 共36章\nThe Second Book of the Chronicles\nOld Testament, book 14 · History · 36 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

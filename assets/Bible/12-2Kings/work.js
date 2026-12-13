@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "12 2 Kings",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第12卷 · 历史书 · 共25章\nThe Second Book of the Kings, Commonly Called the Fourth Book of the Kings\nOld Testament, book 12 · History · 25 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

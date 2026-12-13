@@ -8,8 +8,8 @@ Helper scripts for maintaining the assets. Run everything from the repository ro
   OpenAI Whisper, and ffmpeg.
 - The [denoise-audio](denoise-audio/README.md) scripts, which find and remove high-frequency noise from MP3 files,
   need Python 3 with NumPy, and ffmpeg.
-- [bible](#bible), which generates `assets/Bible` (the text of the Bible) from eBible.org's USFM files, needs Python 3
-  only.
+- [bible](#bible), which generates `assets/Bible` (the text of the Bible) from the USFM files of eBible.org and the
+  Open English Bible, needs Python 3 only.
 - [level-loudness](#level-loudness), which brings a work's movements to −18 LUFS and fades the ones that start or end
   in mid-sound, needs Python 3 and ffmpeg (with libmp3lame) only.
 - The [denoise-audio-v2](denoise-audio-v2/README.md) scripts, which remove the wobbling whines and the hiss from
@@ -250,32 +250,52 @@ the leveled ("smooth") versions moved to `assets/Sleeping/local/*Smooth`, on thi
 [bible/make-bible.py](bible/make-bible.py) generates `assets/Bible`: for each of the 66 books a folder
 (`01-Genesis` … `66-Revelation`) with its `work.js` (one text-only movement per chapter, see **Text only** in the main
 README) and one `ChapterN.timing.js` per chapter. Each verse is one untimed line: the Chinese Union Version (和合本,
-simplified) as `text`, the King James Version as `translation`, both with the verse number in front. It overwrites
-those files; `assets/Bible/artist.js` (the list of books) is kept by hand, and the script prints its `workFiles`.
+simplified) as `text`, and in the 44 books it has the Open English Bible as `translation` (the default) and the King
+James Version as `translation2`; in the other 22 books the King James Version as `translation`. Each has the verse
+number in front. The 44 books' `work.js` name the two translations, `translationVersions: ["OEB", "KJV"]`, for the
+app's **Bible English ver: OEB | KJV** buttons (see **Translation versions** in the main README). It overwrites those files; `assets/Bible/artist.js` (the list of books) is kept by hand, and the
+script prints its `workFiles`.
 
-The sources are eBible.org's USFM files, both marked public domain there:
+The sources are eBible.org's USFM files of the CUV and the KJV, both marked public domain there, and the Open English
+Bible's own USFM release (CC0 public domain; US spelling; release 2025.6 has the New Testament, Genesis, Joshua, Ruth,
+Esther, Psalms and Hosea–Malachi; see openenglishbible.org for a newer one):
 
 ```sh
-mkdir -p ~/bible-src/cuv ~/bible-src/kjv
+mkdir -p ~/bible-src/cuv ~/bible-src/kjv ~/bible-src/oeb
 curl -L -o ~/bible-src/cuv.zip https://ebible.org/Scriptures/cmn-cu89s_usfm.zip   # 新标点和合本, simplified
 curl -L -o ~/bible-src/kjv.zip https://ebible.org/Scriptures/eng-kjv2006_usfm.zip # King James Version
+curl -L -o ~/bible-src/oeb.zip https://openenglishbible.org/oeb/2025.6/OEB-2025.6-US.usfm.zip  # Open English Bible
 unzip -q ~/bible-src/cuv.zip -d ~/bible-src/cuv && unzip -q ~/bible-src/kjv.zip -d ~/bible-src/kjv
-python3 scripts/bible/make-bible.py ~/bible-src/cuv ~/bible-src/kjv
+unzip -q ~/bible-src/oeb.zip -d ~/bible-src/oeb
+python3 scripts/bible/make-bible.py ~/bible-src/cuv ~/bible-src/kjv ~/bible-src/oeb/usfm
 ```
+
+The OEB's files are found by their `\id` line (they are named `43-John.usfm`); a book it does not have yet gets the
+KJV as `translation`, no `translation2`, and `translationVersions: ["KJV"]` (no choice; it lets the info pane say
+"OEB ↗ (not in this book) KJV ↗ (selected)").
 
 What it keeps and leaves out of the USFM:
 
 - Kept as plain text: the words added by the translators (`\add`, italics in the KJV), names (`\pn`), LORD (`\nd`),
-  Selah / （细拉）, and the ideographic space the CUV prints before 神.
+  Selah / （细拉）, the OEB's emphasis (`\em`), and the ideographic space the CUV prints before 神. The OEB writes
+  `\nd Lord\nd*` (printed in small capitals): it becomes LORD (and `\nd God\nd*` GOD), as in the KJV's text.
 - A psalm's title (`\d`) is a line of its own, before verse 1. The five books of the Psalms (诗篇卷一 …) become the
   subtitles of Psalms 1, 42, 73, 90 and 107. The CUV's speakers in the Song of Songs (〔新娘〕, `\sp`) go in front of
   the words they speak.
 - Left out: footnotes, parallel passages (`\r`), the KJV's ¶ marks, its section headings (`\s1`: the Hebrew letters
-  of Psalm 119 and the notes after the epistles) and the CUV's oracle headings in Amos (`\s2`).
+  of Psalm 119 and the notes after the epistles), the CUV's oracle headings in Amos (`\s2`), and the OEB's section
+  headings (`\s`), remarks (`\rem`) and books of the Psalms (`\ms`). Text the OEB goes on with after a section
+  heading belongs to the verse before it (e.g. Luke 23:56), except its shorter ending of Mark ("Another appendix",
+  after 16:20), which neither the KJV nor the CUV has: it is left out, with a `note:`.
+- A verse the OEB leaves out of its text and gives only in a footnote (e.g. Matthew 17:21) is shown as that footnote,
+  in parentheses: "21 (Some later manuscripts add: But this kind does not go out except by prayer and fasting.)".
 - Verses are matched by number. Where the CUV joins verses (`\v 13-14`) the line holds both KJV verses, each with its
   number. A KJV verse the CUV leaves out gets a line of its own, with the CUV's footnote text for it as
   （有古卷加：…） where there is one (11 verses, e.g. Matthew 18:11; John 7:53 has none, as the CUV joins it to 8:1).
-  3 John 1:15 and Revelation 12:18 are only in the CUV. The script prints each of these as a `note:`.
+  3 John 1:15 and Revelation 12:18 are only in the CUV. The script prints each of these as a `note:`. The OEB
+  (NRSV verse numbers) is matched the same way, to the CUV's lines; in release 2025.6 every verse of its 44 books has
+  a line and every line a verse.
 
 Checked on 2026-12-12: every verse matches eBible.org's plain-text (VPL) editions of both translations, apart from the
-psalm titles and speakers above.
+psalm titles and speakers above. Checked on 2026-12-13, when the OEB was added: the CUV and KJV text of every line is
+unchanged. The OEB became the default (`translation`, the KJV moving to `translation2`) the same day.

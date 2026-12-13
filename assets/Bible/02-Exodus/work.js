@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "02 Exodus",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
   description: "旧约第2卷 · 律法书 · 共40章\nThe Second Book of Moses, called Exodus\nOld Testament, book 2 · The Law · 40 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

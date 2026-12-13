@@ -16,12 +16,12 @@
     <div id="left-header">
       <h1>&#9835; / Lyrics</h1>
     </div>
-    <div id="tree-panel">
-      <!-- Open by default; the arrow collapses it to this title bar (see setTreePanelOpen) -->
+    <div id="tree-panel" class="collapsed">
+      <!-- Collapsed to this title bar by default; the arrow opens it (see setTreePanelOpen) -->
       <div id="tree-header">
         <h2>SONGS</h2>
-        <button class="ctrl-btn" id="btn-tree-toggle" aria-expanded="true" aria-controls="composer-tree"
-                title="Hide songs"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button>
+        <button class="ctrl-btn" id="btn-tree-toggle" aria-expanded="false" aria-controls="composer-tree"
+                title="Show songs"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button>
       </div>
       <div id="composer-tree"></div>
     </div>
@@ -71,6 +71,13 @@
           <span id="lyrics-shown-label">Show:</span>
           <label title="Original"><input type="checkbox" value="original"    checked> Orig</label>
           <label title="Translation"><input type="checkbox" value="translation" checked> Transltn</label>
+        </div>
+        <!-- Which translation the translation column shows, for a work that has two (the Bible: OEB, KJV; see
+             TRANSLATION VERSIONS in app.js); shown only then. app.js names the buttons -->
+        <div id="translation-toggle" role="group" aria-label="Bible English version" hidden>
+          <span id="translation-toggle-label">Bible English ver:</span>
+          <button class="ctrl-btn" data-translation="1">1</button>
+          <button class="ctrl-btn" data-translation="2">2</button>
         </div>
         <!-- On a mobile device the Mute box is hidden and the row is titled Font: instead (see common.css) -->
         <div id="audio-options" role="group" aria-labelledby="audio-options-label">
@@ -150,7 +157,7 @@
       <button class="ctrl-btn" id="btn-prev">&#9664; Prev</button>
       <div id="now-playing">
         <span id="np-original"><span id="np-label"></span>
-          <span id="np-title">Select a movement to begin</span></span>
+          <span id="np-title">Select a song to begin</span></span>
         <span id="np-translation" hidden><span id="np-label-translation"></span><span id="np-title-translation"></span></span>
       </div>
       <button class="ctrl-btn" id="btn-next">Next &#9654;</button>
@@ -187,7 +194,7 @@
       <div id="lyrics-container">
         <div id="lyrics-inner">
           <div class="lyrics-spacer"></div>
-          <p class="no-song-msg">Select a movement from the left panel to begin.</p>
+          <p class="no-song-msg">Open SONGS and select a song, or press ▶ to play the first one.</p>
           <div class="lyrics-spacer"></div>
         </div>
       </div>
@@ -203,6 +210,9 @@
       <div id="info-body">
         <div id="info-left">
           <div id="info-composer">&#8212;</div>
+          <!-- The links of the work or its artist, e.g. the Bible's English versions, a line each (see
+               updateInfoLinks): beside the titles, or on a phone right below the artist's name -->
+          <div id="info-links"></div>
           <div id="info-work"></div>
           <div id="info-dates"></div>
         </div>

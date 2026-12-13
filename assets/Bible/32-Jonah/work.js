@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "32 Jonah",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "旧约第32卷 · 小先知书 · 共4章\nJonah\nOld Testament, book 32 · Minor Prophets · 4 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

@@ -1022,8 +1022,10 @@ body {
   text-align: right;
 }
 
-/* ─── Lyrics highlight mode toggle, the background toggle and the repeat toggle (a row of its own each) ─── */
+/* ─── Lyrics highlight mode toggle, the translation and background toggles and the repeat toggle (a row of its own
+   each) ─── */
 #mode-toggle,
+#translation-toggle,
 #background-toggle,
 #pictures-toggle,
 #repeat-toggle {
@@ -1033,12 +1035,15 @@ body {
   flex-shrink: 0;
 }
 
+#translation-toggle,
 #background-toggle,
 #pictures-toggle,
 #repeat-toggle { flex-basis: 100%; }
+#translation-toggle[hidden],
 #pictures-toggle[hidden] { display: none; }  /* display: flex above would override the hidden attribute */
 
 #mode-toggle-label,
+#translation-toggle-label,
 #background-toggle-label,
 #pictures-toggle-label,
 #repeat-toggle-label {
@@ -1131,10 +1136,16 @@ body {
 #info-pane.collapsed #info-header { flex: 1; margin-top: 0; }
 #info-pane.collapsed #info-header h2 { display: block; }
 
+/* The titles in one column, the links (if any) in a column beside them (see #info-links); on a phone one column */
 #info-left {
   flex-shrink: 0;
   min-width: 180px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto 1fr;  /* the links' extra height goes below the titles, not between them */
+  align-items: start;
 }
+#info-left > * { grid-column: 1; }
 
 #info-composer {
   font-size: 0.9rem;
@@ -1152,6 +1163,30 @@ body {
   font-size: 0.72rem;
   color: var(--text-muted);
 }
+
+/* Links of the work or its artist (see updateInfoLinks in app.js): a column beside the titles (on a phone right below
+   the artist's name, below), their label on a line of its own and each link (with its state, e.g.
+   "OEB ↗ (selected);") on its own line under it, indented two spaces; each opens a page elsewhere (↗) */
+#info-links {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  margin-left: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+#info-links:empty { display: none; }
+#info-links a { color: var(--accent-light); text-decoration: none; }
+#info-links a::after { content: ' \2197'; }
+#info-links .info-link { white-space: nowrap; padding-left: 2ch; }
+#info-links .link-state { cursor: default; }
+#info-links .link-state.selected { color: var(--text-secondary); }
+#info-links a:hover,
+#info-links a:focus-visible { text-decoration: underline; }
 
 #info-description {
   font-size: 0.78rem;
@@ -1264,6 +1299,9 @@ body {
   #time-max { flex: 1 0 auto; justify-content: flex-end; }
   #info-pane { height: auto; max-height: 64px; padding: 6px 10px; gap: 10px; }
   #info-body { gap: 10px; }
+  /* The links right below the artist's name, above the work's title, saving the height of a column of their own */
+  #info-left { display: block; }
+  #info-links { margin: 0 0 3px; }
 }
 
 /* ─── Smartphone sizes: in portrait (the layout above) and also in landscape, where the phone is wider than 700px

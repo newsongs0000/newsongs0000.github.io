@@ -7,6 +7,7 @@ onePageMp3Work({
   titleSort: "54 1 Timothy",  // canonical order
   language: "zh",
   translationLanguage: "en",
+  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
   description: "新约第15卷 · 保罗书信 · 共6章\nThe First Epistle of Paul the Apostle to Timothy\nNew Testament, book 15 · Pauline Epistles · 6 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },
