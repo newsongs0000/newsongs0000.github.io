@@ -23,13 +23,13 @@
 const APP_DATA = {
   version: "1.0",
   artistFiles: [
-    "assets/Bible/artist.js",
     "assets/Christmas/artist.js",
-    "assets/Handel/artist.js",
+    "assets/Bible/artist.js",
+    "assets/Sleeping/artist.js",
     "assets/HuaguOpera/artist.js",
     "assets/HuangAnlun/artist.js",
+    "assets/Handel/artist.js",
     "assets/Mozart/artist.js",
-    "assets/Sleeping/artist.js",
     "assets/Verdi/artist.js"
     /* Add more artists' artist.js files here */
   ],
