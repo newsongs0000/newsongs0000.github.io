@@ -68,15 +68,6 @@ solvet saeclum in favilla,
 teste David cum Sibylla.
 正如大卫与西比拉所预言。
 
-Quantus tremor est futurus,
-那时将有何等的战兢，
-
-quando judex est venturus,
-当审判者降临，
-
-cuncta stricte discussurus!
-要严严查究万事！
-
 Dies irae, dies illa,
 震怒之日，就在那日，
 
@@ -85,6 +76,15 @@ solvet saeclum in favilla,
 
 teste David cum Sibylla.
 正如大卫与西比拉所预言。
+
+Quantus tremor est futurus,
+那时将有何等的战兢，
+
+quando judex est venturus,
+当审判者降临，
+
+cuncta stricte discussurus!
+要严严查究万事！
 
 Quantus tremor est futurus,
 那时将有何等的战兢，
@@ -139,6 +139,9 @@ quidquid latet apparebit,
 
 nil inultum remanebit.
 没有一件不受报应。
+
+Liber scriptus proferetur,
+那写成的书卷要被展开，
 
 Dies irae (chorus)
 震怒之日（合唱）
@@ -331,6 +334,9 @@ judicandus homo reus.
 Huic ergo parce, Deus:
 神啊，求你饶恕他；
 
+Lacrymosa dies illa,
+那日充满眼泪，
+
 pie Jesu Domine,
 慈悲的主耶稣，
 
@@ -434,6 +440,9 @@ Benedictus qui venit
 in nomine Domini.
 是应当称颂的。
 
+Pleni sunt coeli et terra gloria tua.
+你的荣耀充满天地。
+
 Hosanna in excelsis.
 高高在上和散那！
 
@@ -516,6 +525,9 @@ quia pius es.
 (Trio) et lux perpetua luceat eis,
 （三重唱）愿永恒的光照耀他们，
 
+Cum sanctis tuis in aeternum,
+与你的圣徒同在，直到永远，
+
 quia pius es.
 因为你是慈悲的。
 
@@ -536,14 +548,14 @@ in die illa tremenda,
 quando coeli movendi sunt et terra,
 那时天地都要震动，
 
-dum veneris judicare saeculum per ignem.
-那时你要来，用火审判世界。
-
 (Chorus) Libera me, Domine, de morte aeterna,
 （合唱）主啊，求你救我脱离永远的死亡，
 
 in die illa tremenda.
 在那可怕的日子。
+
+dum veneris judicare saeculum per ignem.
+那时你要来，用火审判世界。
 
 (Soprano) Tremens factus sum ego, et timeo,
 （女高音）我战兢恐惧，
@@ -598,6 +610,9 @@ quando coeli movendi sunt et terra,
 
 dum veneris judicare saeculum per ignem.
 那时你要来，用火审判世界。
+
+(Soprano) Libera me, Domine, de morte aeterna,
+（女高音）主啊，求你救我脱离永远的死亡，
 
 (Soprano) Libera me, Domine, de morte aeterna,
 （女高音）主啊，求你救我脱离永远的死亡，
