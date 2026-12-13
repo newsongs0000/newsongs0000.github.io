@@ -12,6 +12,7 @@ matplotlib).
 | [clean.py](clean.py) | The whole job: decode, remove the whines, reduce the hiss, encode once (same length, same tags) |
 | [whine.py](whine.py) | Whine removal by tracking and subtraction; run alone it prints what it finds in a file |
 | [dehiss.py](dehiss.py) | Hiss reduction (STFT noise suppressor); run alone it prints the estimated hiss level per minute |
+| [declick.py](declick.py) | Click and crackle removal for LP rips (AR detection + least-squares repair); optional lead-in silence |
 | [verify.py](verify.py) | Compares originals with results: length, alignment, peaks, tags, remaining whine, hiss and music levels |
 | [spectrogram.py](spectrogram.py) | Zoomed spectrogram PNG of a time and frequency range, with a free FFT size |
 | [common.py](common.py) | Shared code: ffmpeg decode/encode, exact complex baseband of a band, filters |
@@ -152,6 +153,85 @@ Run on 2026-12-05. `whine.py` finds no whine in any of the files, so `--no-whine
   line at 9.6 kHz in Chapter 6, far below hearing. Run from the original downloads (same gain and resampling as the
   files in git), `dehiss` found nothing to take but took up to 0.9 dB of bass from soft accompaniment, and 5 of 11
   files failed `verify.py`. These files were left unchanged.
+
+## LP clicks (`Mozart/Requiem`, `Verdi/Requiem`, `Handel/Messiah`)
+
+Run on 2026-12-13, after a report of noise at the start of Mozart's Chapter 2 and at 14 s. The hiss step of
+2026-11-18 (`afftdn`) leaves clicks alone. In Mozart's Chapter 2, `declick.py` repaired 2,386 gaps in the left
+channel and 3,651 in the right (about 500 and 770 a minute), the clicks mostly 1–4 samples long, some in bursts
+(at 14.27–14.31 s, a dozen in 30 ms). Its first 2.9 s are the needle in the lead-in groove: crackle and rumble
+only, the music starts at 2.915 s.
+
+ffmpeg's `adeclick` was tried first: with its defaults it changes 1.6 % of all samples in 5,300 places; at
+`t=6`–`10` it leaves most of the 14.28 s burst. [declick.py](declick.py) repairs 0.24 % / 0.37 % of the samples,
+and nothing else.
+
+**Which files.** First-pass detections a minute (K = 5, left/right) in the originals: Mozart 280–840, Verdi
+110–630, Messiah 6–95 (clean recordings: 0–8). The Messiah music is clean (0.2–5 bursts a minute, mostly in
+near-silence), but five of its bands start in crackling lead-in groove (Ch3: 172 clicks up to −14 dBFS in the first
+8 s; Ch7: 197 up to −16; Ch9: 57 up to −21; Ch6: 14 up to −31; Ch4: 5 up to −30), and Ch3 ends with three pops
+up to −13 dBFS. Messiah Ch1, 2, 5 and 8 were left unchanged.
+
+**Originals.** Mozart and Messiah: the Internet Archive files from the backup mirror (commits `2cd8f6d` and
+`0d7025c` there; `git --git-dir=<backup> show <commit>:<path>`), with `--hiss` to redo the 2026-11-18 step (that
+recipe applied to each original reproduces the file it replaced to −52 … −63 dB, lag 0). Verdi: the files in git,
+which never had a hiss step.
+
+```sh
+python3 scripts/denoise-audio-v2/declick.py ORIG/Chapter2.mp3 OUT/Chapter2.mp3 \
+  --tags assets/Mozart/Requiem/Chapter2.mp3 --hiss --lowpass 16500 --silence-until 2.85 --fade-ms 60
+```
+
+| File | Options besides `--tags` (fades in ms) |
+| --- | --- |
+| Mozart 1 | `--hiss --lowpass 16500 --silence-until 1.94 --fade-ms 400 --silence-from 2051.08 --fade-out-ms 1000` |
+| Mozart 2 | `--hiss --lowpass 16500 --silence-until 2.85 --fade-ms 60` |
+| Mozart 3 | `--hiss --lowpass 16500 --silence-until 0.15 --fade-ms 350` |
+| Mozart 4 | `--hiss --lowpass 16500 --silence-until 1.72 --fade-ms 400 --silence-from 118.26 --fade-out-ms 1000` |
+| Mozart 5 | `--hiss --lowpass 16500 --silence-until 0.54 --fade-ms 400 --silence-from 414.44 --fade-out-ms 1000` |
+| Mozart 6 | `--hiss --lowpass 16500 --silence-until 2.22 --fade-ms 400 --silence-from 693.0 --fade-out-ms 1000` |
+| Verdi 1 | `--lowpass 16500 --quality 0 --silence-until 2.5 --fade-ms 400` |
+| Verdi 2 | `--lowpass 16500 --quality 0 --silence-until 2.84 --fade-ms 400 --silence-from 859.32 --fade-out-ms 1000` |
+| Verdi 3 | `--lowpass 16500 --quality 0 --silence-until 4.96 --fade-ms 400 --silence-from 1496.8 --fade-out-ms 1000` |
+| Verdi 4 | `--lowpass 16500 --quality 0 --silence-until 8.0 --fade-ms 600` |
+| Verdi 5 | `--lowpass 16500 --quality 0 --silence-until 3.08 --fade-ms 400 --silence-from 165.86 --fade-out-ms 1000` |
+| Verdi 6 | `--lowpass 16500 --quality 0 --silence-until 2.56 --fade-ms 400 --silence-from 328.2 --fade-out-ms 1000` |
+| Verdi 7 | `--lowpass 16500 --quality 0 --silence-until 5.95 --fade-ms 350 --silence-from 428.4 --fade-out-ms 900` |
+| Verdi 8 | `--lowpass 16500 --quality 0 --silence-until 1.88 --fade-ms 400 --silence-from 943.38 --fade-out-ms 1000` |
+| Messiah 3 | `--hiss --silence-until 3.58 --fade-ms 400` |
+| Messiah 4 | `--hiss --silence-until 2.94 --fade-ms 400 --silence-from 714.64 --fade-out-ms 1000` |
+| Messiah 6 | `--hiss --silence-until 0.72 --fade-ms 400 --silence-from 1554.18 --fade-out-ms 1000` |
+| Messiah 7 | `--hiss --silence-until 0.52 --fade-ms 400 --silence-from 940.26 --fade-out-ms 1000` |
+| Messiah 9 | `--hiss --silence-until 1.42 --fade-ms 400 --silence-from 1456.5 --fade-out-ms 1000` |
+
+- **Edges.** The music's start and end were found in the 150–1000 Hz band of the declicked audio (where it rises
+  12 dB above, or decays to 6 dB above, the groove's level) and checked on spectrograms. Each fade-in ends before
+  the first note (Mozart 2: 5 ms before an abrupt attack); each fade-out starts where the decay has reached the
+  groove. Soft openings were set earlier by hand (Verdi Requiem, Offertorio, Lux aeterna), where strings can start
+  under the groove noise. Where the music runs into the end of a file (Mozart 3, Verdi 1 and 4, Messiah 3) the end
+  is left alone.
+- **Low-pass.** The Mozart and Verdi rips carry music up to 16 kHz (Mozart: −84 dBFS per bin above 16.5 kHz in
+  click-free loud frames, 47 dB below the top of the music band); above it there is only the original encoder's
+  smear of each click, which `--lowpass 16500` removes. Messiah, with few clicks in the music, has none.
+- **Verdi at `--quality 0`.** The Verdi files in git are first-generation MP3s. Re-encoding at quality 2 adds
+  +0.4 dB at 4–8 kHz, +0.6 dB at 8–12 kHz and +1.3 dB at 12–14 kHz of coding noise in the loudest frames (measured
+  on the original re-encoded without any other change; declicking alone changes those frames by 0.00 dB). At
+  quality 0 the change is at most 0.13 dB (229 instead of 174 kb/s; the Verdi files grew from 116 to 150 MB).
+  Mozart and Messiah stay at quality 2: their files in git were already quality-2 encodes of the same originals.
+- **Checks** against the files they replace, all 19: same length, alignment lag 0, same tags and cover art,
+  loudness between the edges unchanged (within 0.01 dB rms), digital silence outside the fades, and in the loudest
+  10 % of frames with no click within 25 ms every band up to 16 kHz unchanged: Mozart and Messiah ≤ 0.08 dB (all
+  but Mozart 2 ≤ 0.01 dB), Verdi ≤ 0.27 dB (Ch6: 0.53 dB at 12–14 kHz, 70 dB below its main band).
+  High-frequency bursts (3–15 kHz, 2 ms) more than 20 dB above the surrounding 200 ms, per minute, before → after:
+  Mozart 0.5–16 → 0–0.2, Verdi 1.9–28 → 0–2.4, Messiah 0.3–1.1 → 0.1–0.6. What remains are mostly 10–30 ms bursts
+  (sung consonants and sibilants, cymbals; perhaps a few broad scratches, which the click model leaves alone).
+- `verify.py` fails its "strong music" check on these files (Mozart 2: −2.2 dB at 8–12 kHz, −13.7 dB at
+  12–15.2 kHz in the loudest frames) because the strong high-frequency bins of a loud LP frame are often clicks;
+  the comparison above, restricted to frames without clicks, replaces it.
+- False alarms, first pass at K = 5: 0–8 a minute on HuangAnlun/ChineseRequiem (a cappella), about 150 on
+  FavoriteCarolsChinese Chapter 2 (single samples in loud passages), against 1,100–1,500 on Mozart's Chapter 2.
+  The full repair (at K = 6) changed those clean files by −88 and −71 dB rms, and the largest single change in
+  each was a small genuine tick.
 
 ## Design notes
 

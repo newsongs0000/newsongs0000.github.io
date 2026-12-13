@@ -748,7 +748,9 @@ assets/
     Messiah/
       work.js
       work.jpg             the work's picture: Handel's autograph of the Hallelujah chorus, credited in backgrounds.md
-      Chapter1..9.mp3      audio: Overture, then Nos. 1–52 in 8 tracks
+      Chapter1..9.mp3      audio: Overture, then Nos. 1–52 in 8 tracks. LP hiss reduced; Chapter3, 4, 6, 7, 9
+                           also declicked, with the crackling groove before and after the music silenced
+                           (scripts/denoise-audio-v2)
       Chapter1..9-bg.jpg   Image backgrounds: paintings of each movement's text, credited in backgrounds.md
       Chapter1..9.timing.js  lyrics: English libretto as sung (repeats included) + 和合本 translation, a heading
                            line per number; timed from a Whisper transcription of the recording
@@ -794,7 +796,9 @@ assets/
     Requiem/
       work.js
       work.jpg             the work's picture: the first page of Mozart's autograph score, credited in backgrounds.md
-      Chapter1..6.mp3      audio: Nos. 1–7 (side 1) in one track, then Nos. 8–12 one track each
+      Chapter1..6.mp3      audio: Nos. 1–7 (side 1) in one track, then Nos. 8–12 one track each. LP hiss
+                           reduced, clicks removed, groove before and after the music silenced
+                           (scripts/denoise-audio-v2)
       Chapter1..6-bg.jpg   Image backgrounds: paintings of each movement's text, credited in backgrounds.md
       Chapter1..6.timing.js  lyrics: Latin text + Chinese translation, a heading line per number
     Symphony40/            example entry (its audio and lyrics are a placeholder copy of Chinese Requiem I)
@@ -827,7 +831,8 @@ assets/
     Requiem/
       work.js
       work.jpg             the work's picture: the title page of the first edition (1874), credited in backgrounds.md
-      Chapter1..8.mp3      audio: Verdi's Nos. 1–7; No. 2 (Dies irae) is two bands, split before Rex tremendae
+      Chapter1..8.mp3      audio: Verdi's Nos. 1–7; No. 2 (Dies irae) is two bands, split before Rex tremendae.
+                           Clicks removed, groove before and after the music silenced (scripts/denoise-audio-v2)
       Chapter1..8-bg.jpg   Image backgrounds: Signorelli's Orvieto frescoes (as in the LP's booklet) and other
                            paintings of each movement's text, credited in backgrounds.md
       Chapter1..8.timing.js  lyrics: Latin text + Chinese translation, a heading line per section

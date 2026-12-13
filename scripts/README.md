@@ -13,8 +13,8 @@ Helper scripts for maintaining the assets. Run everything from the repository ro
 - [level-loudness](#level-loudness), which brings a work's movements to −18 LUFS and fades the ones that start or end
   in mid-sound, needs Python 3 and ffmpeg (with libmp3lame) only.
 - The [denoise-audio-v2](denoise-audio-v2/README.md) scripts, which remove the wobbling whines and the hiss from
-  `assets/Handel/MessiahChinese` (replacing the notch filters of denoise-audio for those files), need Python 3 with
-  NumPy, and ffmpeg.
+  `assets/Handel/MessiahChinese` (replacing the notch filters of denoise-audio for those files), and the clicks
+  of LP rips (`declick.py`), need Python 3 with NumPy, and ffmpeg.
 
 | Script | Output (next to each `work.js`) |
 | --- | --- |
