@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "37 Haggai",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第37卷 · 小先知书 · 共2章\nHaggai\nOld Testament, book 37 · Minor Prophets · 2 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

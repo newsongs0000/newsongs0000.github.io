@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "64 3 John",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "新约第25卷 · 普通书信 · 共1章\nThe Third Epistle of John\nNew Testament, book 25 · General Epistles · 1 chapter",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" }

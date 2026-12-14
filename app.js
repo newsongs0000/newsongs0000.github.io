@@ -756,10 +756,9 @@ function updateInfoPane(composer, work) {
 // its translationVersions), e.g. the Bible's
 //   English:
 //     WEB ↗ (selected);
-//     OEB ↗ (available);
 //     KJV ↗ (available)
-// and, in a book the OEB does not have, OEB ↗ (not in this book). For a selected artist they are marked by the
-// translations of all its works. Updated when the choice changes (setTranslationChoice)
+// For a selected artist they are marked by the translations of all its works. Updated when the choice changes
+// (setTranslationChoice)
 function updateInfoLinks(composer, work) {
   const { links = [], linksLabel = '' } = work?.links?.length ? work : composer;
   const versions = work ? translationNames(work)
@@ -1150,11 +1149,10 @@ lyricsShownBoxes.forEach(box => {
    A work may have several translations of its lyrics: each line's
    translation, translation2, translation3, ... in its .timing.js files,
    named (in that order) by translationVersions in work.js, e.g. the
-   Bible's translationVersions: ["WEB", "OEB", "KJV"] (the World English
-   Bible, the default, the Open English Bible and the King James Version,
-   see scripts/bible), or ["WEB", "KJV"] in a book the OEB does not have
-   yet. For such a work the View Options panel shows a "Bible English
-   ver:" row, one button per translation, named after it, to pick the one
+   Bible's translationVersions: ["WEB", "KJV"] (the World English Bible,
+   the default, and the King James Version, see scripts/bible). For such
+   a work the View Options panel shows a "Bible English ver:" row, one
+   button per translation, named after it, to pick the one
    the translation column shows; the row is hidden for other works and
    while the translations aren't shown (see LYRICS SHOWN). A translation
    is picked by its name, so the choice applies to every work that has

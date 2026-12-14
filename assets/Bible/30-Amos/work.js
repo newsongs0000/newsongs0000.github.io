@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "30 Amos",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第30卷 · 小先知书 · 共9章\nAmos\nOld Testament, book 30 · Minor Prophets · 9 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

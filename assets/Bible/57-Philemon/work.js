@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "57 Philemon",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "新约第18卷 · 保罗书信 · 共1章\nThe Epistle of Paul the Apostle to Philemon\nNew Testament, book 18 · Pauline Epistles · 1 chapter",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" }

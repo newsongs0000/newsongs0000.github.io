@@ -6,18 +6,16 @@ onePageMp3Artist({
   name: "圣经 Holy Bible",
   nameSort: "2Holy Bible",
   // The English versions in the info pane, for the Bible, its books and chapters, a line each under "English:":
-  // "WEB ↗ (selected);", "OEB ↗ (available);", "KJV ↗ (available)"; version matches the books' translationVersions
-  // (see updateInfoLinks in app.js)
+  // "WEB ↗ (selected);", "KJV ↗ (available)"; version matches the books' translationVersions (see updateInfoLinks in
+  // app.js)
   linksLabel: "English:",
   links: [
     { text: "WEB", title: "World English Bible Updated (eBible.org)", url: "https://ebible.org/find/show.php?id=engwebu",
       version: "WEB" },
-    { text: "OEB", title: "Open English Bible (openenglishbible.org)", url: "https://openenglishbible.org/",
-      version: "OEB" },
     { text: "KJV", title: "King James Version (eBible.org)", url: "https://ebible.org/find/details.php?id=eng-kjv2006",
       version: "KJV" }
   ],
-  bio: "圣经：旧约39卷，新约27卷，共1189章。中文为和合本（1919年；新标点，简体）。英文对照默认为世界英文圣经更新版（World English Bible Updated，美式英文，公有领域，eBible.org），涵盖全部66卷；另有开放英文圣经（Open English Bible，2025.6版，美式拼写，CC0 公有领域，openenglishbible.org），涵盖新约全部及创世记、约书亚记、路得记、以斯帖记、诗篇和何西阿书至玛拉基书，共44卷；以及英王钦定本（King James Version，1769年牛津标准本），涵盖全部66卷。在 VIEW OPTIONS 中用 Bible English ver: WEB | OEB | KJV 切换。和合本、世界英文圣经与英王钦定本均取自 eBible.org，标为公有领域。每节一行，节号在前；诗篇的标题单独一行。和合本省略而只在脚注中注明“有古卷加”的经节，以括号列出。没有录音：用 ↓ / ↑ 键、轻扫或点击逐节显示。\nThe Holy Bible: 39 books of the Old Testament and 27 of the New, 1,189 chapters. Chinese: the Chinese Union Version (1919; new punctuation, simplified script). English: by default the World English Bible Updated (American English, public domain, eBible.org), in all 66 books; or the Open English Bible (release 2025.6, US spelling, CC0 public domain, openenglishbible.org), in the 44 books it has so far (the New Testament, Genesis, Joshua, Ruth, Esther, Psalms and Hosea to Malachi); or the King James Version (1769 Oxford standard text), in all 66. Switch with Bible English ver: WEB | OEB | KJV in View Options. The CUV, the WEB and the KJV are from eBible.org, marked public domain. One verse per line, with its number; a psalm's title is a line of its own. Verses the CUV leaves out and gives only in a footnote (\"some ancient manuscripts add\") are shown in parentheses. No recordings: step through the verses with ↓ / ↑, a swipe or a click.",
+  bio: "圣经：旧约39卷，新约27卷，共1189章。中文为和合本（1919年；新标点，简体）。英文对照默认为世界英文圣经更新版（World English Bible Updated，美式英文），另有英王钦定本（King James Version，1769年牛津标准本），在 VIEW OPTIONS 中用 Bible English ver: WEB | KJV 切换。和合本、世界英文圣经与英王钦定本均取自 eBible.org，标为公有领域。每节一行，节号在前；诗篇的标题单独一行。和合本省略而只在脚注中注明“有古卷加”的经节，以括号列出。没有录音：用 ↓ / ↑ 键、轻扫或点击逐节显示。\nThe Holy Bible: 39 books of the Old Testament and 27 of the New, 1,189 chapters. Chinese: the Chinese Union Version (1919; new punctuation, simplified script). English: by default the World English Bible Updated (American English), or the King James Version (1769 Oxford standard text); switch with Bible English ver: WEB | KJV in View Options. The CUV, the WEB and the KJV are from eBible.org, marked public domain. One verse per line, with its number; a psalm's title is a line of its own. Verses the CUV leaves out and gives only in a footnote (\"some ancient manuscripts add\") are shown in parentheses. No recordings: step through the verses with ↓ / ↑, a swipe or a click.",
   workFiles: [
     "01-Genesis/work.js",
     "02-Exodus/work.js",

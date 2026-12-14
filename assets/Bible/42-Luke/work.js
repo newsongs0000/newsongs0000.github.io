@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "42 Luke",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "新约第3卷 · 福音书 · 共24章\nThe Gospel According to St. Luke\nNew Testament, book 3 · Gospels · 24 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

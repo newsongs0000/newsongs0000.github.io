@@ -1166,7 +1166,7 @@ body {
 
 /* Links of the work or its artist (see updateInfoLinks in app.js): a column beside the titles (on a phone right below
    the artist's name, below), their label on a line of its own and each link (with its state, e.g.
-   "OEB ↗ (selected);") on its own line under it, indented two spaces; each opens a page elsewhere (↗) */
+   "WEB ↗ (selected);") on its own line under it, indented two spaces; each opens a page elsewhere (↗) */
 #info-links {
   grid-column: 2;
   grid-row: 1 / -1;

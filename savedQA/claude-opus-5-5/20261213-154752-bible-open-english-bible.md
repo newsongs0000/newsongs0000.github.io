@@ -384,3 +384,36 @@ others, position 2 would mean OEB in John but KJV in Exodus, so versions are now
 - On the Bible's own page the states follow the choice.
 - In the Song of Songs the 4-line list fits the desktop info pane.
 - index1.html shows Romans 16:25–27 in the OEB, with no console errors.
+
+---
+
+## Ask
+
+Delete OEB english translation of bible
+
+## Answer
+
+The Open English Bible is removed. Every book of the Bible now has **Bible English ver: WEB | KJV**: the World English
+Bible Updated (the default) and the King James Version.
+
+- **Data:** regenerated assets/Bible (18 MB → 16 MB). Every line has `translation` (WEB) and `translation2` (KJV), and
+  every work.js has `translationVersions: ["WEB", "KJV"]`. Checked that the CUV, WEB and KJV text of all 31,149 lines
+  is unchanged and that no `translation3` is left.
+- **make-bible.py:**
+  - The OEB input is gone; the command is now `make-bible.py <CUV> <KJV> <WEB> [<out>]`.
+  - Removed the code only the OEB needed: \nd Lord → LORD, `\em`, lines with no marker or starting with `\wj`,
+    the "Another appendix" (shorter ending of Mark) handling, the `\s`/`\rem`/`\ms` skips, the extra paragraph
+    markers, and finding files by `\id`.
+  - Kept what the WEB uses: footnote-only verses, cross reference removal, the Psalm 119 letters, Song of Songs
+    speakers, and the Romans move.
+  - The slimmer parser runs on the CUV, KJV and WEB without errors, and the output text is the same as before.
+- **artist.js:** the OEB link and the OEB part of the bio are removed.
+- **App:** no logic change, since versions are picked by name and the buttons come from each book's list. Updated
+  comments in app.js, index.html, index1.html and common.css.
+- **Docs:** README.md and scripts/README.md, which keeps one history note that the OEB was added and then removed.
+
+Tested in Chrome on John 3:
+
+- An old `translation=oeb` link shows the WEB, with WEB | KJV and "WEB (selected); KJV (available)".
+- KJV and WEB switch, and the URL follows.
+- No console errors.

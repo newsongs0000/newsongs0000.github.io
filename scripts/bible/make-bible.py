@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Generate assets/Bible from USFM files: the Chinese Union Version (和合本, simplified) as the lyrics' text, and as
-their translations the English versions: the World English Bible Updated (WEB, the default), the Open English Bible
-(OEB, in the books it has so far) and the King James Version (KJV).
+"""Generate assets/Bible from eBible.org's USFM files: the Chinese Union Version (和合本, simplified) as the lyrics'
+text, and as their translations the English versions: the World English Bible Updated (WEB, the default) and the King
+James Version (KJV).
 
-    python3 scripts/bible/make-bible.py <CUV usfm dir> <KJV usfm dir> <OEB usfm dir> <WEB usfm dir> [<output dir>]
+    python3 scripts/bible/make-bible.py <CUV usfm dir> <KJV usfm dir> <WEB usfm dir> [<output dir>]
 
 The output dir defaults to assets/Bible. It writes, for each of the 66 books, <NN-Book>/work.js and one
 ChapterN.timing.js per chapter (one line per verse, untimed), and overwrites them; artist.js is written by hand
 (it lists the work.js files). See scripts/README.md (bible) for where the USFM files come from.
-Each book's work.js names its English versions in order, translationVersions: ["WEB", "OEB", "KJV"] (or ["WEB",
-"KJV"] in a book the OEB does not have yet), and each line has them as "translation", "translation2" and
-"translation3"; the app shows the first by default, or the one picked (see TRANSLATION VERSIONS in app.js).
+Each book's work.js names its English versions in order, translationVersions: ["WEB", "KJV"], and each line has them
+as "translation" and "translation2"; the app shows the first by default, or the one picked (see TRANSLATION VERSIONS
+in app.js).
 """
 import json
 import re
@@ -73,12 +73,9 @@ def chinese_number(n):
 
 
 # Character markup kept as plain text: \add (words added by the translators), \pn (proper names), \nd (the name
-# of God, LORD), \wj (words of Jesus), \qs (Selah), \tl (transliterations), \em (emphasis: OEB), \bk (a book's
-# name: WEB);
+# of God, LORD), \wj (words of Jesus), \qs (Selah), \tl (transliterations), \bk (a book's name: WEB);
 # \w word|strong="..."\w* keeps the word
-CHAR_MARKERS = re.compile(r'\\\+?(?:add|pn|nd|wj|qs|tl|em|bk)(?: |\*)')  # an opening marker ends with a space
-# The OEB writes the name of God as \nd Lord\nd* (printed in small capitals); the KJV's text has LORD itself
-NAME_OF_GOD = re.compile(r'\\(\+?)nd (.*?)\\\1nd\*')
+CHAR_MARKERS = re.compile(r'\\\+?(?:add|pn|nd|wj|qs|tl|bk)(?: |\*)')  # an opening marker ends with a space
 WORD = re.compile(r'\\\+?w ([^|\\]*)\|[^\\]*?\\\+?w\*')
 FOOTNOTE = re.compile(r'\\f .*?\\f\*', re.S)
 XREF = re.compile(r'\\x .*?\\x\*', re.S)  # cross references (WEB): left out
@@ -86,26 +83,18 @@ PARAGRAPH = re.compile(r'^\\(\w+)\s?(.*)$')
 VERSE = re.compile(r'^(\d+)(?:-(\d+))?\s?(.*)$', re.S)
 
 
-def plain(text, upper_name_of_god=False):
+def plain(text):
     text = WORD.sub(r'\1', text)
-    if upper_name_of_god:
-        text = NAME_OF_GOD.sub(lambda m: m[2].upper(), text)
     return CHAR_MARKERS.sub('', text)
 
 
 # A footnote that gives the text of a verse left out of the main text: "\fr 18:10 \ft 有古卷加：\+fv 11 \+fv*\ft 人子来…"
 ADDED_VERSE = re.compile(r'\\fr (\d+)[:.]\d+ .*?\\\+?fv (\d+)\s*\\\+?fv\*(.*)\\f\*', re.S)
-# A verse that is only a footnote (the OEB's verses left out of its text): "\v 21 \f + \fr 17:21 \ft Some later
-# manuscripts add: But this kind does not go out except by prayer and fasting.\f*"
-# Markers within a footnote's text, e.g. the WEB's "TR adds \\fqa Philip said, …"
+# A verse that is only a footnote (the WEB's Acts 8:37 and 15:34): "\v 37 \f + \fr 8:37 \ft TR adds \fqa Philip said,
+# …\f*", with the markers within the footnote's text (\fqa)
 FOOTNOTE_MARKERS = re.compile(r'\\\+?f(?:qa|q|k|t|l|w|p|v)\*? ?')
 NOTE_VERSE = re.compile(r'^\\v (\d+) \\f \+ \\fr (\d+)[:.](\d+) ?\\ft (.*?)\\f\*\s*$', re.M)
 
-
-# Section headings whose text belongs to no verse, and is left out: the OEB's shorter ending of Mark, after 16:20,
-# which neither the KJV nor the CUV has. (Text under any other heading, before the next verse, goes on with the verse
-# before it, as in the OEB's Genesis 22:19, Haggai 1:15, Luke 23:56 and 1 Timothy 6:2)
-UNNUMBERED_SECTIONS = {'Another appendix'}
 
 # Verses an English version has elsewhere than the CUV and the KJV, moved to their place there: the WEB has the
 # doxology of Romans at 14:24-26 (its 16:25 is only a footnote saying so), the CUV and the KJV at 16:25-27
@@ -135,35 +124,25 @@ def title_case(name):
     return ' '.join(w if i and w in SMALL_WORDS else w.capitalize() for i, w in enumerate(words))
 
 
-def parse_book(path, upper_name_of_god=False):
+def parse_book(path):
     """{ 'name', 'long_name', 'chapters': {n: {'title', 'book_title', 'verses': [(first, last, [segments])]}},
-         'added': {(chapter, verse): text of a verse that only a footnote gives},
-         'dropped': [text of no verse, under a heading in UNNUMBERED_SECTIONS] }"""
+         'added': {(chapter, verse): text of a verse that only a footnote gives} }"""
     text = path.read_text(encoding='utf-8')
     added = {(int(m[1]), int(m[2])): plain(m[3].replace('\\ft', ' '))
              for m in map(ADDED_VERSE.search, FOOTNOTE.findall(text)) if m}  # one footnote at a time
-    notes = {(int(m[2]), int(m[3])): plain(FOOTNOTE_MARKERS.sub('', m[4]), upper_name_of_god).strip()
+    notes = {(int(m[2]), int(m[3])): plain(FOOTNOTE_MARKERS.sub('', m[4])).strip()
              for m in NOTE_VERSE.finditer(text) if m[1] == m[3]}
     text = XREF.sub('', FOOTNOTE.sub('', text))
-    book = {'name': None, 'long_name': None, 'chapters': {}, 'added': added, 'dropped': []}
+    book = {'name': None, 'long_name': None, 'chapters': {}, 'added': added}
     chapter = None
     pending = []  # text before the next verse: a Song of Songs speaker
-    unnumbered = False  # under a heading in UNNUMBERED_SECTIONS, since the last verse
     for raw in text.splitlines():
         m = PARAGRAPH.match(raw.strip(' \t\r\n'))
-        if m and CHAR_MARKERS.match(raw.strip(' \t\r\n')):
-            m = None  # a line of text that starts with words of Jesus (\wj) or the like: the OEB's Revelation 2
-        if m:
-            marker, rest = m.group(1), plain(m.group(2), upper_name_of_god)
-        elif not raw.strip(' \t\r\n'):
+        if not m:
+            if raw.strip(' \t\r\n'):
+                raise ValueError(f'{path.name}: unexpected line {raw!r}')
             continue
-        elif chapter is not None:
-            marker, rest = 'p', plain(raw.strip(' \t\r\n'), upper_name_of_god)  # the OEB goes on without a
-            # paragraph marker
-        else:
-            raise ValueError(f'{path.name}: unexpected line {raw!r}')
-        if marker in ('s', 's1', 's2'):
-            unnumbered = rest.strip() in UNNUMBERED_SECTIONS
+        marker, rest = m.group(1), plain(m.group(2))
         if marker == 'h':
             book['name'] = rest.strip()
         elif marker == 'toc1':
@@ -171,12 +150,10 @@ def parse_book(path, upper_name_of_god=False):
         elif marker == 'c':
             chapter = {'title': [], 'book_title': None, 'verses': []}
             book['chapters'][int(rest)] = chapter
-        elif chapter is None or marker in ('id', 'ide', 'toc2', 'toc3', 'mt1', 'mt2', 'r', 's', 's1', 's2', 'b',
-                                           'rem', 'ms', 'cl'):
+        elif chapter is None or marker in ('id', 'ide', 'toc2', 'toc3', 'mt1', 'mt2', 'r', 's1', 's2', 'b', 'cl'):
             # Before the first chapter: the book's titles. Parallel passages (\r), section headings (\s1: Psalm
             # 119's Hebrew letters and the epistles' subscriptions in the KJV; \s2: Amos' oracle headings in the
-            # CUV; \s: the OEB's), blank lines, the OEB's remarks (\rem) and its books of the Psalms (\ms), and the
-            # WEB's chapter label (\cl Psalm) are left out
+            # CUV), blank lines and the WEB's chapter label (\cl Psalm) are left out
             continue
         elif marker == 'ms1':
             chapter['book_title'] = rest.replace(' ', '')  # 诗篇卷一 (the CUV writes 诗 篇 卷 二)
@@ -192,21 +169,16 @@ def parse_book(path, upper_name_of_god=False):
             first, last = int(v.group(1)), int(v.group(2) or v.group(1))
             chapter['verses'].append((first, last, pending + [v.group(3)]))
             pending = []
-            unnumbered = False
-        elif marker in ('p', 'q', 'q1', 'q2', 'q3', 'm', 'mi', 'pi', 'pi1', 'li1', 'nb'):
+        elif marker in ('p', 'q1', 'q2', 'm', 'mi', 'pi1', 'li1', 'nb'):
             # A paragraph or a poetic line: it goes on with the current verse, or starts the next one
             if rest.startswith('\\v '):
                 v = VERSE.match(plain(rest[3:]))
                 first, last = int(v.group(1)), int(v.group(2) or v.group(1))
                 chapter['verses'].append((first, last, pending + [v.group(3)]))
                 pending = []
-                unnumbered = False
             elif rest.strip():
                 if not chapter['verses']:
                     raise ValueError(f'{path.name}: text before the first verse: {raw!r}')
-                if unnumbered:
-                    book['dropped'].append(f'{book["name"]} {list(book["chapters"])[-1]}: {rest.strip()}')
-                    continue
                 chapter['verses'][-1][2].extend(pending + [rest])  # a new speaker within the verse
                 pending = []
         else:
@@ -366,39 +338,22 @@ def book_file(usfm_dir, code):
     return files[0]
 
 
-def book_files_by_id(usfm_dir):
-    """{USFM code: file} of the books in a folder, by their \\id line (the OEB's files are named 43-John.usfm)"""
-    files = {}
-    for path in sorted(Path(usfm_dir).glob('*.usfm')):
-        first = path.read_text(encoding='utf-8').lstrip('\ufeff').split('\n', 1)[0]
-        if first.startswith('\\id '):
-            files[first.split()[1]] = path
-    return files
-
-
-def main(cuv_dir, kjv_dir, oeb_dir, web_dir, out_dir):
+def main(cuv_dir, kjv_dir, web_dir, out_dir):
     out_dir = Path(out_dir)
     problems = []
     work_files = []
     totals = {'chapters': 0, 'lines': 0}
-    oeb_files = book_files_by_id(oeb_dir)
-    oeb_books = []
-    dropped = []
     for index, (code, category_zh, category_en) in enumerate(BOOKS, start=1):
         zh = parse_book(book_file(cuv_dir, code))
         en = parse_book(book_file(kjv_dir, code))
-        oeb = parse_book(oeb_files[code], upper_name_of_god=True) if code in oeb_files else None
         web = parse_book(book_file(web_dir, code))  # the WEB Updated writes LORD itself
         if ('WEB', code) in MOVED_VERSES:
             move_verses(web, MOVED_VERSES['WEB', code], 'WEB', code, problems)
         # The English versions of this book, in translationVersions order: the WEB first, the default
-        english = [('WEB', web), *([('OEB', oeb)] if oeb else []), ('KJV', en)]
+        english = [('WEB', web), ('KJV', en)]
         for name, book in english:
             if sorted(zh['chapters']) != sorted(book['chapters']):
                 problems.append(f'{code}: chapters differ: CUV {len(zh["chapters"])}, {name} {len(book["chapters"])}')
-            dropped += [f'{name} {text}' for text in book['dropped']]
-        if oeb:
-            oeb_books.append(en['name'])
         work_id = re.sub(r'\s+', '-', en['name'].lower())
         folder = f'{index:02d}-' + en['name'].title().replace(' ', '')
         work_dir = out_dir / folder
@@ -433,15 +388,12 @@ def main(cuv_dir, kjv_dir, oeb_dir, web_dir, out_dir):
 
     for problem in problems:
         print('note:', problem)
-    for text in dropped:
-        print('note: text of no verse, left out:', text)
     print(f'{len(BOOKS)} books, {totals["chapters"]} chapters, {totals["lines"]} lines written to {out_dir}')
-    print(f'OEB in {len(oeb_books)} books: {", ".join(oeb_books)}')
     print('workFiles for artist.js:')
     print(',\n'.join(f'    "{f}"' for f in work_files))
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (5, 6):
+    if len(sys.argv) not in (4, 5):
         raise SystemExit(__doc__)
-    main(*sys.argv[1:5], sys.argv[5] if len(sys.argv) == 6 else Path(__file__).parents[2] / 'assets' / 'Bible')
+    main(*sys.argv[1:4], sys.argv[4] if len(sys.argv) == 5 else Path(__file__).parents[2] / 'assets' / 'Bible')
