@@ -171,7 +171,8 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     lyrics take the rest, so the song navigation and lyrics move up when you collapse tree folders or the whole
     **SONGS** panel. The **SONGS** title bar stays at the top of the pane while the tree scrolls. The LYRICS TIMING
     panel is not shown.
-- **Playback control section** (the top bar of the right pane). These are the playback buttons: ◀◀ rewind to the
+- **Playback control section** (the top bar of the right pane; hidden when there is nothing to play, see **Text
+  only** below). These are the playback buttons: ◀◀ rewind to the
   beginning, −15s, ▶ / ❚❚ play/pause, +15s, ▶▶ fast-forward to the end, and **⌖** (sync), which scrolls the lyrics
   back to the highlighted line (in Auto mode the line being played) and shows it in the center, e.g. after you
   scrolled the lyrics to read ahead. Next to them are a draggable progress bar
@@ -204,8 +205,10 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     圣经旧约 Bible Old Testament and 圣经新约 Bible New Testament) has only its
     lines, which it reads from the file named by its `timingFile`. With no audio position to follow, its lines are
     stepped by hand in **either** highlight mode, as in Manual: ↓ / → for the next line, ↑ / ← for the previous one, a
-    swipe, or a click on a line. It starts with no line highlighted; ◀◀ clears the highlight. ▶ and Space do nothing,
-    and there is no picture over the text. Prev / Next go to the chapter before or after, across books (and from
+    swipe, or a click on a line. It starts with no line highlighted. Space does nothing, and there is no picture
+    over the text. With nothing to play, the playback control section is hidden, so the song navigation and the
+    lines move up; the song navigation bar has **⌖** (sync) and **⤢** (maximize) after **Next ▶** instead. The same
+    goes for a selected work or artist whose movements are all text only (a book of the Bible, or a testament). Prev / Next go to the chapter before or after, across books (and from
     Malachi to Matthew, across the testaments).
   - **Movement heading.** The number and title, then the subtitle (e.g. the Bible references) and the voicing.
   - **Lyric lines.** The current line has a gold left border, a tinted background and a larger font. Up to 4 lines
@@ -405,7 +408,9 @@ audio, for example for live singing. When you switch back to Auto, the highlight
 The **⤢** (maximize) button, at the right end of the playback controls, hides the left pane, the playback controls, the info pane and the song navigation buttons. Only the "now playing"
 title and the lyrics remain, in a larger font. The title bar keeps a play / pause and a Sync button between the
 movement title and its translation, the titles and the two buttons together in the middle of the bar (each title cut
-with an ellipsis if they don't fit). This suits projecting lyrics for an audience. The keyboard still works:
+with an ellipsis if they don't fit). For a text-only movement (see **Text only** in [Screen layout](#screen-layout))
+the **⤢** is in the song navigation bar, and the title bar has only the Sync button. This suits projecting lyrics for
+an audience. The keyboard still works:
 Space plays and pauses, and the arrow keys seek or step through lines. **Esc**, or the restore button (arrows
 pointing in, at the top right), restores the normal layout.
 

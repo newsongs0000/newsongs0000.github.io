@@ -454,3 +454,46 @@ and the New Testament artist page shows its books, bio and English links, with n
 
 Note: links that use the old id (`movement=bible/john/ch3`) no longer open a chapter; the page starts with nothing
 selected.
+
+---
+
+## Ask
+
+For songs that do not have audio or video, hide the play control panel
+
+## Answer
+
+For a movement with no audio or video (every Bible chapter), the play control panel at the top of the right pane is
+now hidden, and the Prev/Next bar and the lyrics move up into its place. The same applies when a work or artist with
+only such movements is selected (a Bible book, or a testament), so the panel doesn't flicker as you go from a book to
+its chapters.
+
+The panel also held ⌖ (sync) and ⤢ (maximize), which are still useful for reading. These now appear in the Prev/Next
+bar after Next, the way the maximized layout already shows its own buttons there. Maximized, a text-only chapter shows
+only ⌖ and ⟲ restore, without ▶.
+
+Changes:
+
+- **app.js:**
+  - `selectionIsTextOnly()` and `updatePlaybackControls()` toggle a `text-only` class on `#app`. They are called in
+    loadMovement, loadWork and loadArtist.
+  - Max is wired to both buttons, ⤢ in the playback panel and the new one in the bar.
+  - Updated the TEXT-ONLY MOVEMENTS, Max and Sync comments.
+- **index.html and index1.html:** a new `#btn-maximize-nav` in the bar. index1.html has no sync buttons, so there it
+  shows only ⤢.
+- **common.css:**
+  - `#app.text-only` hides `#playback-controls` and sets the right pane's rows to `auto 1fr auto`; on a phone, the
+    app grid loses the panel's row.
+  - Shows ⌖ and ⤢ in the bar, small on phones like Prev/Next.
+  - Maximized, hides ▶ and moves ⌖ to sit after the title.
+- **README.md:** the playback panel, Text only, and Maximized lyrics.
+
+Tested in Chrome:
+
+- Desktop, John 3: no panel, Next ⌖ ⤢ at the top.
+- ⌖ brings the highlighted verse back.
+- ⤢ maximizes with ⌖ and restore only, and restore and Esc work.
+- A Bible book page and testament page: no panel.
+- A Christmas song and the Christmas artist page: the panel is back.
+- 360 px phone, Psalm 23: rows correct and the buttons fit.
+- index1.html: ⤢ only, no errors.

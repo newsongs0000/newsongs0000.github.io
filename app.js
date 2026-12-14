@@ -617,6 +617,7 @@ function loadMovement(composer, work, movement, autoplay = false) {
   // Load the audio, or the video (see VIDEO); a text-only movement has neither (see TEXT-ONLY MOVEMENTS)
   loadMedia(movement);
   updateStepping();
+  updatePlaybackControls();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -665,6 +666,7 @@ function loadWork(composer, work) {
 
   loadMedia(null);  // stops what was playing
   updateStepping();
+  updatePlaybackControls();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -700,6 +702,7 @@ function loadArtist(composer) {
 
   loadMedia(null);  // stops what was playing
   updateStepping();
+  updatePlaybackControls();
   showPlaying(false);
   pickLineOnPlay = false;
   resetProgress();
@@ -1002,7 +1005,8 @@ function setHighlightMode(mode) {
    names its lyrics file with timingFile in work.js) has no audio position
    for Auto mode to follow. So its lines are stepped by hand in either
    mode, as in Manual: ↓ → / ↑ ←, a swipe or a click, starting with no
-   line highlighted; ◀◀ clears the highlight. ▶ and Space do nothing.
+   line highlighted; Space does nothing. The playback controls are hidden
+   (see updatePlaybackControls): Sync and Max are in the top bar instead.
 ================================================================ */
 function isTextOnly(movement) {
   return !!movement && !mediaFile(movement);
@@ -1011,6 +1015,23 @@ function isTextOnly(movement) {
 // True when the operator moves the highlight: in Manual mode, or on a text-only movement
 function stepsByHand() {
   return state.highlightMode === 'manual' || isTextOnly(currentMovement());
+}
+
+// True when the selection has nothing to play: a text-only movement, or a work or an artist (see SELECT WORK and
+// SELECT ARTIST) whose movements are all text-only, such as a book of the Bible
+function selectionIsTextOnly() {
+  const movement = currentMovement();
+  if (movement) return isTextOnly(movement);
+  const work = currentWork();
+  const artist = currentArtist();
+  const movements = work ? work.movements : artist ? artist.works.flatMap(w => w.movements) : [];
+  return movements.length > 0 && movements.every(isTextOnly);
+}
+
+// With nothing to play the playback controls are hidden (#app.text-only, see common.css): the top bar has its own
+// Sync and Max buttons instead, as it has in maximized lyrics mode (see MAXIMIZE LYRICS PANEL)
+function updatePlaybackControls() {
+  document.getElementById('app').classList.toggle('text-only', selectionIsTextOnly());
 }
 
 // The hint in the lyrics corner, and swipes (see SWIPE), go with stepping by hand
@@ -1098,9 +1119,12 @@ document.addEventListener('fullscreenchange', () => {
   if (!document.fullscreenElement) setLyricsMaximized(false);
 });
 
-document.getElementById('btn-maximize').addEventListener('click', e => {
-  e.currentTarget.blur();
-  setLyricsMaximized(true);
+// Max: in the playback controls, or in the top bar for a text-only movement (see updatePlaybackControls)
+['btn-maximize', 'btn-maximize-nav'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    e.currentTarget.blur();
+    setLyricsMaximized(true);
+  });
 });
 
 document.getElementById('btn-restore').addEventListener('click', e => {
@@ -2420,7 +2444,8 @@ document.getElementById('btn-ff-end').addEventListener('click', () => {
 });
 
 // Sync: back to the highlighted line (in auto mode the one being played), e.g. after scrolling the lyrics. The
-// playback controls' button, and the top bar's in maximized lyrics mode (index1.html has neither)
+// playback controls' button, and the top bar's in maximized lyrics mode and for a text-only movement (index1.html
+// has neither)
 ['btn-sync', 'btn-sync-max'].forEach(id => {
   document.getElementById(id)?.addEventListener('click', e => {
     e.currentTarget.blur();  // so Space doesn't re-activate the button

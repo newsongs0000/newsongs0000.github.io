@@ -497,6 +497,12 @@ body {
   #song-nav { gap: 6px; }
   #song-nav #btn-prev,
   #song-nav #btn-next { padding: 3px 6px; font-size: 0.66rem; }
+  /* Sync and Max beside them for a text-only movement (see #app.text-only), as small, leaving the titles their room */
+  #app.text-only:not(.lyrics-maximized) #song-nav :is(#btn-sync-max, #btn-maximize-nav) {
+    padding: 3px 6px;
+    font-size: 0.66rem;
+  }
+  #app.text-only:not(.lyrics-maximized) #btn-sync-max { margin-left: 0; }
   #now-playing:has(> #np-translation:not([hidden])),
   #right-pane:has(#lyrics-inner.bilingual) #now-playing {
     display: grid;
@@ -1247,6 +1253,7 @@ body {
    reverse, two arrows pointing in to the middle (restore). Sized in rem, not em, so both are the same size although
    the buttons' font sizes differ */
 #btn-maximize svg,
+#btn-maximize-nav svg,
 #btn-restore svg {
   width: 0.9rem;
   height: 0.9rem;
@@ -1269,6 +1276,18 @@ body {
 /* Song navigation buttons */
 #song-nav .ctrl-btn { padding: 7px 14px; font-size: 0.82rem; }
 
+/* ─── Nothing to play: a text-only movement (no audio or video, e.g. a chapter of the Bible), or a work or an artist
+   with only such movements (see updatePlaybackControls in app.js). No playback controls, so the song navigation and
+   the lyrics move up; the top bar has Sync and Max instead, after Next. Maximized, its own Sync and restore, without
+   play / pause ─── */
+#app.text-only #playback-controls { display: none; }
+#app.text-only:not(.lyrics-maximized) #right-pane { grid-template-rows: auto 1fr auto; }
+#app.text-only:not(.lyrics-maximized) #btn-sync-max,
+#app.text-only:not(.lyrics-maximized) #btn-maximize-nav { display: inline-block; }
+#app.text-only:not(.lyrics-maximized) #btn-sync-max { margin-left: 6px; }  /* a little apart from Next */
+#app.lyrics-maximized.text-only #btn-play-pause-max { display: none; }
+#app.lyrics-maximized.text-only #btn-sync-max { margin-left: var(--np-btn-space); }
+
 /* ─── Smartphone layout: playback controls on top, then navigation, then the rest of the player ─── */
 @media (max-width: 700px) {
   /* The right pane's panels are rows of the app grid themselves (display: contents), so the playback controls can go
@@ -1277,6 +1296,8 @@ body {
      panel. Maximized, only the song navigation and the lyrics are shown */
   #app { grid-template-columns: 1fr; grid-template-rows: auto fit-content(64%) auto minmax(0, 1fr) auto; }
   #app.lyrics-maximized { grid-template-rows: auto minmax(0, 1fr); }
+  /* Nothing to play (see #app.text-only above): no row for the playback controls */
+  #app.text-only:not(.lyrics-maximized) { grid-template-rows: fit-content(64%) auto minmax(0, 1fr) auto; }
   #right-pane { display: contents; }
   #playback-controls { order: -1; }
   #left-pane { border-right: none; border-bottom: 1px solid var(--border); overflow-y: auto; }
