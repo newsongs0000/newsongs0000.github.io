@@ -1,7 +1,7 @@
 onePageMp3Timing({
   "format": "onepagemp3-lyrics-timing",
   "version": 1,
-  "composer": "bible",
+  "composer": "new-testament",
   "work": "luke",
   "movement": "ch24",
   "lines": [

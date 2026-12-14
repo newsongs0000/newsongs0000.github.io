@@ -5,9 +5,11 @@ James Version (KJV).
 
     python3 scripts/bible/make-bible.py <CUV usfm dir> <KJV usfm dir> <WEB usfm dir> [<output dir>]
 
-The output dir defaults to assets/Bible. It writes, for each of the 66 books, <NN-Book>/work.js and one
-ChapterN.timing.js per chapter (one line per verse, untimed), and overwrites them; artist.js is written by hand
-(it lists the work.js files). See scripts/README.md (bible) for where the USFM files come from.
+The output dir defaults to assets/Bible. The Bible is two artists, the Old Testament (39 books) and the New (27), each
+a folder of its own, OldTestament/ and NewTestament/ (see TESTAMENTS). For each book the script writes
+<Testament>/<NN-Book>/work.js and one ChapterN.timing.js per chapter (one line per verse, untimed), and overwrites them;
+each testament's artist.js is written by hand (it lists the work.js files, which the script prints). See
+scripts/README.md (bible) for where the USFM files come from.
 Each book's work.js names its English versions in order, translationVersions: ["WEB", "KJV"], and each line has them
 as "translation" and "translation2"; the app shows the first by default, or the one picked (see TRANSLATION VERSIONS
 in app.js).
@@ -51,7 +53,8 @@ BOOKS = [
     ('REV', '预言书', 'Prophecy'),
 ]
 OLD_TESTAMENT = 39
-ARTIST_ID = 'bible'
+# The two artists, (id: each .timing.js file's "composer", folder): the first OLD_TESTAMENT books, then the rest
+TESTAMENTS = [('old-testament', 'OldTestament'), ('new-testament', 'NewTestament')]
 
 DIGITS = '零一二三四五六七八九'
 
@@ -290,8 +293,8 @@ def js_string(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-def timing_file_text(work_id, movement_id, lines):
-    head = {'format': 'onepagemp3-lyrics-timing', 'version': 1, 'composer': ARTIST_ID,
+def timing_file_text(artist_id, work_id, movement_id, lines):
+    head = {'format': 'onepagemp3-lyrics-timing', 'version': 1, 'composer': artist_id,
             'work': work_id, 'movement': movement_id}
     return ('onePageMp3Timing(' + json.dumps(head, ensure_ascii=False, indent=2)[:-2] + ',\n  "lines": [\n'
             + ',\n'.join('    ' + json.dumps(l, ensure_ascii=False, separators=(',', ':')) for l in lines)
@@ -341,7 +344,7 @@ def book_file(usfm_dir, code):
 def main(cuv_dir, kjv_dir, web_dir, out_dir):
     out_dir = Path(out_dir)
     problems = []
-    work_files = []
+    work_files = {artist_id: [] for artist_id, _ in TESTAMENTS}
     totals = {'chapters': 0, 'lines': 0}
     for index, (code, category_zh, category_en) in enumerate(BOOKS, start=1):
         zh = parse_book(book_file(cuv_dir, code))
@@ -355,8 +358,9 @@ def main(cuv_dir, kjv_dir, web_dir, out_dir):
             if sorted(zh['chapters']) != sorted(book['chapters']):
                 problems.append(f'{code}: chapters differ: CUV {len(zh["chapters"])}, {name} {len(book["chapters"])}')
         work_id = re.sub(r'\s+', '-', en['name'].lower())
+        artist_id, testament_dir = TESTAMENTS[0 if index <= OLD_TESTAMENT else 1]
         folder = f'{index:02d}-' + en['name'].title().replace(' ', '')
-        work_dir = out_dir / folder
+        work_dir = out_dir / testament_dir / folder
         work_dir.mkdir(parents=True, exist_ok=True)
         movements = []
         for number in sorted(zh['chapters']):
@@ -364,7 +368,8 @@ def main(cuv_dir, kjv_dir, web_dir, out_dir):
             lines = chapter_lines(code, number, zh['chapters'][number], versions, zh['added'], problems)
             movement_id = f'ch{number}'
             timing_name = f'Chapter{number}.timing.js'
-            (work_dir / timing_name).write_text(timing_file_text(work_id, movement_id, lines), encoding='utf-8')
+            (work_dir / timing_name).write_text(timing_file_text(artist_id, work_id, movement_id, lines),
+                                                encoding='utf-8')
             psalm = code == 'PSA'
             movement = {
                 'id': movement_id,
@@ -384,13 +389,14 @@ def main(cuv_dir, kjv_dir, web_dir, out_dir):
         (work_dir / 'work.js').write_text(
             work_file_text(index, work_id, zh, en, [name for name, _ in english], category_zh, category_en,
                            movements), encoding='utf-8')
-        work_files.append(f'{folder}/work.js')
+        work_files[artist_id].append(f'{folder}/work.js')
 
     for problem in problems:
         print('note:', problem)
     print(f'{len(BOOKS)} books, {totals["chapters"]} chapters, {totals["lines"]} lines written to {out_dir}')
-    print('workFiles for artist.js:')
-    print(',\n'.join(f'    "{f}"' for f in work_files))
+    for artist_id, testament_dir in TESTAMENTS:
+        print(f'workFiles for {testament_dir}/artist.js ({artist_id}):')
+        print(',\n'.join(f'    "{f}"' for f in work_files[artist_id]))
 
 
 if __name__ == '__main__':

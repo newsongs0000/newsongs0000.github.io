@@ -1,7 +1,7 @@
 onePageMp3Timing({
   "format": "onepagemp3-lyrics-timing",
   "version": 1,
-  "composer": "bible",
+  "composer": "old-testament",
   "work": "judges",
   "movement": "ch1",
   "lines": [

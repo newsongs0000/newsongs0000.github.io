@@ -200,11 +200,13 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     fades in when it starts. All the playback controls, Mute, Max, Prev / Next and auto-advance work as for an MP3. A
     video without lyrics shows no "No lyrics" message. A phone keeps playing an MP3 with the screen off, but may pause a
     video.
-  - **Text only.** A movement with no `audio` or `video` in `work.js` (each chapter of 圣经 Holy Bible) has only its
+  - **Text only.** A movement with no `audio` or `video` in `work.js` (each chapter of the Bible's two artists,
+    圣经旧约 Bible Old Testament and 圣经新约 Bible New Testament) has only its
     lines, which it reads from the file named by its `timingFile`. With no audio position to follow, its lines are
     stepped by hand in **either** highlight mode, as in Manual: ↓ / → for the next line, ↑ / ← for the previous one, a
     swipe, or a click on a line. It starts with no line highlighted; ◀◀ clears the highlight. ▶ and Space do nothing,
-    and there is no picture over the text. Prev / Next go to the chapter before or after, across books.
+    and there is no picture over the text. Prev / Next go to the chapter before or after, across books (and from
+    Malachi to Matthew, across the testaments).
   - **Movement heading.** The number and title, then the subtitle (e.g. the Bible references) and the voicing.
   - **Lyric lines.** The current line has a gold left border, a tinted background and a larger font. Up to 4 lines
     above and 4 below it use the "above" and "below" colors. Lines further away are faded. The current line is kept
@@ -284,10 +286,10 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     easy to read. With the system's "reduce motion" setting on, the graphics never move.
 - **Bottom info pane.** Shows the artist's name, the work's title with its opus number and year, the premiere
   (`Premiere: …`) and the work's description; for a selected artist, its name and `bio`. Beside the titles (in the
-  smartphone layout right below the artist's name, e.g. 圣经 Holy Bible) it lists the `links` of the work (its own,
+  smartphone layout right below the artist's name, e.g. 圣经新约 Bible New Testament) it lists the `links` of the work (its own,
   else its artist's): their
   `linksLabel` on a line, then each link on a line of its own, indented two spaces, each opening in a new tab, e.g.
-  for the Bible, its books and chapters the World English Bible Updated and the King James Version (both on
+  for each testament of the Bible, its books and chapters the World English Bible Updated and the King James Version (both on
   eBible.org); hover for the full name. A link with a `version` (one of the work's `translationVersions`) says which
   translation is selected, i.e. shown, and that the other is available (or, for a version a work does not have,
   "not in this book"):
@@ -427,7 +429,7 @@ Add parameters to the page URL. Colors are any CSS color, and `#` must be writte
 The app rewrites the URL as you change the view options (the mode, Show, translation version, Mute, font size,
 divider, panels, background, image set and repeat), so reloading or sharing the link keeps them. It writes only the options that differ
 from their default and removes the others, so a page with every option at its default has just the selection in its
-URL, e.g. `index.html?movement=bible/psalms/ch23`.
+URL, e.g. `index.html?movement=old-testament/psalms/ch23`.
 
 | Parameter | Sets | Default |
 |---|---|---|
@@ -737,15 +739,22 @@ index1.html                same page with the audio always silent (the Mute box 
 common.css                 all styles; color variables at the top
 app.js                     all behavior; APP_DATA.artistFiles at the top
 assets/
-  Bible/                   圣经 Holy Bible — 66 books (works) in canonical order, 1,189 chapters (movements), text only:
-    artist.js              no recordings and no pictures. Each verse is a line: the Chinese Union Version (和合本,
-                           1919; new punctuation, simplified script) with an English translation (Bible English ver:
-                           WEB | KJV): the World English Bible Updated (American English), the default, or the King
-                           James Version (1769 text). All three are from eBible.org's USFM files, marked public domain
-    01-Genesis/ … 66-Revelation/
-      work.js              the book: one movement per chapter (Psalms: 第一篇 / Psalm 1, with 诗篇卷一–五 as subtitles)
-      Chapter1..N.timing.js  one line per verse, untimed; a psalm's title is a line of its own; Song of Songs keeps the
-                           CUV's speakers (〔新娘〕, and the WEB's: [Beloved]); a KJV verse the CUV gives only in a
+  Bible/                   the Holy Bible, two artists: 66 books (works) in canonical order, 1,189 chapters
+                           (movements), text only: no recordings and no pictures. Each verse is a line: the Chinese
+                           Union Version (和合本, 1919; new punctuation, simplified script) with an English translation
+                           (Bible English ver: WEB | KJV): the World English Bible Updated (American English), the
+                           default, or the King James Version (1769 text). All three are from eBible.org's USFM files,
+                           marked public domain
+    OldTestament/          圣经旧约 Bible Old Testament (id old-testament) — 39 books, 929 chapters
+      artist.js
+      01-Genesis/ … 39-Malachi/
+    NewTestament/          圣经新约 Bible New Testament (id new-testament) — 27 books, 260 chapters
+      artist.js
+      40-Matthew/ … 66-Revelation/
+      (each book:)
+        work.js            the book: one movement per chapter (Psalms: 第一篇 / Psalm 1, with 诗篇卷一–五 as subtitles)
+        Chapter1..N.timing.js  one line per verse, untimed; a psalm's title is a line of its own; Song of Songs keeps
+                           the CUV's speakers (〔新娘〕, and the WEB's: [Beloved]); a KJV verse the CUV gives only in a
                            footnote (e.g. Matthew 18:11) is shown as （有古卷加：…）, and a WEB verse it gives only in
                            a footnote as (TR adds …). All generated by scripts/bible/make-bible.py
   AnlunHuang/              黄安伦 — Chinese Requiem (安魂曲, Op. 63), 8 movements

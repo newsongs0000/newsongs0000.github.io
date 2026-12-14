@@ -247,14 +247,16 @@ the leveled ("smooth") versions moved to `assets/Sleeping/local/*Smooth`, on thi
 
 ## bible
 
-[bible/make-bible.py](bible/make-bible.py) generates `assets/Bible`: for each of the 66 books a folder
-(`01-Genesis` … `66-Revelation`) with its `work.js` (one text-only movement per chapter, see **Text only** in the main
-README) and one `ChapterN.timing.js` per chapter. Each verse is one untimed line: the Chinese Union Version (和合本,
+[bible/make-bible.py](bible/make-bible.py) generates `assets/Bible`, the Bible as two artists: the Old Testament in
+`assets/Bible/OldTestament` (artist id `old-testament`) and the New in `assets/Bible/NewTestament` (`new-testament`).
+For each of the 66 books it writes a folder in its testament's (`OldTestament/01-Genesis` …
+`NewTestament/66-Revelation`) with its `work.js` (one text-only movement per chapter, see **Text only** in the main
+README) and one `ChapterN.timing.js` per chapter, whose `"composer"` is the testament's id. Each verse is one untimed line: the Chinese Union Version (和合本,
 simplified) as `text`, and the English versions as its translations: the World English Bible Updated (WEB) as
 `translation` (the default) and the King James Version (KJV) as `translation2`, each with the verse number in front.
 Each book's `work.js` names them in that order, `translationVersions: ["WEB", "KJV"]`, for the app's **Bible English
-ver** buttons (see **Translation versions** in the main README). It overwrites those files; `assets/Bible/artist.js`
-(the list of books) is kept by hand, and the script prints its `workFiles`.
+ver** buttons (see **Translation versions** in the main README). It overwrites those files; each testament's `artist.js`
+(with the list of its books) is kept by hand, and the script prints their `workFiles`.
 
 The sources are eBible.org's USFM files of the CUV, the WEB Updated (American English, "LORD" for God's name; it also
 has the Apocrypha, which are not used) and the KJV, all marked public domain there:

@@ -1,7 +1,7 @@
 onePageMp3Timing({
   "format": "onepagemp3-lyrics-timing",
   "version": 1,
-  "composer": "bible",
+  "composer": "old-testament",
   "work": "1-chronicles",
   "movement": "ch27",
   "lines": [

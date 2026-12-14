@@ -26,7 +26,8 @@ const APP_DATA = {
   version: "1.0",
   artistFiles: [
     "assets/Christmas/artist.js",
-    "assets/Bible/artist.js",
+    "assets/Bible/OldTestament/artist.js",
+    "assets/Bible/NewTestament/artist.js",
     "assets/Sleeping/artist.js",
     "assets/HuaguOpera/artist.js",
     "assets/HuangAnlun/artist.js",

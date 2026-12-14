@@ -417,3 +417,40 @@ Tested in Chrome on John 3:
 - An old `translation=oeb` link shows the WEB, with WEB | KJV and "WEB (selected); KJV (available)".
 - KJV and WEB switch, and the URL follows.
 - No console errors.
+
+---
+
+## Ask
+
+Devide bible into two artists: Bible Old Testiment and Bible New Testiment
+
+## Answer
+
+The Bible is now two artists:
+
+| Artist | Id | Folder | Books | Chapters |
+|---|---|---|---|---|
+| 圣经旧约 Bible Old Testament | `old-testament` | assets/Bible/OldTestament/ | 39 (Genesis–Malachi) | 929 |
+| 圣经新约 Bible New Testament | `new-testament` | assets/Bible/NewTestament/ | 27 (Matthew–Revelation) | 260 |
+
+- In SONGS they sit where the Bible was, Old before New (nameSort "2Holy Bible 1 …" and "2Holy Bible 2 …").
+- Prev/Next still crosses from Malachi 4 to Matthew 1.
+- Repeat Artist now repeats one testament.
+
+Changes:
+
+- **Folders:** moved the 66 book folders with `git mv`, so git sees 1,255 renames (use a renameLimit of 3000 or more to
+  see them). The old assets/Bible/artist.js became OldTestament/artist.js, and NewTestament/artist.js is new; each
+  has its own bio, the English links and its own workFiles. The moves are staged by `git mv`; nothing is committed.
+- **make-bible.py:** a new `TESTAMENTS` list replaces `ARTIST_ID`. It writes each book into `<Testament>/<NN-Book>`
+  with the testament's id as each chapter file's `"composer"`, and prints workFiles for each testament. Regenerated:
+  only the `"composer"` line of each chapter file changed (929 old-testament, 260 new-testament); all text and every
+  work.js are the same.
+- **app.js:** `APP_DATA.artistFiles` lists both artist.js files.
+- **README.md and scripts/README.md:** the new layout, ids and example URL (`movement=old-testament/psalms/ch23`).
+
+Tested in Chrome: SONGS shows both artists, Malachi 4 ↔ Matthew 1 by Next/Prev with the URL and info pane following,
+and the New Testament artist page shows its books, bio and English links, with no console errors.
+
+Note: links that use the old id (`movement=bible/john/ch3`) no longer open a chapter; the page starts with nothing
+selected.
