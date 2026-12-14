@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "11 1 Kings",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第11卷 · 历史书 · 共22章\nThe First Book of the Kings, Commonly Called the Third Book of the Kings\nOld Testament, book 11 · History · 22 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

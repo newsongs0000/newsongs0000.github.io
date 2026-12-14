@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "10 2 Samuel",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第10卷 · 历史书 · 共24章\nThe Second Book of Samuel Otherwise Called The Second Book of the Kings\nOld Testament, book 10 · History · 24 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

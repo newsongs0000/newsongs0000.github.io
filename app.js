@@ -9,8 +9,9 @@
    artist.works = [work, ...] once loaded.
    A movement's lyrics are not here: they are read from the .timing.js
    file next to its audio (see LYRICS TIMING), and become
-   movement.lyrics = [{ text, translation, translation2 }] once loaded
-   (translation2: a second translation, see TRANSLATION VERSIONS).
+   movement.lyrics = [{ text, translation, translation2, ... }] once loaded
+   (translation2, translation3, ...: more translations, see TRANSLATION
+   VERSIONS).
    If any line has a translation, the lyrics panel shows two columns:
    each line's original text beside its translation, highlighted together
    (see BILINGUAL LYRICS DIVIDER), unless the Original or Translation
@@ -428,7 +429,7 @@ const URL_DEFAULTS = {
   timing:           'collapsed',
   'view-options':   'collapsed',
   info:             'open',
-  translation:      '1',
+  translation:      '',
   bg:               'graphics',
   pictures:         '1',
   repeat:           'off',
@@ -519,7 +520,8 @@ function updateTimeInUrl() {
      info            open | collapsed, the info pane under the lyrics (default open; on a mobile
                      device in landscape it starts collapsed whatever this says; see
                      setInfoPaneOpen and mobileLandscape)
-     translation     1 | 2, which translation a work with two shows (default 1; see TRANSLATION VERSIONS)
+     translation     the name of the translation picked, e.g. kjv, for a work that has it (default none: each
+                     work's first; see TRANSLATION VERSIONS)
      bg              none | graphics | image, the lyrics background (default graphics; see BACKGROUND)
      pictures        1 | 2, which version of the movements' pictures the image background shows
                      (default 1; see PICTURE VERSIONS)
@@ -748,18 +750,21 @@ function updateInfoPane(composer, work) {
 
 // The info pane's links, beside the titles (on a phone right below the artist's name): the links of the selected
 // work (its own, else its artist's) or artist (work null), from links in work.js or artist.js
-// ([{ text, title, url, version }]), under their linksLabel, a line each, indented and separated by ";"; each opens in a new tab, its title (and URL) as its tooltip. A link with a
-// version names a translation (see TRANSLATION VERSIONS) and says whether it is the one selected (shown), the other
-// one available, or not in this work (not among its translationVersions), e.g. the Bible's
+// ([{ text, title, url, version }]), under their linksLabel, a line each, indented and separated by ";"; each opens
+// in a new tab, its title (and URL) as its tooltip. A link with a version names a translation (see TRANSLATION
+// VERSIONS) and says whether it is the one shown (selected), another one available, or not in this work (not among
+// its translationVersions), e.g. the Bible's
 //   English:
-//     OEB ↗ (selected);
+//     WEB ↗ (selected);
+//     OEB ↗ (available);
 //     KJV ↗ (available)
-// and, in a book the OEB does not have, OEB ↗ (not in this book); KJV ↗ (selected). For a selected artist they are
-// marked by the translations of its first work that has two. Updated when the choice changes (setTranslationVersion)
+// and, in a book the OEB does not have, OEB ↗ (not in this book). For a selected artist they are marked by the
+// translations of all its works. Updated when the choice changes (setTranslationChoice)
 function updateInfoLinks(composer, work) {
   const { links = [], linksLabel = '' } = work?.links?.length ? work : composer;
-  const versions = (work ?? composer.works?.find(w => w.translationVersions?.length > 1))?.translationVersions ?? [];
-  const selected = versions[versions.length > 1 && translationVersion === '2' ? 1 : 0];
+  const versions = work ? translationNames(work)
+                        : [...new Set((composer.works ?? []).flatMap(w => translationNames(w)))];
+  const selected = versions[shownTranslationIdx(versions)];
   const items = links.filter(l => l?.url).map(l => {
     const item = document.createElement('span');
     item.className = 'info-link';
@@ -1142,65 +1147,76 @@ lyricsShownBoxes.forEach(box => {
 
 /* ================================================================
    TRANSLATION VERSIONS
-   A work may have two translations of its lyrics: each line's
-   translation and translation2 in its .timing.js files, named (in that
-   order) by translationVersions in work.js, e.g. the Bible's
-   translationVersions: ["OEB", "KJV"] (the Open English Bible, the
-   default, and the King James Version, see scripts/bible). (A single
-   name, as in the Bible's books the OEB does not have yet, ["KJV"], only
+   A work may have several translations of its lyrics: each line's
+   translation, translation2, translation3, ... in its .timing.js files,
+   named (in that order) by translationVersions in work.js, e.g. the
+   Bible's translationVersions: ["WEB", "OEB", "KJV"] (the World English
+   Bible, the default, the Open English Bible and the King James Version,
+   see scripts/bible), or ["WEB", "KJV"] in a book the OEB does not have
+   yet. For such a work the View Options panel shows a "Bible English
+   ver:" row, one button per translation, named after it, to pick the one
+   the translation column shows; the row is hidden for other works and
+   while the translations aren't shown (see LYRICS SHOWN). A translation
+   is picked by its name, so the choice applies to every work that has
+   it; a work that does not (or before any is picked) shows its first.
+   Picking a work's first goes back to that default. (A single name only
    names the translation, for the info pane's links: see updateInfoLinks.)
-   For such a
-   work the View Options panel shows a "Bible English ver:" row, one
-   button per translation, named after it, to pick the one the
-   translation column shows (the first by default); the row is
-   hidden for other works and while the translations aren't shown (see
-   LYRICS SHOWN). The choice applies to every work that has two (a work
-   without translationVersions shows its translation) and is kept in the
-   URL parameter translation (see VIEW OPTIONS IN URL).
+   The choice is kept in the URL parameter translation, the name in lower
+   case (see VIEW OPTIONS IN URL).
 ================================================================ */
-const translationRow  = document.getElementById('translation-toggle');
-const translationBtns = [...translationRow.querySelectorAll('.ctrl-btn')];
-const TRANSLATION_VERSIONS = ['1', '2'];
-let translationVersion = '1';
+const translationRow = document.getElementById('translation-toggle');
+let translationChoice = (urlParam('translation') ?? '').toLowerCase();  // '' = each work's first
+
+// A work's translations (translationVersions in work.js), [] if it names none
+function translationNames(work) {
+  return work?.translationVersions ?? [];
+}
+
+// The index, in a list of translation names, of the one shown: the one picked, if in the list, else the first
+function shownTranslationIdx(names) {
+  return Math.max(0, names.findIndex(name => name.toLowerCase() === translationChoice));
+}
 
 // The translation of a lyric line of the selected work that the translation column shows
 function lyricTranslation(lyric) {
-  const second = translationVersion === '2' && currentWork()?.translationVersions?.length > 1;
-  return second ? lyric.translation2 : lyric.translation;
+  const idx = shownTranslationIdx(translationNames(currentWork()));
+  return idx ? lyric[`translation${idx + 1}`] : lyric.translation;
 }
 
-// Show the Bible English ver row for the selected work's translations, if it has two (see renderLyrics)
+// Show the Bible English ver row for the selected work's translations, if it has more than one, a button each
+// (see renderLyrics)
 function updateTranslationRow() {
-  const names = currentWork()?.translationVersions ?? [];
+  const names = translationNames(currentWork());
   translationRow.hidden = names.length < 2 || !state.lyricsShown.translation;
-  translationBtns.forEach((btn, i) => {
-    btn.textContent = names[i] ?? btn.dataset.translation;
-    btn.title = `Show the ${names[i] ?? `translation ${i + 1}`} translation`;
-  });
+  const shown = shownTranslationIdx(names);
+  translationRow.querySelectorAll('.ctrl-btn').forEach(btn => btn.remove());
+  translationRow.append(...names.map((name, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ctrl-btn';
+    btn.dataset.translation = name;
+    btn.textContent = name;
+    btn.title = `Show the ${name} translation`;
+    btn.classList.toggle('active', i === shown);
+    btn.setAttribute('aria-pressed', i === shown);
+    return btn;
+  }));
 }
 
-function setTranslationVersion(version) {
-  translationVersion = version;
-  rewriteUrlParams({ translation: version });
-  translationBtns.forEach(btn => {
-    const on = btn.dataset.translation === version;
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-pressed', on);
-  });
+// Pick a translation by name; the selected work's first is the default (no choice, no URL parameter)
+function setTranslationChoice(name) {
+  const first = translationNames(currentWork())[0] ?? '';
+  translationChoice = name.toLowerCase() === first.toLowerCase() ? '' : name.toLowerCase();
+  rewriteUrlParams({ translation: translationChoice || null });
   if (currentArtist()) {
-    renderLyrics(currentMovement(), true);
+    renderLyrics(currentMovement(), true);  // and the buttons (see updateTranslationRow)
     updateInfoLinks(currentArtist(), currentWork());  // which English is selected (see updateInfoLinks)
   }
 }
 
-translationBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    setTranslationVersion(btn.dataset.translation);
-    btn.blur();  // so Space doesn't re-activate the button
-  });
+translationRow.addEventListener('click', e => {
+  const btn = e.target.closest('.ctrl-btn');
+  if (btn) setTranslationChoice(btn.dataset.translation);  // the buttons are made anew, so none keeps the focus
 });
-
-setTranslationVersion(TRANSLATION_VERSIONS.includes(urlParam('translation')) ? urlParam('translation') : '1');
 
 /* ================================================================
    MUTE
@@ -1786,6 +1802,14 @@ function recordLineTime(idx, prevIdx) {
   updateTimingPanel();
 }
 
+// A lyric line's translation2, translation3, ... (see TRANSLATION VERSIONS), as strings, in order; none empty
+function moreTranslations(line) {
+  return Object.fromEntries(Object.entries(line ?? {})
+    .filter(([key, text]) => /^translation\d+$/.test(key) && text)
+    .sort(([a], [b]) => a.slice(11) - b.slice(11))
+    .map(([key, text]) => [key, String(text)]));
+}
+
 function timingDoc(movement) {
   const e = movementEntry(movement);
   const times = lyricTimes(movement) ?? [];
@@ -1797,10 +1821,10 @@ function timingDoc(movement) {
     movement: movement.id,
     audio:    timingFileAudio(movement),
     saved:    new Date().toISOString(),
-    // A line without a translation has no "translation" key (JSON drops undefined), nor "translation2"
+    // A line without a translation has no "translation" key (JSON drops undefined), nor "translation2" ...
     lines:    movement.lyrics.map((l, i) => ({ time: times[i] ?? null, text: l.text,
                                                translation: l.translation || undefined,
-                                               translation2: l.translation2 || undefined }))
+                                               ...moreTranslations(l) }))
   };
 }
 
@@ -1837,7 +1861,7 @@ function applyTimingDoc(doc, source) {
   if (source === 'file' || !movement.lyrics?.length) {
     movement.lyrics = doc.lines.map(l => ({ text: String(l?.text ?? ''),
                                             translation: String(l?.translation ?? ''),
-                                            translation2: String(l?.translation2 ?? '') }));
+                                            ...moreTranslations(l) }));
   } else if (doc.lines.length !== movement.lyrics.length) {
     console.warn(`Timing for ${doc.movement} has ${doc.lines.length} lines, lyrics have ${movement.lyrics.length}`);
   }

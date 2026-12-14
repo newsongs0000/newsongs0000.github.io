@@ -2,8 +2,8 @@
 
 OnePageMP3 is an MP3 song player built with plain HTML and JavaScript. While a song plays, it shows several lines of
 lyrics and highlights the line being sung. A movement can also be a short video, shown in the lyrics area, or text
-only, with no recording, such as the chapters of the Bible (和合本 with the Open English Bible or the King James Version
-beside it), read verse by verse.
+only, with no recording, such as the chapters of the Bible (和合本 with the World English Bible, the Open English Bible or
+the King James Version beside it), read verse by verse.
 
 - **One page, offline.** No server, build step, framework or internet connection is needed: open `index.html` and play.
 - **No dependencies.** It is plain HTML5, CSS Grid and ES6+ JavaScript, using the browser's `<audio>` element (and its
@@ -151,9 +151,10 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     [highlight mode](#lyrics-highlight-modes). The player starts in Manual.
   - **Show: ☑ Orig ☑ Transltn** (Original and Translation, under them) chooses which lyrics the panel shows, and which titles the top
     bar shows. See **Translation** below.
-  - **Bible English ver: OEB | KJV** (only for a work with two translations, such as the books of the Bible the Open
-    English Bible has, and only while Translation is shown) picks which translation the translation column shows: the
-    Open English Bible (the default) or the King James Version. See **Translation versions** below.
+  - **Bible English ver: WEB | OEB | KJV** (only for a work with more than one translation, such as the books of the
+    Bible, and only while Translation is shown) picks which translation the translation column shows: the World
+    English Bible (the default), the Open English Bible (in the books it has) or the King James Version. See
+    **Translation versions** below.
   - **Audio: ☑ Mute** (not on `index1.html`, see [Silent and sound pages](#silent-and-sound-pages))
     silences the audio without stopping it. The music keeps playing with no sound, so the lyrics are highlighted, the
     progress bar moves and the keyboard works exactly as usual. This suits showing the timed lyrics while the music is
@@ -227,12 +228,15 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
     does a movement with no translations at all. At least one box must stay checked, so the last checked box is
     disabled. The highlighted line stays the same when you change them. The choice applies to every movement and is
     not saved: reloading the page checks both again.
-  - **Translation versions.** A work may have two translations: each line's `"translation"` and `"translation2"` in
-    its `.timing.js` files, named by `translationVersions` in `work.js` (in that order). The **Bible English ver** row
-    then has one button per translation, named after it, e.g. **OEB | KJV** for the 44 books of the Bible that the
-    Open English Bible has so far (the other 22 books have only the KJV, `translationVersions: ["KJV"]`, and no such
-    row). The first is shown by default. The info pane says which is selected (see **Bottom info pane**). The choice applies to every work that has two, keeps the highlighted line, and is kept in the
-    `translation` URL parameter (`1`, the first, by default).
+  - **Translation versions.** A work may have several translations: each line's `"translation"`, `"translation2"`,
+    `"translation3"`, … in its `.timing.js` files, named by `translationVersions` in `work.js` (in that order). The
+    **Bible English ver** row then has one button per translation, named after it: **WEB | OEB | KJV** in the 44
+    books of the Bible that the Open English Bible has so far, **WEB | KJV** in the other 22. The first is shown by
+    default. A translation is picked by its name, so the choice applies to every work that has it, and a work that
+    does not shows its first instead: with **OEB** picked, Exodus shows the WEB, and John the OEB again. Picking a
+    work's first goes back to the default. The choice keeps the highlighted line and is kept in the `translation`
+    URL parameter (e.g. `kjv`; none for the default). The info pane says which is selected (see **Bottom info
+    pane**).
   - **Divider.** Drag the line between the two columns to change their widths (from 20% to 80% for each column).
     It turns gold under the mouse. Double-click it to go back to 45% for the Chinese column. The new width belongs to
     the Chinese column, so it keeps it when you go to a work that has its Chinese lyrics on the other side. It is kept in the
@@ -284,18 +288,21 @@ time, or Save the recording to its `.timing.js` file (see [Flow: timing the lyri
   (`Premiere: …`) and the work's description; for a selected artist, its name and `bio`. Beside the titles (in the
   smartphone layout right below the artist's name, e.g. 圣经 Holy Bible) it lists the `links` of the work (its own,
   else its artist's): their
-  `linksLabel` on a line, then each link on a line of its own, indented two spaces, each opening in a new tab, e.g. for the Bible, its books and chapters the Open English Bible (openenglishbible.org) and the King James
-  Version (eBible.org); hover for the full name. A link with a `version` (one of the work's `translationVersions`)
-  says which translation is selected, i.e. shown, and that the other is available:
+  `linksLabel` on a line, then each link on a line of its own, indented two spaces, each opening in a new tab, e.g.
+  for the Bible, its books and chapters the World English Bible Updated (eBible.org), the Open English Bible
+  (openenglishbible.org) and the King James Version (eBible.org); hover for the full name. A link with a `version`
+  (one of the work's `translationVersions`) says which translation is selected, i.e. shown, and that the others are
+  available:
 
   ```text
   English:
-    OEB ↗ (selected);
+    WEB ↗ (selected);
+    OEB ↗ (available);
     KJV ↗ (available)
   ```
 
-  and after **KJV** is picked in **Bible English ver** the other way round. In a book the OEB does not have yet:
-  **OEB ↗ (not in this book);** **KJV ↗ (selected)**. The arrow button at its
+  and after another is picked in **Bible English ver**, that one is selected. In a book the OEB does not have yet it
+  says **OEB ↗ (not in this book);**. The arrow button at its
   top right collapses it to an **INFO** title bar, giving the lyrics the room, and opens it again. It is open by
   default; the state is kept in the `info` URL parameter (`open` or `collapsed`). On a mobile device (phone or
   tablet) in landscape the pane collapses by itself, when the page loads or the device is turned; the arrow still
@@ -439,7 +446,7 @@ URL, e.g. `index.html?movement=bible/psalms/ch23`.
 | `bg` | The lyrics background: `none`, `graphics` or `image` (see **Background** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `graphics` |
 | `repeat` | What plays over and over: `off`, `artist` (the selected movement's artist) or `song` (its work). See [Repeat](#repeat). The app rewrites it when you pick one | `off` |
 | `repeat-order` | The order it plays in: `sort` (as in the tree) or `random`. The app rewrites it when you pick one | `sort` |
-| `translation` | Which translation the translation column shows, `1` or `2`, for a work that has two, e.g. the Bible's `1` OEB or `2` KJV (see **Translation versions** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `1` |
+| `translation` | Which translation the translation column shows, by name in lower case, for a work that has it, e.g. the Bible's `oeb` or `kjv` (see **Translation versions** in [Screen layout](#screen-layout)). The app rewrites it when you pick one, and removes it when you pick the work's first | none: each work's first (the Bible's WEB) |
 | `pictures` | Which image set the `image` background shows, `1` or `2`, for a movement that has two (see **Image sets** in [Screen layout](#screen-layout)). The app rewrites it when you pick one | `1` |
 | `bg-image` | The picture of the `image` background for every movement, a path relative to `index.html` or a URL, e.g. `assets/Handel/Handel.jpg`. Without it each movement shows its own `background` or `thumbnail` | — |
 | `bg-dim` | How much the page color covers the background, in percent (0 to 95). Lower shows more of the picture or graphics; higher keeps the lyrics clearer | `70` |
@@ -553,8 +560,8 @@ source material only, and the app does not read them.
          {"time":2.2,"text":"求主","translation":"O Lord,"},
      ```
 
-     A work with two translations (see **Translation versions** in [Screen layout](#screen-layout)) has the second as
-     `"translation2"` in each row. **Save** and **Export** keep the translations.
+     A work with several translations (see **Translation versions** in [Screen layout](#screen-layout)) has the
+     second as `"translation2"` in each row, the third as `"translation3"`, and so on. **Save** and **Export** keep the translations.
 2. If this browser has a recording for the movement (the panel says `· this browser`), click **Clear**. A recording
    matches times to lines by **position**, so after lines are added or removed its times would land on the wrong
    lines.
@@ -625,9 +632,9 @@ onePageMp3Work({
   pictureVersions: ["1: 基督教绘画", "2: 中国山水画"],  // tooltips of the Image set 1 | 2 buttons (optional)
   language: "zh",                 // language of the lyrics' "text"; the "zh" column gets 45% of the lyrics width
   translationLanguage: "en",      // language of the lyrics' "translation"
-  // translationVersions: ["OEB", "KJV"],  // two translations: names of the Bible English ver buttons for the
-                                  // lyrics' "translation" (the default) and "translation2"; one name just names
-                                  // the translation (optional; see Translation versions and Bottom info pane)
+  // translationVersions: ["WEB", "OEB", "KJV"],  // several translations: names of the Bible English ver
+                                  // buttons for the lyrics' "translation" (the default), "translation2", ...;
+                                  // one name just names the translation (optional; see Translation versions)
   year: 2004,                     // info pane: "title Op. 63 (2004)"
   opusNumber: "Op. 63",
   premiered: "Toronto, May 2004", // info pane: "Premiere: Toronto, May 2004"
@@ -737,14 +744,16 @@ assets/
   Bible/                   圣经 Holy Bible — 66 books (works) in canonical order, 1,189 chapters (movements), text only:
     artist.js              no recordings and no pictures. Each verse is a line: the Chinese Union Version (和合本,
                            1919; new punctuation, simplified script) with an English translation (Bible English ver:
-                           OEB | KJV): the Open English Bible (release 2025.6, US spelling, CC0 public domain,
-                           openenglishbible.org), the default, in the 44 books it has (the New Testament, Genesis,
-                           Joshua, Ruth, Esther, Psalms and Hosea–Malachi), and the King James Version (1769 text) in
-                           all 66. The CUV and KJV are from eBible.org's USFM files, marked public domain
+                           WEB | OEB | KJV): the World English Bible Updated (American English, public domain), the
+                           default, in all 66 books; the Open English Bible (release 2025.6, US spelling, CC0 public
+                           domain, openenglishbible.org) in the 44 books it has (the New Testament, Genesis, Joshua,
+                           Ruth, Esther, Psalms and Hosea–Malachi); and the King James Version (1769 text) in all 66.
+                           The CUV, WEB and KJV are from eBible.org's USFM files, marked public domain
     01-Genesis/ … 66-Revelation/
       work.js              the book: one movement per chapter (Psalms: 第一篇 / Psalm 1, with 诗篇卷一–五 as subtitles)
       Chapter1..N.timing.js  one line per verse, untimed; a psalm's title is a line of its own; Song of Songs keeps the
-                           CUV's speakers (〔新娘〕); a KJV verse the CUV gives only in a footnote (e.g. Matthew 18:11)
+                           CUV's speakers (〔新娘〕, and the WEB's: [Beloved]); a KJV verse the CUV gives only in a
+                           footnote (e.g. Matthew 18:11)
                            is shown as （有古卷加：…）, and an OEB verse it gives only in a footnote as (Some later
                            manuscripts add: …). All generated by scripts/bible/make-bible.py
   AnlunHuang/              黄安伦 — Chinese Requiem (安魂曲, Op. 63), 8 movements

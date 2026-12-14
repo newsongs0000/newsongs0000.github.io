@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "62 1 John",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "新约第23卷 · 普通书信 · 共5章\nThe First Epistle General of John\nNew Testament, book 23 · General Epistles · 5 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

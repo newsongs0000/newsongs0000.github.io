@@ -72,12 +72,10 @@
           <label title="Original"><input type="checkbox" value="original"    checked> Orig</label>
           <label title="Translation"><input type="checkbox" value="translation" checked> Transltn</label>
         </div>
-        <!-- Which translation the translation column shows, for a work that has two (the Bible: OEB, KJV; see
-             TRANSLATION VERSIONS in app.js); shown only then. app.js names the buttons -->
+        <!-- Which translation the translation column shows, for a work that has more than one (the Bible: WEB,
+             OEB, KJV; see TRANSLATION VERSIONS in app.js); shown only then. app.js makes a button for each -->
         <div id="translation-toggle" role="group" aria-label="Bible English version" hidden>
           <span id="translation-toggle-label">Bible English ver:</span>
-          <button class="ctrl-btn" data-translation="1">1</button>
-          <button class="ctrl-btn" data-translation="2">2</button>
         </div>
         <!-- On a mobile device the Mute box is hidden and the row is titled Font: instead (see common.css) -->
         <div id="audio-options" role="group" aria-labelledby="audio-options-label">

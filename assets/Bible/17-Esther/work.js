@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "17 Esther",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第17卷 · 历史书 · 共10章\nThe Book of Esther\nOld Testament, book 17 · History · 10 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

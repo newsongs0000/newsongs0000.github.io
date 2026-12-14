@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "01 Genesis",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第1卷 · 律法书 · 共50章\nThe First Book of Moses, called Genesis\nOld Testament, book 1 · The Law · 50 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

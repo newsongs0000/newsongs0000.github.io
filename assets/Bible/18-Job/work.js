@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "18 Job",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第18卷 · 诗歌智慧书 · 共42章\nThe Book of Job\nOld Testament, book 18 · Poetry and Wisdom · 42 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

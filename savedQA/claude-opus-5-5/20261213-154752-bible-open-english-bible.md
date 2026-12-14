@@ -317,3 +317,70 @@ Tested in Chrome on John 3, step by step:
 5. Click INFO's title bar: INFO collapses, LYRICS TIMING stays open.
 
 The URL parameters followed each change.
+
+---
+
+## Ask
+
+Add bible English translation version https://ebible.org/find/show.php?id=engwebu and make it the default English
+translation
+
+## Answer
+
+Added the World English Bible Updated (WEB) as the default English, for all 66 books.
+
+- **Source:** eBible.org's USFM, `engwebu_usfm.zip`.
+- **License:** public domain ("World English Bible" is a trademark: a changed text may not use the name; we only strip
+  markup).
+- **Language:** American English, with "LORD"/"GOD" for God's name.
+
+The Bible English ver buttons are now **WEB | OEB | KJV** in the 44 OEB books and **WEB | KJV** in the other 22.
+
+### Picking a version by name
+
+The app used to pick a version by its position (`translation=1|2`). With three versions in some books and two in
+others, position 2 would mean OEB in John but KJV in Exodus, so versions are now picked by name:
+
+- The URL parameter is `translation=oeb` or `translation=kjv`. With no parameter, each book shows its first version,
+  the WEB.
+- A book without the version picked shows the WEB. With OEB picked, Exodus shows the WEB and John the OEB again.
+- The info pane says "OEB ↗ (not in this book);".
+- Picking WEB removes the parameter.
+
+### Data (make-bible.py, regenerated assets/Bible: 13 MB → 18 MB)
+
+- New command line: `make-bible.py <CUV> <KJV> <OEB> <WEB> [<out>]`.
+- Lines have `translation` (WEB), `translation2` (OEB, or KJV in non-OEB books) and `translation3` (KJV), and
+  `translationVersions` lists them in that order.
+- How the WEB's USFM is handled:
+  - Cross references (`\x`), the chapter label (`\cl`) and footnote markers (`\fqa`) are removed; book names (`\bk`)
+    are kept as plain text.
+  - `\li1`, `\pi1` and `\mi` continue the current verse.
+  - Song of Songs speakers are shown in brackets: "[Beloved]".
+  - The Psalm 119 stanza letters, which the WEB marks as titles (`\d`), are left out, as the KJV's are.
+  - Romans: the WEB's 14:24–26 (the doxology) is moved to 16:25–27, where the CUV and the KJV have it.
+  - As in the KJV, the WEB has no 3 John 1:15 or Revelation 12:18.
+- **Checked:**
+  - The CUV, OEB and KJV text of all 31,149 lines is unchanged.
+  - The WEB matches eBible's plain-text edition (`engwebu_vpl.zip`) in all 30,788 verses, apart from the psalm
+    titles (their own line), the speakers, the Romans move, and one space before "Selah" in Psalm 68:32.
+
+### App (app.js, index.html, index1.html)
+
+- Lyrics keep any `translationN` fields, and timing Save/Export writes them back.
+- `translationChoice` (a name) replaces the old 1/2 version. The buttons are built from each book's list. The info
+  pane lists every version and marks the selected one.
+
+### Other files
+
+- artist.js: a WEB link first (https://ebible.org/find/show.php?id=engwebu), and the bio updated.
+- README.md and scripts/README.md updated.
+
+### Tested in Chrome
+
+- John 3 switches between WEB, OEB and KJV, and the URL and info pane follow.
+- Exodus with OEB picked shows the WEB, and back in John the OEB.
+- A reload with `translation=kjv` shows the KJV.
+- On the Bible's own page the states follow the choice.
+- In the Song of Songs the 4-line list fits the desktop info pane.
+- index1.html shows Romans 16:25–27 in the OEB, with no console errors.

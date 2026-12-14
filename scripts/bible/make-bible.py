@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Generate assets/Bible from USFM files: the Chinese Union Version (和合本, simplified) as the lyrics' text, and as
-their translation the Open English Bible (the default, in the books it has so far) and the King James Version.
+their translations the English versions: the World English Bible Updated (WEB, the default), the Open English Bible
+(OEB, in the books it has so far) and the King James Version (KJV).
 
-    python3 scripts/bible/make-bible.py <CUV usfm dir> <KJV usfm dir> <OEB usfm dir> [<output dir>]
+    python3 scripts/bible/make-bible.py <CUV usfm dir> <KJV usfm dir> <OEB usfm dir> <WEB usfm dir> [<output dir>]
 
 The output dir defaults to assets/Bible. It writes, for each of the 66 books, <NN-Book>/work.js and one
 ChapterN.timing.js per chapter (one line per verse, untimed), and overwrites them; artist.js is written by hand
 (it lists the work.js files). See scripts/README.md (bible) for where the USFM files come from.
-A book the OEB has gets translationVersions: ["OEB", "KJV"] in its work.js, and on each line the OEB as "translation"
-and the KJV as "translation2"; the app shows the first by default, or the other (see TRANSLATION VERSIONS in app.js).
-A book the OEB does not have yet has the KJV as "translation", and translationVersions: ["KJV"] (no choice; the info
-pane's links say the OEB is not in it).
+Each book's work.js names its English versions in order, translationVersions: ["WEB", "OEB", "KJV"] (or ["WEB",
+"KJV"] in a book the OEB does not have yet), and each line has them as "translation", "translation2" and
+"translation3"; the app shows the first by default, or the one picked (see TRANSLATION VERSIONS in app.js).
 """
 import json
 import re
@@ -73,13 +73,15 @@ def chinese_number(n):
 
 
 # Character markup kept as plain text: \add (words added by the translators), \pn (proper names), \nd (the name
-# of God, LORD), \wj (words of Jesus), \qs (Selah), \tl (transliterations), \em (emphasis: OEB);
+# of God, LORD), \wj (words of Jesus), \qs (Selah), \tl (transliterations), \em (emphasis: OEB), \bk (a book's
+# name: WEB);
 # \w word|strong="..."\w* keeps the word
-CHAR_MARKERS = re.compile(r'\\\+?(?:add|pn|nd|wj|qs|tl|em)(?: |\*)')  # an opening marker ends with a space
+CHAR_MARKERS = re.compile(r'\\\+?(?:add|pn|nd|wj|qs|tl|em|bk)(?: |\*)')  # an opening marker ends with a space
 # The OEB writes the name of God as \nd Lord\nd* (printed in small capitals); the KJV's text has LORD itself
 NAME_OF_GOD = re.compile(r'\\(\+?)nd (.*?)\\\1nd\*')
 WORD = re.compile(r'\\\+?w ([^|\\]*)\|[^\\]*?\\\+?w\*')
 FOOTNOTE = re.compile(r'\\f .*?\\f\*', re.S)
+XREF = re.compile(r'\\x .*?\\x\*', re.S)  # cross references (WEB): left out
 PARAGRAPH = re.compile(r'^\\(\w+)\s?(.*)$')
 VERSE = re.compile(r'^(\d+)(?:-(\d+))?\s?(.*)$', re.S)
 
@@ -95,6 +97,8 @@ def plain(text, upper_name_of_god=False):
 ADDED_VERSE = re.compile(r'\\fr (\d+)[:.]\d+ .*?\\\+?fv (\d+)\s*\\\+?fv\*(.*)\\f\*', re.S)
 # A verse that is only a footnote (the OEB's verses left out of its text): "\v 21 \f + \fr 17:21 \ft Some later
 # manuscripts add: But this kind does not go out except by prayer and fasting.\f*"
+# Markers within a footnote's text, e.g. the WEB's "TR adds \\fqa Philip said, …"
+FOOTNOTE_MARKERS = re.compile(r'\\\+?f(?:qa|q|k|t|l|w|p|v)\*? ?')
 NOTE_VERSE = re.compile(r'^\\v (\d+) \\f \+ \\fr (\d+)[:.](\d+) ?\\ft (.*?)\\f\*\s*$', re.M)
 
 
@@ -102,6 +106,22 @@ NOTE_VERSE = re.compile(r'^\\v (\d+) \\f \+ \\fr (\d+)[:.](\d+) ?\\ft (.*?)\\f\*
 # which neither the KJV nor the CUV has. (Text under any other heading, before the next verse, goes on with the verse
 # before it, as in the OEB's Genesis 22:19, Haggai 1:15, Luke 23:56 and 1 Timothy 6:2)
 UNNUMBERED_SECTIONS = {'Another appendix'}
+
+# Verses an English version has elsewhere than the CUV and the KJV, moved to their place there: the WEB has the
+# doxology of Romans at 14:24-26 (its 16:25 is only a footnote saying so), the CUV and the KJV at 16:25-27
+MOVED_VERSES = {('WEB', 'ROM'): {(14, 24): (16, 25), (14, 25): (16, 26), (14, 26): (16, 27)}}
+
+
+def move_verses(book, moves, name, code, problems):
+    """Move verses of a parsed book: {(chapter, verse): (chapter, verse)}, replacing what is at the target"""
+    for (from_ch, from_v), (to_ch, to_v) in moves.items():
+        source = book['chapters'][from_ch]['verses']
+        moved = next(v for v in source if v[0] == from_v)
+        source.remove(moved)
+        target = book['chapters'][to_ch]['verses']
+        target[:] = [v for v in target if v[0] != to_v] + [(to_v, to_v, moved[2])]
+        target.sort(key=lambda v: v[0])
+        problems.append(f'{code} {from_ch}:{from_v}: in the {name}, moved to {to_ch}:{to_v} as in the CUV and KJV')
 
 
 SMALL_WORDS = {'of', 'the', 'to', 'and', 'or'}
@@ -122,9 +142,9 @@ def parse_book(path, upper_name_of_god=False):
     text = path.read_text(encoding='utf-8')
     added = {(int(m[1]), int(m[2])): plain(m[3].replace('\\ft', ' '))
              for m in map(ADDED_VERSE.search, FOOTNOTE.findall(text)) if m}  # one footnote at a time
-    notes = {(int(m[2]), int(m[3])): plain(m[4], upper_name_of_god).strip()
+    notes = {(int(m[2]), int(m[3])): plain(FOOTNOTE_MARKERS.sub('', m[4]), upper_name_of_god).strip()
              for m in NOTE_VERSE.finditer(text) if m[1] == m[3]}
-    text = FOOTNOTE.sub('', text)
+    text = XREF.sub('', FOOTNOTE.sub('', text))
     book = {'name': None, 'long_name': None, 'chapters': {}, 'added': added, 'dropped': []}
     chapter = None
     pending = []  # text before the next verse: a Song of Songs speaker
@@ -152,24 +172,28 @@ def parse_book(path, upper_name_of_god=False):
             chapter = {'title': [], 'book_title': None, 'verses': []}
             book['chapters'][int(rest)] = chapter
         elif chapter is None or marker in ('id', 'ide', 'toc2', 'toc3', 'mt1', 'mt2', 'r', 's', 's1', 's2', 'b',
-                                           'rem', 'ms'):
+                                           'rem', 'ms', 'cl'):
             # Before the first chapter: the book's titles. Parallel passages (\r), section headings (\s1: Psalm
             # 119's Hebrew letters and the epistles' subscriptions in the KJV; \s2: Amos' oracle headings in the
-            # CUV; \s: the OEB's), blank lines, the OEB's remarks (\rem) and its books of the Psalms (\ms) are left out
+            # CUV; \s: the OEB's), blank lines, the OEB's remarks (\rem) and its books of the Psalms (\ms), and the
+            # WEB's chapter label (\cl Psalm) are left out
             continue
         elif marker == 'ms1':
             chapter['book_title'] = rest.replace(' ', '')  # 诗篇卷一 (the CUV writes 诗 篇 卷 二)
         elif marker == 'd':
+            if chapter['verses']:
+                continue  # a heading after the first verse: the WEB's Hebrew letters in Psalm 119 (BETH, GIMEL ...)
             chapter['title'].append(rest)  # a psalm's title, before its first verse
         elif marker == 'sp':
-            pending.append(rest)  # 〔新娘〕: the speaker of the next verse, or of the rest of this one
+            # 〔新娘〕: the speaker of the next verse, or of the rest of this one; the WEB's (Beloved) in brackets
+            pending.append(rest if rest.strip().startswith('〔') else f'[{rest.strip()}]')
         elif marker == 'v':
             v = VERSE.match(rest)
             first, last = int(v.group(1)), int(v.group(2) or v.group(1))
             chapter['verses'].append((first, last, pending + [v.group(3)]))
             pending = []
             unnumbered = False
-        elif marker in ('p', 'q', 'q1', 'q2', 'q3', 'm', 'pi', 'nb'):
+        elif marker in ('p', 'q', 'q1', 'q2', 'q3', 'm', 'mi', 'pi', 'pi1', 'li1', 'nb'):
             # A paragraph or a poetic line: it goes on with the current verse, or starts the next one
             if rest.startswith('\\v '):
                 v = VERSE.match(plain(rest[3:]))
@@ -216,14 +240,11 @@ def with_number(label, text):
     return f'{label}{text}' if text.startswith('　') else f'{label} {text}'
 
 
-def line(text, kjv, oeb=None):
-    """A line: in a book the OEB has (oeb not None) the OEB is its translation, the default, and the KJV its
-    translation2; in the others the KJV is its translation. A line without one has no "translation" key, as the app
-    writes it; nor "translation2".
-    """
-    translation, translation2 = (kjv, None) if oeb is None else (oeb, kjv)
-    return {'time': None, 'text': text, **({'translation': translation} if translation else {}),
-            **({'translation2': translation2} if translation2 else {})}
+def line(text, translations):
+    """A line: its translations, in the order of the book's translationVersions, as "translation", "translation2",
+    "translation3". A line without one has no key for it, as the app writes it"""
+    keys = ['translation'] + [f'translation{i}' for i in range(2, len(translations) + 1)]
+    return {'time': None, 'text': text, **{k: t for k, t in zip(keys, translations) if t}}
 
 
 def english_verses(chapter, version, code, number, problems):
@@ -248,42 +269,47 @@ def english_line(verses, first, last, used, version, code, number, problems):
     return ' '.join(parts) if first != last else with_number(str(first), parts[0]) if parts else ''
 
 
-def chapter_lines(code, number, zh, en, oeb, zh_added, problems):
-    """One line per verse of the CUV (a verse range in it, e.g. 13-14, takes those KJV and OEB verses together), in
-    verse order. A KJV verse the CUV leaves out gets a line of its own, with the text the CUV's footnote gives for it
-    (有古卷加：…), if any. oeb is None for a book the OEB does not have yet"""
+def chapter_lines(code, number, zh, versions, zh_added, problems):
+    """One line per verse of the CUV (a verse range in it, e.g. 13-14, takes those English verses together), in verse
+    order, with the English versions ([(name, chapter)], in translationVersions order, the KJV among them) as its
+    translations. A KJV verse the CUV leaves out gets a line of its own, with the text the CUV's footnote gives for it
+    (有古卷加：…), if any. A verse only in another English version is left out, with a note"""
     lines = []
     zh_title = chinese_text(zh['title'])
-    en_title = english_text(en['title'])
-    oeb_title = english_text(oeb['title']) if oeb else None
-    if zh_title or en_title:
-        lines.append(line(zh_title or en_title, en_title, oeb_title))
-        if not zh_title or not en_title:
-            problems.append(f'{code} {number}: psalm title only in {"KJV" if en_title else "CUV"}')
-        if oeb and not oeb_title:
-            problems.append(f'{code} {number}: psalm title not in the OEB')
-    elif oeb_title:
-        problems.append(f'{code} {number}: psalm title only in the OEB, left out')
-    en_verses = english_verses(en, 'KJV', code, number, problems)
-    oeb_verses = english_verses(oeb, 'OEB', code, number, problems) if oeb else {}
+    titles = [english_text(chapter['title']) for _, chapter in versions]
+    kjv_title = titles[[name for name, _ in versions].index('KJV')]
+    if zh_title or kjv_title:
+        lines.append(line(zh_title or kjv_title, titles))
+        if not zh_title or not kjv_title:
+            problems.append(f'{code} {number}: psalm title only in {"KJV" if kjv_title else "CUV"}')
+        for (name, _), title in zip(versions, titles):
+            if name != 'KJV' and not title:
+                problems.append(f'{code} {number}: psalm title not in the {name}')
+    else:
+        for (name, _), title in zip(versions, titles):
+            if title:
+                problems.append(f'{code} {number}: psalm title only in the {name}, left out')
+    english = {name: english_verses(chapter, name, code, number, problems) for name, chapter in versions}
+    used = {name: set() for name, _ in versions}
     verses = []  # (first verse, line)
-    used, oeb_used = set(), set()
     for first, last, segments in zh['verses']:
         label = verse_label(first, last)
         text = chinese_text(segments)
-        kjv = english_line(en_verses, first, last, used, 'KJV', code, number, problems)
-        oeb_text = oeb and english_line(oeb_verses, first, last, oeb_used, 'OEB', code, number, problems)
+        translations = [english_line(english[name], first, last, used[name], name, code, number, problems)
+                        for name, _ in versions]
         if not text:
             problems.append(f'{code} {number}:{label}: empty in the CUV')
-        verses.append((first, line(with_number(label, text), kjv, oeb_text)))
-    for v in sorted(set(en_verses) - used):
+        verses.append((first, line(with_number(label, text), translations)))
+    for v in sorted(set(english['KJV']) - used['KJV']):
         added = zh_added.get((number, v))
         text = with_number(str(v), f'（有古卷加：{chinese_text([added])}）') if added else str(v)
         problems.append(f'{code} {number}:{v}: not in the CUV' + (', taken from its footnote' if added else ''))
-        oeb_text = oeb and english_line(oeb_verses, v, v, oeb_used, 'OEB', code, number, problems)
-        verses.append((v, line(text, with_number(str(v), en_verses[v]), oeb_text)))
-    for v in sorted(set(oeb_verses) - oeb_used):
-        problems.append(f'{code} {number}:{v}: only in the OEB, left out')
+        translations = [english_line(english[name], v, v, used[name], name, code, number, problems)
+                        for name, _ in versions]
+        verses.append((v, line(text, translations)))
+    for name, _ in versions:
+        for v in sorted(set(english[name]) - used[name]):
+            problems.append(f'{code} {number}:{v}: only in the {name}, left out')
     verses.sort(key=lambda item: item[0])  # stable: a verse range keeps its place
     return lines + [l for _, l in verses]
 
@@ -300,7 +326,7 @@ def timing_file_text(work_id, movement_id, lines):
             + '\n  ]\n});\n')
 
 
-def work_file_text(index, work_id, zh, en, oeb, category_zh, category_en, movements):
+def work_file_text(index, work_id, zh, en, version_names, category_zh, category_en, movements):
     testament_zh, testament_en, book_no = (('旧约', 'Old Testament', index) if index <= OLD_TESTAMENT
                                            else ('新约', 'New Testament', index - OLD_TESTAMENT))
     count = len(movements)
@@ -319,9 +345,8 @@ def work_file_text(index, work_id, zh, en, oeb, category_zh, category_en, moveme
         f'  titleSort: {js_string(sort_key)},  // canonical order',
         '  language: "zh",',
         '  translationLanguage: "en",',
-        ('  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)'
-         if oeb else
-         '  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)'),
+        f'  translationVersions: {json.dumps(version_names)},  // translation, translation2, ... (see TRANSLATION'
+        ' VERSIONS in app.js)',
         f'  description: {js_string(description + chr(10) + description_en)},',
         '  movements: [',
     ]
@@ -351,7 +376,7 @@ def book_files_by_id(usfm_dir):
     return files
 
 
-def main(cuv_dir, kjv_dir, oeb_dir, out_dir):
+def main(cuv_dir, kjv_dir, oeb_dir, web_dir, out_dir):
     out_dir = Path(out_dir)
     problems = []
     work_files = []
@@ -363,23 +388,25 @@ def main(cuv_dir, kjv_dir, oeb_dir, out_dir):
         zh = parse_book(book_file(cuv_dir, code))
         en = parse_book(book_file(kjv_dir, code))
         oeb = parse_book(oeb_files[code], upper_name_of_god=True) if code in oeb_files else None
-        if sorted(zh['chapters']) != sorted(en['chapters']):
-            problems.append(f'{code}: chapters differ: CUV {len(zh["chapters"])}, KJV {len(en["chapters"])}')
+        web = parse_book(book_file(web_dir, code))  # the WEB Updated writes LORD itself
+        if ('WEB', code) in MOVED_VERSES:
+            move_verses(web, MOVED_VERSES['WEB', code], 'WEB', code, problems)
+        # The English versions of this book, in translationVersions order: the WEB first, the default
+        english = [('WEB', web), *([('OEB', oeb)] if oeb else []), ('KJV', en)]
+        for name, book in english:
+            if sorted(zh['chapters']) != sorted(book['chapters']):
+                problems.append(f'{code}: chapters differ: CUV {len(zh["chapters"])}, {name} {len(book["chapters"])}')
+            dropped += [f'{name} {text}' for text in book['dropped']]
         if oeb:
             oeb_books.append(en['name'])
-            dropped += oeb['dropped']
-            if sorted(zh['chapters']) != sorted(oeb['chapters']):
-                problems.append(f'{code}: chapters differ: CUV {len(zh["chapters"])}, OEB {len(oeb["chapters"])}')
         work_id = re.sub(r'\s+', '-', en['name'].lower())
         folder = f'{index:02d}-' + en['name'].title().replace(' ', '')
         work_dir = out_dir / folder
         work_dir.mkdir(parents=True, exist_ok=True)
         movements = []
         for number in sorted(zh['chapters']):
-            lines = chapter_lines(code, number, zh['chapters'][number],
-                                  en['chapters'].get(number, {'title': [], 'verses': []}),
-                                  oeb and oeb['chapters'].get(number, {'title': [], 'verses': []}),
-                                  zh['added'], problems)
+            versions = [(name, book['chapters'].get(number, {'title': [], 'verses': []})) for name, book in english]
+            lines = chapter_lines(code, number, zh['chapters'][number], versions, zh['added'], problems)
             movement_id = f'ch{number}'
             timing_name = f'Chapter{number}.timing.js'
             (work_dir / timing_name).write_text(timing_file_text(work_id, movement_id, lines), encoding='utf-8')
@@ -400,13 +427,14 @@ def main(cuv_dir, kjv_dir, oeb_dir, out_dir):
             totals['chapters'] += 1
             totals['lines'] += len(lines)
         (work_dir / 'work.js').write_text(
-            work_file_text(index, work_id, zh, en, oeb, category_zh, category_en, movements), encoding='utf-8')
+            work_file_text(index, work_id, zh, en, [name for name, _ in english], category_zh, category_en,
+                           movements), encoding='utf-8')
         work_files.append(f'{folder}/work.js')
 
     for problem in problems:
         print('note:', problem)
     for text in dropped:
-        print('note: OEB text of no verse, left out:', text)
+        print('note: text of no verse, left out:', text)
     print(f'{len(BOOKS)} books, {totals["chapters"]} chapters, {totals["lines"]} lines written to {out_dir}')
     print(f'OEB in {len(oeb_books)} books: {", ".join(oeb_books)}')
     print('workFiles for artist.js:')
@@ -414,6 +442,6 @@ def main(cuv_dir, kjv_dir, oeb_dir, out_dir):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (5, 6):
         raise SystemExit(__doc__)
-    main(*sys.argv[1:4], sys.argv[4] if len(sys.argv) == 5 else Path(__file__).parents[2] / 'assets' / 'Bible')
+    main(*sys.argv[1:5], sys.argv[5] if len(sys.argv) == 6 else Path(__file__).parents[2] / 'assets' / 'Bible')

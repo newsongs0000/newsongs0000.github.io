@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "53 2 Thessalonians",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "新约第14卷 · 保罗书信 · 共3章\nThe Second Epistle of Paul the Apostle to the Thessalonians\nNew Testament, book 14 · Pauline Epistles · 3 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

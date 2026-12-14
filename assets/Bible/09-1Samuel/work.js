@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "09 1 Samuel",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第9卷 · 历史书 · 共31章\nThe First Book of Samuel Otherwise Called The First Book of the Kings\nOld Testament, book 9 · History · 31 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "24 Jeremiah",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第24卷 · 大先知书 · 共52章\nThe Book of the Prophet Jeremiah\nOld Testament, book 24 · Major Prophets · 52 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

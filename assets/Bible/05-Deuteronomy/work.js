@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "05 Deuteronomy",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["KJV"],  // its only translation: no OEB yet (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第5卷 · 律法书 · 共34章\nThe Fifth Book of Moses, called Deuteronomy\nOld Testament, book 5 · The Law · 34 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "36 Zephaniah",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第36卷 · 小先知书 · 共3章\nZephaniah\nOld Testament, book 36 · Minor Prophets · 3 chapters",
   movements: [
     { id: "ch1", number: "1", title: "第一章", titleTranslation: "Chapter 1", timingFile: "Chapter1.timing.js" },

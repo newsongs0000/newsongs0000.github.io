@@ -7,7 +7,7 @@ onePageMp3Work({
   titleSort: "19 Psalms",  // canonical order
   language: "zh",
   translationLanguage: "en",
-  translationVersions: ["OEB", "KJV"],  // translation, translation2 (see TRANSLATION VERSIONS in app.js)
+  translationVersions: ["WEB", "OEB", "KJV"],  // translation, translation2, ... (see TRANSLATION VERSIONS in app.js)
   description: "旧约第19卷 · 诗歌智慧书 · 共150篇\nThe Book of Psalms\nOld Testament, book 19 · Poetry and Wisdom · 150 psalms",
   movements: [
     { id: "ch1", number: "1", title: "第一篇", titleTranslation: "Psalm 1", subtitle: "诗篇卷一", subtitleTranslation: "Book I", timingFile: "Chapter1.timing.js" },
